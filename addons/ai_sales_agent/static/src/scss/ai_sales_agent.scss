@@ -1,0 +1,291 @@
+// Odoo AI Sales Agent — native chat workspace styling
+// Palette: dark navy / blue / white neutrals (TD developer identity)
+
+.o_ai_sales_agent {
+    background: #f4f6fb;
+    color: #1f2937;
+    font-size: 0.9rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+
+    .o_ai_header {
+        padding: 0.6rem 1rem;
+        background: linear-gradient(90deg, #14213d 0%, #1d3557 60%, #2563eb 100%);
+        color: #fff;
+
+        .o_ai_logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            margin-right: 0.6rem;
+        }
+
+        .o_ai_titles {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+
+            strong { font-size: 0.95rem; }
+            small { opacity: 0.75; font-size: 0.72rem; }
+        }
+
+        .o_ai_header_actions .btn {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.45);
+        }
+        .o_ai_header_actions .btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+        }
+    }
+
+    .o_ai_messages {
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+    }
+
+    .o_ai_empty {
+        margin: auto;
+        text-align: center;
+        color: #64748b;
+        max-width: 560px;
+
+        .o_ai_empty_title { font-size: 1rem; margin-bottom: 0.9rem; }
+
+        .o_ai_suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            justify-content: center;
+        }
+        .o_ai_suggestion { border-radius: 999px; }
+    }
+
+    .o_ai_msg {
+        max-width: 92%;
+        padding: 0.6rem 0.8rem;
+        border-radius: 10px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+        word-break: break-word;
+
+        .o_ai_msg_meta {
+            font-size: 0.68rem;
+            color: #94a3b8;
+            margin-bottom: 0.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .o_ai_msg_body { white-space: pre-wrap; line-height: 1.45; }
+    }
+
+    .o_ai_msg_user {
+        align-self: flex-end;
+        background: #2563eb;
+        color: #fff;
+        border-bottom-right-radius: 3px;
+
+        .o_ai_msg_meta { color: rgba(255, 255, 255, 0.7); }
+    }
+
+    .o_ai_msg_assistant {
+        align-self: flex-start;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-bottom-left-radius: 3px;
+    }
+
+    .o_ai_msg_error {
+        align-self: flex-start;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #991b1b;
+        border-bottom-left-radius: 3px;
+    }
+
+    .o_ai_cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 0.55rem;
+    }
+    .o_ai_card {
+        display: flex;
+        flex-direction: column;
+        min-width: 110px;
+        padding: 0.45rem 0.7rem;
+        border-radius: 8px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+    }
+    .o_ai_card_label { font-size: 0.68rem; color: #1d4ed8; text-transform: uppercase; }
+    .o_ai_card_value { font-weight: 600; color: #14213d; }
+
+    .o_ai_table_wrap {
+        margin-top: 0.55rem;
+        overflow-x: auto;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+    }
+    .o_ai_table {
+        margin: 0;
+        font-size: 0.8rem;
+        thead th {
+            background: #14213d;
+            color: #fff;
+            border: none;
+            white-space: nowrap;
+            font-weight: 600;
+        }
+        tbody td { vertical-align: top; }
+    }
+
+    .o_ai_links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.55rem;
+    }
+
+    .o_ai_citations {
+        margin-top: 0.5rem;
+        font-size: 0.78rem;
+        color: #475569;
+
+        summary { cursor: pointer; font-weight: 600; }
+        ul { margin: 0.3rem 0 0; padding-left: 1.1rem; }
+        a { color: #2563eb; }
+    }
+
+    .o_ai_preview {
+        margin-top: 0.6rem;
+        border: 1px solid #f59e0b;
+        border-radius: 8px;
+        background: #fffbeb;
+        padding: 0.6rem 0.75rem;
+
+        .o_ai_preview_title {
+            font-weight: 700;
+            color: #92400e;
+            margin-bottom: 0.35rem;
+        }
+        .o_ai_preview_expiry { font-weight: 400; font-size: 0.72rem; color: #b45309; margin-left: 0.5rem; }
+        .o_ai_preview_meta { font-size: 0.8rem; color: #44403c; margin-bottom: 0.4rem; }
+        .o_ai_preview_totals {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            font-size: 0.82rem;
+            margin: 0.45rem 0;
+            color: #1f2937;
+        }
+        .o_ai_preview_actions { display: flex; gap: 0.5rem; }
+    }
+
+    .o_ai_resolved {
+        margin-top: 0.4rem;
+        font-size: 0.78rem;
+        color: #15803d;
+    }
+
+    .o_ai_typing {
+        align-self: flex-start;
+        display: inline-flex;
+        gap: 4px;
+        padding: 0.6rem 0.9rem;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+
+        span {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: #94a3b8;
+            animation: o_ai_blink 1.2s infinite;
+        }
+        span:nth-child(2) { animation-delay: 0.2s; }
+        span:nth-child(3) { animation-delay: 0.4s; }
+    }
+
+    @keyframes o_ai_blink {
+        0%, 80%, 100% { opacity: 0.25; }
+        40% { opacity: 1; }
+    }
+
+    .o_ai_composer {
+        display: flex;
+        gap: 0.5rem;
+        align-items: flex-end;
+        padding: 0.7rem 1rem;
+        border-top: 1px solid #e2e8f0;
+        background: #fff;
+
+        .o_ai_input {
+            resize: none;
+            border-radius: 8px;
+        }
+        .o_ai_send { border-radius: 8px; padding: 0.45rem 0.9rem; }
+    }
+
+    .o_ai_load_more {
+        display: flex;
+        justify-content: center;
+        padding: 0.3rem 1rem 0.6rem;
+        background: #f4f6fb;
+    }
+
+    .o_ai_footer {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+        padding: 0.45rem 1rem;
+        font-size: 0.7rem;
+        color: #64748b;
+        border-top: 1px solid #e2e8f0;
+        background: #eef2f9;
+
+        a { color: #2563eb; }
+    }
+}
+
+// Responsive: mobile layout
+@media (max-width: 767.98px) {
+    .o_ai_sales_agent {
+        .o_ai_msg { max-width: 100%; }
+        .o_ai_header .o_ai_titles small { display: none; }
+        .o_ai_footer { flex-direction: column; }
+    }
+}
+
+// Dark mode compatibility (Odoo dark theme)
+.o_web_client.dark-mode .o_ai_sales_agent,
+body.o_dark .o_ai_sales_agent {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-color: #1e293b;
+
+    .o_ai_msg_assistant {
+        background: #1e293b;
+        border-color: #334155;
+        color: #e2e8f0;
+    }
+    .o_ai_msg_error { background: #450a0a; border-color: #7f1d1d; color: #fecaca; }
+    .o_ai_composer, .o_ai_empty { background: transparent; }
+    .o_ai_composer { border-top-color: #334155; background: #1e293b; }
+    .o_ai_load_more { background: #0f172a; }
+    .o_ai_footer { background: #0b1220; border-top-color: #334155; color: #94a3b8; }
+    .o_ai_table_wrap { border-color: #334155; }
+    .o_ai_preview { background: #451a03; border-color: #b45309; }
+    .o_ai_card { background: #172554; border-color: #1e3a8a; }
+    .o_ai_card_value { color: #e2e8f0; }
+}

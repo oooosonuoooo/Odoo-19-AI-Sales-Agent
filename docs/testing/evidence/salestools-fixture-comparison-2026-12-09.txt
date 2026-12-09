@@ -1,0 +1,56 @@
+Odoo 19 SalesTools fixture comparison
+Timestamp: 2026-12-09 21:17:52–21:17:54 IST
+Result: PASS
+
+Method
+------
+Executed demo/verify_sales_tools.py through the Odoo shell against the local
+odoo19_ai_sales_demo database. The verifier loads the SalesTools source file
+directly and uses each seeded salesperson's ordinary ORM environment with
+only that salesperson's company allowed. It compares live SalesTools results
+to the independent demo/fixture_spec.py calculator. It does not write data;
+the verifier rolls back its cursor at completion.
+Each seeded salesperson also has exactly one configured `company_ids` entry,
+matching their primary company, and the standard Salesperson group. A foreign
+company `sale.order` search returned no rows through that user's ORM context.
+
+Checks
+------
+- Yesterday's gross confirmed order totals, grouped by currency, and order counts.
+- Current-month confirmed order counts.
+- Pending quotation counts and allowed draft/sent states.
+- Current-month top-five products and quantities for each salesperson.
+- Product J's current-month quantity after Odoo's actual Pack of 6 to base-unit
+  conversion, checked through an expanded read-only product ranking.
+- ABC Enterprises confirmed order counts in each company.
+- Ambiguous "Harbor Systems" customer search requests clarification with two matches.
+- Ambiguous Product B variant search requests clarification with two matches.
+
+Observed output
+---------------
+Reference date: 2026-12-09
+
+East company:
+- Yesterday: USD 235.00 across 3 confirmed orders.
+- Current-month confirmed orders: 12.
+- Pending quotations: 17.
+- ABC Enterprises confirmed orders: 3.
+- Top products by quantity: Product A 100 Units; Product B (Standard) 90 Units;
+  Product C 80 Units; Product D 70 Units; Product E 60 Units.
+- Expanded ranking returned Product J as 5 Units after conversion.
+- Both ambiguous searches returned clarification_required.
+
+West company:
+- Yesterday: EUR 1209.05 across 4 confirmed orders.
+- Current-month confirmed orders: 13.
+- Pending quotations: 18.
+- ABC Enterprises confirmed orders: 3.
+- Top products by quantity: Product A 90 Units; Product B (Standard) 80 Units;
+  Product C 70 Units; Product D 60 Units; Product E 50 Units.
+- Expanded ranking returned Product J as 32 Units: 30 Units from five Packs of 6,
+  plus 2 Units from yesterday's confirmed order.
+- Both ambiguous searches returned clarification_required.
+
+This evidence covers the reporting and entity-resolution service only. The
+custom module was not installed during this check; chat/UI, write flows,
+authorization tests, browser acceptance, and remote deployment remain untested.

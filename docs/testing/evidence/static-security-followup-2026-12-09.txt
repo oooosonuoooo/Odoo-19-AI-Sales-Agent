@@ -1,0 +1,18 @@
+Static security follow-up
+Observed: 2026-12-09T21:38:09+05:30
+Agent: codex-rag-01
+Scope: Read-only source inspection and a boolean-only Odoo container configuration check. No endpoint tests or business writes were run.
+
+Observed source state:
+- `addons/ai_sales_agent/services/action_service.py` rejects cancellation tokens longer than 128 characters. This closes the earlier unbounded-input source finding, but the installed Odoo module and cancel endpoint have not been tested.
+- `addons/ai_sales_agent/security/ai_sales_agent_security.xml` still makes `group_ai_sales_agent_user` imply `sales_team.group_sale_salesman`. Assigning the assistant group can therefore grant Sales access; P1 remains open.
+- `ActionService.confirm()` rechecks and writes the target draft quotation without locking the target order/line around the final stale-state validation. The target-row concurrency P2 remains open.
+- `runtime/antigravity_worker/server.py` still sets the Unix socket mode to `0666`. The worker socket P2 remains open.
+
+Observed Odoo container booleans:
+- Custom module state: not present in the module registry.
+- `AI_ACTION_TOKEN_SECRET`: absent.
+- `AGY_RUNTIME_ENABLED`: `0`.
+- `AGY_ALLOWED_USER_IDS`: empty.
+
+The runtime remains fail-closed. Module installation, endpoint tests, permission tests, target-row race tests, and socket access tests remain pending.

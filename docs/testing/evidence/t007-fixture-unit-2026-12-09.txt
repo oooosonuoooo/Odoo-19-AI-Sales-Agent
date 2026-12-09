@@ -1,0 +1,30 @@
+T-007 pure fixture checks
+=========================
+
+Timestamp: 2026-12-09 20:33:59–20:34:00 IST
+Repository HEAD: 88cb187 chore: bootstrap project foundation, security policy, and atomic coordination
+Source state: shared main worktree; T-007 files were uncommitted during this run
+Command: python3 -m pytest -q tests/test_demo_metrics.py
+Runtime: Python 3.14.10; pytest 9.1.1
+Result: PASS — 3 passed in 0.06 seconds; process exit code 0
+
+Coverage:
+- 20 unique fictional customers and 30 unique product templates
+- 100 confirmed-order specifications, 30 draft quotations, 5 sent quotations
+- Repeatable external-reference names and deterministic expected metrics
+- Separate USD/EUR totals and company-specific salesperson scopes
+- Yesterday/current-month boundary behavior
+- Product B variant display name, customer ambiguity names, tax/discount inputs,
+  and Pack-of-6 to base-unit normalization
+
+Additional checks in the same work session:
+- Python byte-compilation of the fixture specification, metrics CLI, seed script,
+  and unit test passed.
+- git diff --check passed.
+- python3 -m demo.expected_metrics --date 2026-12-09 produced JSON output.
+
+Scope limit: these are pure-Python fixture/calculator checks only. The Odoo ORM
+seed, database idempotency, application behavior, browser flows, and Antigravity
+integration were not run. Earlier in-progress fixture assertions caught an
+incorrect expected Pack-of-6 multiplier; the expectation was corrected and the
+run above is the final passing result.

@@ -1,0 +1,37 @@
+Odoo 19 demo fixture seed and idempotency
+========================================
+
+Date: 2026-12-09 (Asia/Kolkata)
+Database: odoo19_ai_sales_demo (dedicated local fictional-data database)
+Odoo image version: 19.0-20261203
+Repository HEAD: 88cb187 (the implementation files were uncommitted)
+Seed command: see demo/README.md; executed with demo/ mounted read-only in the
+Odoo container and the database writable only by the seed ORM script.
+
+Run 1: 2026-12-09 20:56:04–20:56:05 IST — PASS, exit code 0
+Run 2: 2026-12-09 20:56:19–20:56:20 IST — PASS, exit code 0
+
+Both runs returned status "seeded" and identical actual ORM counts:
+- Companies: 2
+- Sales users: 2
+- Customers: 20
+- Product templates: 30
+- Product variants: 31 (Product B has Standard and Premium variants)
+- Confirmed orders: 100
+- Draft quotations: 30
+- Sent quotations: 5
+- Cancelled quotations: 5
+
+Both runs also returned identical independent expected metrics for reference
+date 2026-12-09:
+- East / USD: yesterday 3 confirmed orders totaling $235.00; 12 current-month
+  confirmed orders; 17 pending quotations (15 draft, 2 sent).
+- West / EUR: yesterday 4 confirmed orders totaling €1,209.05; 13 current-month
+  confirmed orders; 18 pending quotations (15 draft, 3 sent).
+- The top-five product quantities were unchanged on the second run for each
+  company. ABC Enterprises had 3 confirmed orders in each company.
+
+The repeated actual record counts and expected metrics match exactly, so this
+run confirms idempotent fixture seeding. The SalesTools comparison and pure
+fixture calculator checks are recorded separately. This does not establish
+that the custom addon or browser acceptance flows work.

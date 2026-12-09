@@ -1,0 +1,22 @@
+Odoo 19 foundation smoke check
+==============================
+
+Timestamp: 2026-12-09 20:41:30–20:41:33 IST
+Repository HEAD: 88cb187 chore: bootstrap project foundation, security policy, and atomic coordination
+Source state: shared main worktree; implementation files are uncommitted
+Application image: odoo:19.0, reported version Odoo 19.0-20261203
+Database image: postgres:18-alpine
+
+Observed results:
+- PostgreSQL container was healthy.
+- Odoo container was healthy.
+- GET http://127.0.0.1:8069/web/login returned HTTP 200.
+- GET http://127.0.0.1:8069/web/health returned HTTP 200.
+- Database reports base:installed and sale_management:installed.
+- ai_sales_agent is not installed; its manifest still references UI files that
+  have not landed, so no custom module install was attempted.
+- The database is the dedicated fictional project database and was empty before
+  Odoo initialization. No demo fixture records have been seeded.
+
+This verifies the Odoo/PostgreSQL foundation only. It does not verify the custom
+module, AI runtime, browser login, or any of the ten client scenarios.

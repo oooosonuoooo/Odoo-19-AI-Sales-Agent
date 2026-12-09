@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="TD - Tuhin Das Developer Mark">
+  <defs>
+    <linearGradient id="tdNavyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F1E36"/>
+      <stop offset="100%" stop-color="#172C4D"/>
+    </linearGradient>
+    <linearGradient id="tdBlueAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#60A5FA"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="url(#tdNavyGrad)" stroke="#2563EB" stroke-width="2.5"/>
+  <!-- Architectural geometric T -->
+  <path d="M24 38 H66 V49 H51 V90 H39 V49 H24 Z" fill="#FFFFFF"/>
+  <!-- Architectural geometric D with subtle blue stem -->
+  <path d="M68 38 H84 C99 38 107 48 107 64 C107 80 99 90 84 90 H68 V38 Z M80 49 V79 H84 C91.5 79 95.5 74 95.5 64 C95.5 54 91.5 49 84 49 H80 Z" fill="url(#tdBlueAccent)"/>
+  <!-- Minimalist precision underline -->
+  <rect x="24" y="99" width="80" height="3.5" rx="1.75" fill="#2563EB" opacity="0.85"/>
+</svg>

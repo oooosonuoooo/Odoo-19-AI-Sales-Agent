@@ -1,0 +1,14 @@
+Host unit-suite rerun evidence
+Date: 2026-12-09, approximately 21:29 IST
+Command: bash scripts/run_unit_tests.sh
+Checkout: /home/sonu/Projects/Odoo-19-AI-Sales-Agent at HEAD 88cb187, with shared uncommitted project changes
+
+Observed results:
+- Host pytest suite: 36 passed
+- Root RAG pytest suite: 8 passed
+- Addon RAG unittest suite: 11 passed
+- Total: 55 passed, 0 failed
+- `git diff --check`: passed
+- `bash -n scripts/run_unit_tests.sh`: passed
+
+Scope limitation: this command does not install the Odoo addon, exercise its Odoo TransactionCase/HttpCase tests, call the Antigravity service through Odoo, or verify browser flows. Those remain pending until the missing view/OWL assets and runtime configuration are integrated.

@@ -1,0 +1,28 @@
+Started: 2026-12-09 19:54:11 IST
+88cb187
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/sonu/Projects/Odoo-19-AI-Sales-Agent
+configfile: pytest.ini
+plugins: anyio-4.15.1, Faker-40.54.0, typeguard-4.6.0, platformdirs-4.14.5
+collected 12 items / 1 error
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_rag_engine.py ___________________
+ImportError while importing test module '/home/sonu/Projects/Odoo-19-AI-Sales-Agent/tests/test_rag_engine.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+tests/test_rag_engine.py:17: in <module>
+    from addons.ai_sales_agent.services.rag_engine import (
+addons/ai_sales_agent/__init__.py:5: in <module>
+    from . import models
+addons/ai_sales_agent/models/__init__.py:3: in <module>
+    from . import sale_order_ext
+addons/ai_sales_agent/models/sale_order_ext.py:3: in <module>
+    from odoo import fields, models
+E   ModuleNotFoundError: No module named 'odoo'
+=========================== short test summary info ============================
+ERROR tests/test_rag_engine.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 6.91s ===============================
+Finished: 2026-12-09 19:55:41 IST
