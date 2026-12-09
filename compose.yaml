@@ -1,0 +1,60 @@
+services:
+  db:
+    image: postgres:18-alpine
+    container_name: odoo19_ai_sales_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5439}:5432"
+    volumes:
+      - odoo19_pgdata:/var/lib/postgresql
+    networks:
+      - odoo_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  odoo:
+    image: odoo:19.0
+    container_name: odoo19_ai_sales_app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${ODOO_PORT:-8069}:8069"
+    environment:
+      HOST: db
+      PORT: 5432
+      USER: ${POSTGRES_USER}
+      PASSWORD: ${POSTGRES_PASSWORD}
+      AGY_WORKER_SOCKET: /run/ai-sales-agent/antigravity.sock
+      AGY_WORKER_SHARED_SECRET: ${AGY_WORKER_SHARED_SECRET}
+      AGY_RUNTIME_ENABLED: ${AGY_RUNTIME_ENABLED:-0}
+      AGY_ALLOWED_USER_IDS: ${AGY_ALLOWED_USER_IDS:-}
+      AI_ACTION_TOKEN_SECRET: ${AI_ACTION_TOKEN_SECRET}
+    volumes:
+      - ./addons:/mnt/extra-addons:ro
+      - ./runtime/state/odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./runtime/sockets:/run/ai-sales-agent
+      - odoo19_filestore:/var/lib/odoo
+    networks:
+      - odoo_internal
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8069/web/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  odoo19_pgdata:
+  odoo19_filestore:
+
+networks:
+  odoo_internal:
+    driver: bridge
