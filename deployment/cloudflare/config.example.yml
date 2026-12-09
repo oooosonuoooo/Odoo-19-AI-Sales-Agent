@@ -1,0 +1,14 @@
+# Copy to config.yml and fill in the tunnel UUID + credentials path.
+# Get the UUID from `cloudflared tunnel list` after `cloudflared tunnel create`.
+tunnel: <TUNNEL-UUID>
+credentials-file: /home/sonu/.cloudflared/<TUNNEL-UUID>.json
+
+ingress:
+  # Odoo web client (HTTP). HTTPS is terminated at Cloudflare edge.
+  - hostname: ai-sales.<your-domain>
+    service: http://127.0.0.1:8069
+    originRequest:
+      noTLSVerify: true
+      httpHostHeader: localhost
+  # Everything else is refused.
+  - service: http_status:404

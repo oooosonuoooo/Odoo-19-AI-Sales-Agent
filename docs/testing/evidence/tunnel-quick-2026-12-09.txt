@@ -1,0 +1,15 @@
+T-009 evidence — Cloudflare Quick Tunnel (devin-cli-01, 2026-12-09 ~21:50 IST)
+- Fixed deployment/scripts/tunnel-start.sh: removed unsupported `--allowed-mail`
+  flag (cloudflared 2026.12.0 has no such option; quick tunnels cannot enforce
+  email restriction — requires named tunnel + Access policy).
+- Added named-tunnel mode (CLOUDFLARE_TUNNEL_NAME/CONFIG) + deployment/cloudflare/
+  README.md + config.example.yml.
+- Restarted dead Antigravity worker via deployment/scripts/start.sh:
+  worker health OK (gemini-4-hydrogen-low, bwrap=True), Odoo /web/health pass.
+- tunnel-start.sh launched quick tunnel:
+  URL: https://lives-champions-bear-retrieve.trycloudflare.com (PID in state file)
+- Verified via curl --resolve (local resolver 172.25.236.172 returns NXDOMAIN
+  for trycloudflare.com; public DNS resolves fine — see BLOCKERS note):
+    /web/health -> HTTP 200 {"status": "pass"}
+    /web/login  -> HTTP 200 <title>Odoo</title>
+- NOTE: tunnel URL is ephemeral; AI-chat E2E through tunnel pending T-005/T-006.
