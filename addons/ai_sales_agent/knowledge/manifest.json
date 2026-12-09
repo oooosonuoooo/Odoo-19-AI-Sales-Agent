@@ -1,0 +1,106 @@
+{
+  "knowledge_version": "19.0-v1",
+  "odoo_version": "19.0",
+  "project": "Odoo 19 AI Sales Agent",
+  "author": "Tuhin Das",
+  "license": "Original technical documentation summaries (LGPL-3.0 compatible with Odoo 19 addon); grounded in official Odoo 19.0 Sales documentation and Community ORM source.",
+  "attribution": "Odoo 19 Community Sales documentation (Odoo S.A.) and odoo/odoo branch 19.0 commit b2d91ae393ddf57ebb0acc9e6062cf581a35c983. Custom extensions (x_delivery_priority) are explicitly marked as project-specific rather than standard Odoo 19 functionality.",
+  "source_urls": [
+    "https://www.odoo.com/documentation/19.0/applications/sales/sales.html",
+    "https://github.com/odoo/documentation/blob/19.0/content/applications/sales/sales/sales_quotations/create_quotations.rst",
+    "https://github.com/odoo/odoo/blob/b2d91ae393ddf57ebb0acc9e6062cf581a35c983/addons/sale/models/sale_order.py",
+    "https://github.com/odoo/odoo/blob/b2d91ae393ddf57ebb0acc9e6062cf581a35c983/addons/sale/models/sale_order_line.py",
+    "https://github.com/odoo/odoo/blob/b2d91ae393ddf57ebb0acc9e6062cf581a35c983/addons/product/models/product_product.py",
+    "odoo-addon://ai_sales_agent/knowledge/11_delivery_priority_field.md"
+  ],
+  "documents": [
+    {
+      "file": "01_sales_fundamentals.md",
+      "title": "Odoo 19 Sales Fundamentals",
+      "category": "fundamentals",
+      "standard_odoo_feature": true,
+      "source_url": "https://www.odoo.com/documentation/19.0/applications/sales/sales.html",
+      "version": "19.0-v1"
+    },
+    {
+      "file": "02_customer_management.md",
+      "title": "Customer Management in Odoo 19 Sales",
+      "category": "customers",
+      "standard_odoo_feature": true,
+      "source_url": "https://www.odoo.com/documentation/19.0/applications/sales/sales.html",
+      "version": "19.0-v1"
+    },
+    {
+      "file": "03_product_management.md",
+      "title": "Product Management and Variants in Odoo 19 Sales",
+      "category": "products",
+      "standard_odoo_feature": true,
+      "source_url": "https://github.com/odoo/odoo/blob/b2d91ae393ddf57ebb0acc9e6062cf581a35c983/addons/product/models/product_product.py",
+      "version": "19.0-v1"
+    },
+    {
+      "file": "04_quotation_creation.md",
+      "title": "Quotations in Odoo Sales",
+      "category": "quotations",
+      "standard_odoo_feature": true,
+      "source_url": "https://github.com/odoo/documentation/blob/19.0/content/applications/sales/sales/sales_quotations/create_quotations.rst",
+      "version": "19.0-v1"
+    },
+    {
+      "file": "05_sales_order_confirmation.md",
+      "title": "Sales Order Confirmation in Odoo 19",
+      "category": "confirmation",
+      "standard_odoo_feature": true,
+      "source_url": "https://github.com/odoo/odoo/blob/b2d91ae393ddf57ebb0acc9e6062cf581a35c983/addons/sale/models/sale_order.py",
+      "version": "19.0-v1"
+    },
+    {
+      "file": "06_order_states.md",
+      "title": "Sales Order States and Lifecycle in Odoo 19",
+      "category": "order_states",
+      "standard_odoo_feature": true,
+      "source_url": "https://github.com/odoo/odoo/blob/b2d91ae393ddf57ebb0acc9e6062cf581a35c983/addons/sale/models/sale_order.py",
+      "version": "19.0-v1"
+    },
+    {
+      "file": "07_pricing_taxes_currencies.md",
+      "title": "Pricing, Taxes, and Multi-Currency Handling in Odoo 19 Sales",
+      "category": "pricing",
+      "standard_odoo_feature": true,
+      "source_url": "https://www.odoo.com/documentation/19.0/applications/sales/sales.html",
+      "version": "19.0-v1"
+    },
+    {
+      "file": "08_sales_reporting.md",
+      "title": "Sales Reporting and Analytics in Odoo 19",
+      "category": "reporting",
+      "standard_odoo_feature": true,
+      "source_url": "https://github.com/odoo/odoo/blob/b2d91ae393ddf57ebb0acc9e6062cf581a35c983/addons/sale/models/sale_order_line.py",
+      "version": "19.0-v1"
+    },
+    {
+      "file": "09_permissions_security.md",
+      "title": "Permissions, Access Controls, and Multi-Company Security in Odoo 19",
+      "category": "security",
+      "standard_odoo_feature": true,
+      "source_url": "https://www.odoo.com/documentation/19.0/applications/sales/sales.html",
+      "version": "19.0-v1"
+    },
+    {
+      "file": "10_common_sales_workflows.md",
+      "title": "Common Sales Workflows and Quote Updates in Odoo 19",
+      "category": "workflows",
+      "standard_odoo_feature": true,
+      "source_url": "https://www.odoo.com/documentation/19.0/applications/sales/sales.html",
+      "version": "19.0-v1"
+    },
+    {
+      "file": "11_delivery_priority_field.md",
+      "title": "Delivery Priority Custom Field (x_delivery_priority)",
+      "category": "custom_extension",
+      "standard_odoo_feature": false,
+      "source_url": "odoo-addon://ai_sales_agent/knowledge/11_delivery_priority_field.md",
+      "version": "19.0-ext-v1"
+    }
+  ]
+}

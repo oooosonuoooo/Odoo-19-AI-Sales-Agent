@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ai_sales_session_user,ai.sales.session user,model_ai_sales_session,ai_sales_agent.group_ai_sales_agent_user,1,1,1,0
+access_ai_sales_message_user,ai.sales.message user,model_ai_sales_message,ai_sales_agent.group_ai_sales_agent_user,1,1,1,0
+access_ai_sales_pending_action_user,ai.sales.pending.action user,model_ai_sales_pending_action,ai_sales_agent.group_ai_sales_agent_user,1,1,1,0
+access_ai_sales_audit_log_user,ai.sales.audit.log user,model_ai_sales_audit_log,ai_sales_agent.group_ai_sales_agent_user,1,0,1,0
+access_ai_sales_session_admin,ai.sales.session system,model_ai_sales_session,base.group_system,1,1,1,0
+access_ai_sales_message_admin,ai.sales.message system,model_ai_sales_message,base.group_system,1,1,1,0
+access_ai_sales_pending_action_admin,ai.sales.pending.action system,model_ai_sales_pending_action,base.group_system,1,1,1,0
+access_ai_sales_audit_log_admin,ai.sales.audit.log system,model_ai_sales_audit_log,base.group_system,1,0,1,0

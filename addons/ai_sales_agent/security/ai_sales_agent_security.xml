@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_ai_sales_agent_user" model="res.groups">
+        <field name="name">AI Sales Agent User</field>
+    </record>
+
+    <record id="rule_ai_sales_session_user_company" model="ir.rule">
+        <field name="name">AI Sales Sessions: own user and active company</field>
+        <field name="model_id" ref="model_ai_sales_session"/>
+        <field name="domain_force">[('user_id', '=', user.id), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_ai_sales_agent_user')), (4, ref('base.group_system'))]"/>
+    </record>
+    <record id="rule_ai_sales_message_user_company" model="ir.rule">
+        <field name="name">AI Sales Messages: own user and active company</field>
+        <field name="model_id" ref="model_ai_sales_message"/>
+        <field name="domain_force">[('user_id', '=', user.id), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_ai_sales_agent_user')), (4, ref('base.group_system'))]"/>
+    </record>
+    <record id="rule_ai_sales_pending_action_user_company" model="ir.rule">
+        <field name="name">AI Sales Actions: own user and active company</field>
+        <field name="model_id" ref="model_ai_sales_pending_action"/>
+        <field name="domain_force">[('user_id', '=', user.id), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_ai_sales_agent_user')), (4, ref('base.group_system'))]"/>
+    </record>
+    <record id="rule_ai_sales_audit_log_user_company" model="ir.rule">
+        <field name="name">AI Sales Audit: own user and active company</field>
+        <field name="model_id" ref="model_ai_sales_audit_log"/>
+        <field name="domain_force">[('user_id', '=', user.id), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_ai_sales_agent_user')), (4, ref('base.group_system'))]"/>
+    </record>
+</odoo>

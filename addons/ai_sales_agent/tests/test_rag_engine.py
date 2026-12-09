@@ -1,10 +1,22 @@
 """Standard-library tests for the local, source-attributed RAG index."""
 
 from pathlib import Path
+import importlib.util
+import sys
 import tempfile
 import unittest
 
-from addons.ai_sales_agent.services.rag_engine import KnowledgeBase
+# Load this one service file directly. Importing ``ai_sales_agent`` would run
+# the add-on's __init__, which also loads Odoo controllers/models and is not
+# needed for these standard-library tests.
+ENGINE_PATH = Path(__file__).parents[1] / "services" / "rag_engine.py"
+SPEC = importlib.util.spec_from_file_location("ai_sales_agent_rag_engine_test", ENGINE_PATH)
+if SPEC is None or SPEC.loader is None:
+    raise RuntimeError(f"Unable to load RAG engine from {ENGINE_PATH}")
+RAG_ENGINE = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = RAG_ENGINE
+SPEC.loader.exec_module(RAG_ENGINE)
+KnowledgeBase = RAG_ENGINE.KnowledgeBase
 
 
 class KnowledgeBaseTests(unittest.TestCase):
@@ -23,6 +35,21 @@ class KnowledgeBaseTests(unittest.TestCase):
             f"source: {source}\n"
             "source_url: https://www.odoo.com/documentation/19.0/applications/sales/sales.html\n"
             f"knowledge_version: {version}\n"
+            "---\n"
+            f"{body}\n",
+            encoding="utf-8",
+        )
+        return path
+
+    def write_local_doc(self, name, title, body, *, source_url=None):
+        source_url = source_url or f"odoo-addon://ai_sales_agent/knowledge/{name}"
+        path = self.root / name
+        path.write_text(
+            "---\n"
+            f"title: {title}\n"
+            "source: Bundled Odoo AI Sales Agent knowledge file\n"
+            f"source_url: {source_url}\n"
+            "knowledge_version: 19.0-ext-v1\n"
             "---\n"
             f"{body}\n",
             encoding="utf-8",
@@ -74,6 +101,35 @@ class KnowledgeBaseTests(unittest.TestCase):
         self.assertEqual(kb.search("quotation"), [])
         self.assertIn("bad.md", kb.rejected_files)
 
+    def test_local_provenance_is_accepted_and_marked_local(self):
+        self.write_local_doc(
+            "11_delivery_priority_field.md",
+            "Delivery Priority Custom Field",
+            "# Allowed values\n\nThe custom x_delivery_priority field supports normal, high, and urgent.",
+        )
+
+        kb = KnowledgeBase(self.root)
+        results = kb.search("x_delivery_priority urgent", top_k=1)
+
+        self.assertEqual(len(results), 1)
+        self.assertEqual(results[0]["source_url"], "odoo-addon://ai_sales_agent/knowledge/11_delivery_priority_field.md")
+        self.assertEqual(results[0]["source_kind"], "local")
+        self.assertEqual(results[0]["citation"]["source_kind"], "local")
+        self.assertIn("source_kind=\"local\"", kb.render_context("x_delivery_priority urgent"))
+
+    def test_local_provenance_cannot_escape_the_bundled_knowledge_file(self):
+        self.write_local_doc(
+            "bad.md",
+            "Bad local source",
+            "# Topic\n\nQuotation details.",
+            source_url="odoo-addon://ai_sales_agent/knowledge/../secrets.txt",
+        )
+
+        kb = KnowledgeBase(self.root)
+
+        self.assertEqual(kb.search("quotation"), [])
+        self.assertIn("bad.md", kb.rejected_files)
+
     def test_empty_query_and_unknown_terms_return_no_matches(self):
         self.write_doc("quotes.md", "Quotation", "# Quote\n\nSave a quotation before sending it.")
         kb = KnowledgeBase(self.root)
@@ -117,6 +173,21 @@ class KnowledgeBaseTests(unittest.TestCase):
         self.assertTrue(str(create[0]["source_url"]).startswith("https://github.com/odoo/documentation/"))
         self.assertTrue(difference)
         self.assertTrue(any("sales order" in str(item["text"]).casefold() for item in difference))
+
+    def test_shipped_custom_priority_citation_is_bundled_and_local(self):
+        corpus = Path(__file__).parents[1] / "knowledge"
+        kb = KnowledgeBase(corpus)
+
+        results = kb.search("What values does x_delivery_priority support?", top_k=2)
+
+        self.assertTrue(results)
+        self.assertEqual(results[0]["source_file"], "11_delivery_priority_field.md")
+        self.assertEqual(results[0]["source_kind"], "local")
+        self.assertEqual(results[0]["citation"]["source_url"], "odoo-addon://ai_sales_agent/knowledge/11_delivery_priority_field.md")
+
+    def test_default_benchmarks_do_not_reference_removed_duplicate_article(self):
+        for case in RAG_ENGINE.default_benchmark_queries():
+            self.assertNotIn("sales_quotations.md", case.get("expected_files", []))
 
 
 if __name__ == "__main__":

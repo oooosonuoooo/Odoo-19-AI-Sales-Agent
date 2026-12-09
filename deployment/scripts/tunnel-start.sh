@@ -19,20 +19,37 @@ set -euo pipefail
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$PROJECT_ROOT"
 
-if [[ -f "$PROJECT_ROOT/.env" ]]; then
-  set -a
-  source "$PROJECT_ROOT/.env"
-  set +a
-fi
+dotenv_value() {
+  local wanted="$1" line value=""
+  [[ -f "$PROJECT_ROOT/.env" ]] || return 0
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    [[ "$line" == "$wanted="* ]] && value="${line#*=}"
+  done < "$PROJECT_ROOT/.env"
+  value="${value%$'\r'}"
+  value="${value#"${value%%[![:space:]]*}"}"
+  value="${value%"${value##*[![:space:]]}"}"
+  printf '%s' "$value"
+}
+
+# Read only the non-secret tunnel settings. Never export the full .env to
+# cloudflared; each child receives an explicit environment below.
+ODOO_PORT="${ODOO_PORT:-$(dotenv_value ODOO_PORT)}"
+CLOUDFLARE_LOCAL_URL="${CLOUDFLARE_LOCAL_URL:-$(dotenv_value CLOUDFLARE_LOCAL_URL)}"
+CLOUDFLARE_TUNNEL_NAME="${CLOUDFLARE_TUNNEL_NAME:-$(dotenv_value CLOUDFLARE_TUNNEL_NAME)}"
+CLOUDFLARE_TUNNEL_CONFIG="${CLOUDFLARE_TUNNEL_CONFIG:-$(dotenv_value CLOUDFLARE_TUNNEL_CONFIG)}"
+CLOUDFLARE_ALLOWED_MAIL="${CLOUDFLARE_ALLOWED_MAIL:-$(dotenv_value CLOUDFLARE_ALLOWED_MAIL)}"
 
 LOCAL_URL="${CLOUDFLARE_LOCAL_URL:-http://127.0.0.1:${ODOO_PORT:-8069}}"
 TUNNEL_NAME="${CLOUDFLARE_TUNNEL_NAME:-}"
 TUNNEL_CONFIG="${CLOUDFLARE_TUNNEL_CONFIG:-}"
+CLOUDFLARED_BIN="$(command -v cloudflared)"
+TUNNEL_HOME="$PROJECT_ROOT/runtime/cloudflared_home"
 PID_FILE="$PROJECT_ROOT/deployment/state/cloudflared.pid"
 LOG_FILE="$PROJECT_ROOT/deployment/logs/cloudflared.log"
 URL_FILE="$PROJECT_ROOT/deployment/state/tunnel_url.txt"
 
-mkdir -p "$PROJECT_ROOT/deployment/state" "$PROJECT_ROOT/deployment/logs"
+mkdir -p "$PROJECT_ROOT/deployment/state" "$PROJECT_ROOT/deployment/logs" "$TUNNEL_HOME"
+chmod 700 "$TUNNEL_HOME"
 
 if [[ -f "$PID_FILE" ]] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
   echo "Cloudflare tunnel already running (PID $(cat "$PID_FILE"))."
@@ -53,13 +70,15 @@ if [[ -n "$TUNNEL_NAME" ]]; then
     echo "See deployment/cloudflare/README.md for named-tunnel setup." >&2
     exit 1
   fi
-  nohup cloudflared tunnel --config "$TUNNEL_CONFIG" run "$TUNNEL_NAME" \
+  nohup env -i PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" HOME="$TUNNEL_HOME" \
+    "$CLOUDFLARED_BIN" tunnel --config "$TUNNEL_CONFIG" run "$TUNNEL_NAME" \
     --no-autoupdate > "$LOG_FILE" 2>&1 &
 else
   # Quick tunnel mode: --allowed-mail enforces Cloudflare Access email OTP.
   ALLOWED_MAIL="${CLOUDFLARE_ALLOWED_MAIL:-tuhindas9073@gmail.com}"
   echo "Quick Tunnel email restriction: $ALLOWED_MAIL" >&2
-  nohup cloudflared tunnel \
+  nohup env -i PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" HOME="$TUNNEL_HOME" \
+    "$CLOUDFLARED_BIN" tunnel \
     --url "$LOCAL_URL" \
     --allowed-mail "$ALLOWED_MAIL" \
     --no-autoupdate \
