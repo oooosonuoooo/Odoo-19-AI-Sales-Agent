@@ -1,0 +1,71 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*secret*
+*credentials*
+*token*
+!docs/**/SECURITY*.md
+!docs/**/security*
+!addons/ai_sales_agent/security/**
+!addons/ai_sales_agent/services/security.py
+!addons/ai_sales_agent/tests/**
+!tests/**
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Odoo Runtime & Databases
+runtime/antigravity_home/
+runtime/sockets/
+runtime/logs/
+runtime/state/
+runtime/pgdata/
+runtime/filestore/
+runtime/backups/
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql
+!demo/*.sql
+!addons/**/data/**
+!addons/**/demo/**
+
+# Cloudflared & Deployment State
+deployment/state/
+deployment/logs/
+*.tunnel.json
+*.pid
+
+# Docs / Build Outputs
+site/
+.cache/
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+
+# Large Media / Temp Recordings (Final curated deliverables live in Odoo-AI-Sales-Agent-Submission/ or release assets)
+*.raw.mkv
+*.raw.mp4
+tmp_*/
