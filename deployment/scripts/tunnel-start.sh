@@ -3,10 +3,11 @@
 #
 # Modes:
 #   quick  (default) - `cloudflared tunnel --url ...` free Quick Tunnel.
-#                      IMPORTANT: Quick Tunnels CANNOT enforce email/Access
-#                      restrictions. Anyone with the URL reaches the Odoo
-#                      login page. Protection relies on Odoo authentication.
-#                      The URL changes on every restart.
+#                      cloudflared >= 2025.x supports --allowed-mail on Quick
+#                      Tunnels, which enforces a Cloudflare Access email OTP
+#                      gate before traffic reaches Odoo. The URL changes on
+#                      every restart and there is no uptime guarantee while
+#                      this machine is offline.
 #   named  - `cloudflared tunnel run <name>` using a named tunnel created via
 #                      `cloudflared tunnel login` + `cloudflared tunnel create`.
 #                      Set CLOUDFLARE_TUNNEL_NAME and CLOUDFLARE_TUNNEL_CONFIG
@@ -55,13 +56,12 @@ if [[ -n "$TUNNEL_NAME" ]]; then
   nohup cloudflared tunnel --config "$TUNNEL_CONFIG" run "$TUNNEL_NAME" \
     --no-autoupdate > "$LOG_FILE" 2>&1 &
 else
-  # Quick tunnel mode: no Access/email restriction is possible.
-  echo "WARNING: Quick Tunnels cannot restrict by email. The public URL will" >&2
-  echo "expose the Odoo login page to anyone who has the URL. For reviewer" >&2
-  echo "email restriction, set up a named tunnel + Cloudflare Access policy" >&2
-  echo "(see deployment/cloudflare/README.md)." >&2
+  # Quick tunnel mode: --allowed-mail enforces Cloudflare Access email OTP.
+  ALLOWED_MAIL="${CLOUDFLARE_ALLOWED_MAIL:-tuhindas9073@gmail.com}"
+  echo "Quick Tunnel email restriction: $ALLOWED_MAIL" >&2
   nohup cloudflared tunnel \
     --url "$LOCAL_URL" \
+    --allowed-mail "$ALLOWED_MAIL" \
     --no-autoupdate \
     > "$LOG_FILE" 2>&1 &
 fi

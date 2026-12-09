@@ -28,9 +28,13 @@ deployment/scripts/tunnel-start.sh
 - Prints a random `https://<random>.trycloudflare.com` URL.
 - The URL **changes every restart** and has no uptime guarantee while the
   machine is off.
-- **Limitation**: Quick Tunnels cannot enforce Cloudflare Access / email
-  restriction. Anyone with the URL reaches the Odoo login page. Protection is
-  Odoo's own authentication + CSRF + session handling.
+- **Email restriction (cloudflared ≥ 2025.x)**: `tunnel-start.sh` passes
+  `--allowed-mail "$CLOUDFLARE_ALLOWED_MAIL"` (default
+  `tuhindas9073@gmail.com`). Cloudflare Access then requires a one-time email
+  OTP for that address before any traffic reaches Odoo. Verify in the tunnel
+  log: `Allowed recipients: N address`.
+- To allow additional reviewers, set `CLOUDFLARE_ALLOWED_MAIL` to a
+  comma-separated list before starting the tunnel.
 - Do **not** share the URL publicly; share only with the authorised reviewer.
 
 Stop with `deployment/scripts/tunnel-stop.sh`; the current URL is stored in
@@ -78,5 +82,7 @@ This gives the required email-restricted HTTPS endpoint without any cost.
 - `cloudflared` runs as the local user; it only proxies HTTP to 127.0.0.1:8069.
 - Odoo must keep `proxy_mode = True` in `odoo.conf` when behind the tunnel so
   redirects/sessions use the public HTTPS host correctly.
-- Quick Tunnel URLs are unguessable but public-by-obscurity only — treat them
-  as secrets during the review window.
+- Quick Tunnel URLs are unguessable and now gated by Cloudflare Access email
+  OTP (`--allowed-mail`); still treat them as secrets during the review window
+  and re-verify the `Allowed recipients` line in `deployment/logs/cloudflared.log`
+  after every restart.
