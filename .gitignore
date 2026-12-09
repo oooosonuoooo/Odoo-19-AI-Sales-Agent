@@ -69,3 +69,6 @@ site/
 *.raw.mkv
 *.raw.mp4
 tmp_*/
+
+# Browser test artifacts (playwright-cli session snapshots)
+.playwright-cli/
