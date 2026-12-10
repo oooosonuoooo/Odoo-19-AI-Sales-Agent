@@ -1,0 +1,7 @@
+Browser-control availability check — NOT AVAILABLE
+
+Timestamp: 2026-12-10 19:27 IST.
+
+The computer-use inventory returned no apps and no browsers. A separate browser-check agent found `cua.listBrowsers()` empty and could not bind the `chrome` browser (`Browser is not available: chrome`). Chrome DevTools MCP opening the specified local Odoo URL timed out after 10 seconds.
+
+No tabs were inspected, no page was navigated, and no credentials or other data were entered. This check does not establish authenticated browser acceptance.

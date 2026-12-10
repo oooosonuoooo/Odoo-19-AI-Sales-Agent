@@ -1,18 +1,18 @@
 {
-  "generated_at_utc": "2026-12-10T13:31:44+00:00",
+  "generated_at_utc": "2026-12-10T14:53:26+00:00",
   "submission_root": "Odoo-AI-Sales-Agent-Submission",
   "file_count": 436,
   "self_reference_note": "release-manifest.json and SHA256SUMS are excluded from this inventory to avoid recursive checksums.",
   "files": [
     {
       "path": "00-Candidate-Status.md",
-      "size_bytes": 5766,
-      "sha256": "565e1db6625bd95205d6709273b1db0b8827e92541cb595cdf3ec21eea18c56b"
+      "size_bytes": 5874,
+      "sha256": "10c9b6e426b259874792e7c4502549770967b8f76c774681104eb294ed481969"
     },
     {
       "path": "01-Executive-Summary.pdf",
-      "size_bytes": 29369,
-      "sha256": "89c036c133ebd29388b7ab397aa3ac789ccd9e1b359da9084716809be4e79313"
+      "size_bytes": 30400,
+      "sha256": "4c078cef55e145a10ee64b4f81217c73e5fac9eafd7ddcd44fed96937c97c963"
     },
     {
       "path": "02-BRD.pdf",
@@ -61,8 +61,8 @@
     },
     {
       "path": "11-Test-Report.pdf",
-      "size_bytes": 140100,
-      "sha256": "dcbbcea63a2bc3555f6d7363cc6425fad87a6a456c59d340172ae5a6fd18f49a"
+      "size_bytes": 141405,
+      "sha256": "67ef47dddfc991de1f46642309f8a82c31b49f410949ff9046d1129e150ae53d"
     },
     {
       "path": "12-Deployment-Guide.pdf",
@@ -86,13 +86,13 @@
     },
     {
       "path": "16-Project-Presentation.pptx",
-      "size_bytes": 442322,
-      "sha256": "f837119bb93a707d90f407e1f4cb7f47f5aeb1a4f49b094b44663a2a8dc5b5e8"
+      "size_bytes": 442560,
+      "sha256": "c3e0ff76a935bef0692b51b390ee987b11d3041bc32b2bb1413fd9e5e6ca08c6"
     },
     {
       "path": "17-Project-Presentation.pdf",
-      "size_bytes": 631788,
-      "sha256": "98be6aa1f6019e5d44dbc53e1844a4e1747bcbcb1894719737f4eeffda88ded6"
+      "size_bytes": 632131,
+      "sha256": "04597e4cd0281eec310845af51312a19b5e3469134b8057968a7bdbe410b2405"
     },
     {
       "path": "18-ai_sales_agent.zip",
@@ -106,8 +106,8 @@
     },
     {
       "path": "21-Submission-Checklist.pdf",
-      "size_bytes": 41894,
-      "sha256": "17fa1497303fb622720cc4aa0c0766aa1f5032a15f7623890caee24c1ea9c8d9"
+      "size_bytes": 42266,
+      "sha256": "72c8d78211696ac315f7d7fa8b42829bc404bbd6f9f8ce2110e4fa015f849747"
     },
     {
       "path": "22-Project-Access-Information.pdf",
@@ -116,13 +116,13 @@
     },
     {
       "path": "23-Current-Project-Status.md",
-      "size_bytes": 2834,
-      "sha256": "60240b428f19271602f6b442c96f7238d79834b1817c6576715ab0e5310ea237"
+      "size_bytes": 3008,
+      "sha256": "56f683be00476db7abda8a102cf861a2df50522375a63a4848aae2aad3a6029c"
     },
     {
       "path": "README.md",
-      "size_bytes": 1599,
-      "sha256": "f8bfc08d09f687253a10d01519b9a92986bf762cdb1c48ae2702bd8f0321ace5"
+      "size_bytes": 1730,
+      "sha256": "15de0b0c45d6b2f65e20bd5fdc6a97caa33815c254a298c3082195911a906b36"
     },
     {
       "path": "diagrams/ai-request-flow.dot",
@@ -1761,8 +1761,8 @@
     },
     {
       "path": "source-docs/docs/submission/checklist.md",
-      "size_bytes": 3509,
-      "sha256": "d8fdf511a37390d9fa6051b321325af259a98505a7382780b6ec9cd0edf865b7"
+      "size_bytes": 3673,
+      "sha256": "a9c6f9b1013e15a1cbb2a1852d5318f59b52bed1ae65b84812fe3316ffc37f95"
     },
     {
       "path": "source-docs/docs/submission/client-email-draft.md",
@@ -1771,23 +1771,23 @@
     },
     {
       "path": "source-docs/docs/submission/client-submission-email-draft.md",
-      "size_bytes": 4772,
-      "sha256": "b53018716c6403de2042b2a7ee9eccb17b2e2ffb260e32b4ad9db0ed55362c87"
+      "size_bytes": 5086,
+      "sha256": "d835b51645376e7e8ae6681b85cabb091787cc658f06b6ee08bdb1adb5cbc2b7"
     },
     {
       "path": "source-docs/docs/submission/executive-summary.md",
-      "size_bytes": 3817,
-      "sha256": "af69056686fc70a19793824165787547125800a6b3379154617e13937088f79c"
+      "size_bytes": 4037,
+      "sha256": "0ef91d7a40ca8835c5a58c70994f3fb31b7c177acff7f6c13007365691d02f5b"
     },
     {
       "path": "source-docs/docs/submission/status.md",
-      "size_bytes": 5766,
-      "sha256": "565e1db6625bd95205d6709273b1db0b8827e92541cb595cdf3ec21eea18c56b"
+      "size_bytes": 5874,
+      "sha256": "10c9b6e426b259874792e7c4502549770967b8f76c774681104eb294ed481969"
     },
     {
       "path": "source-docs/docs/testing/acceptance-and-security-matrix.md",
-      "size_bytes": 41884,
-      "sha256": "172e4ee35667627c013017c6728ac9a347b6ece3796152bf0946a2ad8685babe"
+      "size_bytes": 42961,
+      "sha256": "a8cf64d28523402a87c9a41bd1344d78720c971c5d70c75f86fc842ee4cc6a04"
     },
     {
       "path": "source-docs/docs/testing/evidence/antigravity-quota-exhaustion-2026-12-09.txt",
@@ -1805,6 +1805,11 @@
       "sha256": "92c2dc434ac31be03af904d7805aa8e8b9f144d2aa0c721160484b60733a60c1"
     },
     {
+      "path": "source-docs/docs/testing/evidence/browser-control-check-2026-12-10.txt",
+      "size_bytes": 535,
+      "sha256": "b6c355de80f79d2fd95aba439517da769b1b8f7505d25494eab6145f86b533e5"
+    },
+    {
       "path": "source-docs/docs/testing/evidence/browser-current-tab-check-2026-12-10.txt",
       "size_bytes": 790,
       "sha256": "dd4262fab3f1be7736c8dc243ddf577ff1fbf5de7dd3d4e6646d4a1c122967a9"
@@ -1813,11 +1818,6 @@
       "path": "source-docs/docs/testing/evidence/browser-local-login-2026-12-10.txt",
       "size_bytes": 887,
       "sha256": "7a9cc3151c3693bd7d7bdea74b21694935aa89d9718ba71751d4aca3997ff5d3"
-    },
-    {
-      "path": "source-docs/docs/testing/evidence/cua-browser-inventory-2026-12-10.txt",
-      "size_bytes": 777,
-      "sha256": "032441c4368253bdfc94a78a045fc2203211da85556ce8a14d73064f5c39c1cf"
     },
     {
       "path": "source-docs/docs/testing/evidence/github-privacy-2026-12-09.txt",
@@ -1853,11 +1853,6 @@
       "path": "source-docs/docs/testing/evidence/mkdocs-strict-final-package-2026-12-10.txt",
       "size_bytes": 547,
       "sha256": "f2741710a8511331d04c0a020e1235ba5b423d8952735c12ea1a7950cc711708"
-    },
-    {
-      "path": "source-docs/docs/testing/evidence/mkdocs-strict-t019-2026-12-10.txt",
-      "size_bytes": 979,
-      "sha256": "e122dd8d08cd5a968dbe202071af97474cc84e1c5c21c01fcf28e775172a6b1b"
     },
     {
       "path": "source-docs/docs/testing/evidence/model-proposal-verification-2026-12-09.txt",
@@ -1981,13 +1976,18 @@
     },
     {
       "path": "source-docs/docs/testing/evidence/zip-install-2026-12-10.txt",
-      "size_bytes": 1298,
-      "sha256": "9b63d3f174eeeb34cacfb67e6542dc5a9c3bc80f9a9e63391e804cf9b34646d8"
+      "size_bytes": 1587,
+      "sha256": "e958c23f3a4cbb2f3379a6905a7eec30411dea66a71b66538a743157439e5f42"
+    },
+    {
+      "path": "source-docs/docs/testing/evidence/zip-install-success-2026-12-10.txt",
+      "size_bytes": 2549,
+      "sha256": "82ce422ab1ff75a0123328cfc7fe3c62bf9223260b0aa79c1c3466c0a9cfef1e"
     },
     {
       "path": "source-docs/docs/testing/test-status.md",
-      "size_bytes": 6887,
-      "sha256": "d21ad6d511fb2afc93dc0f684eec6d7490248f2a80f93534e2a80e3317928d32"
+      "size_bytes": 7214,
+      "sha256": "7df64e405a2cdb4a25885720a627517c411450a1cdc2c0c6267885c9a371909a"
     },
     {
       "path": "source-docs/docs/user-manual/end-user-manual.md",
@@ -2015,6 +2015,11 @@
       "sha256": "92c2dc434ac31be03af904d7805aa8e8b9f144d2aa0c721160484b60733a60c1"
     },
     {
+      "path": "test-evidence/browser-control-check-2026-12-10.txt",
+      "size_bytes": 535,
+      "sha256": "b6c355de80f79d2fd95aba439517da769b1b8f7505d25494eab6145f86b533e5"
+    },
+    {
       "path": "test-evidence/browser-current-tab-check-2026-12-10.txt",
       "size_bytes": 790,
       "sha256": "dd4262fab3f1be7736c8dc243ddf577ff1fbf5de7dd3d4e6646d4a1c122967a9"
@@ -2023,11 +2028,6 @@
       "path": "test-evidence/browser-local-login-2026-12-10.txt",
       "size_bytes": 887,
       "sha256": "7a9cc3151c3693bd7d7bdea74b21694935aa89d9718ba71751d4aca3997ff5d3"
-    },
-    {
-      "path": "test-evidence/cua-browser-inventory-2026-12-10.txt",
-      "size_bytes": 777,
-      "sha256": "032441c4368253bdfc94a78a045fc2203211da85556ce8a14d73064f5c39c1cf"
     },
     {
       "path": "test-evidence/github-privacy-2026-12-09.txt",
@@ -2063,11 +2063,6 @@
       "path": "test-evidence/mkdocs-strict-final-package-2026-12-10.txt",
       "size_bytes": 547,
       "sha256": "f2741710a8511331d04c0a020e1235ba5b423d8952735c12ea1a7950cc711708"
-    },
-    {
-      "path": "test-evidence/mkdocs-strict-t019-2026-12-10.txt",
-      "size_bytes": 979,
-      "sha256": "e122dd8d08cd5a968dbe202071af97474cc84e1c5c21c01fcf28e775172a6b1b"
     },
     {
       "path": "test-evidence/model-proposal-verification-2026-12-09.txt",
@@ -2181,8 +2176,13 @@
     },
     {
       "path": "test-evidence/zip-install-2026-12-10.txt",
-      "size_bytes": 1298,
-      "sha256": "9b63d3f174eeeb34cacfb67e6542dc5a9c3bc80f9a9e63391e804cf9b34646d8"
+      "size_bytes": 1587,
+      "sha256": "e958c23f3a4cbb2f3379a6905a7eec30411dea66a71b66538a743157439e5f42"
+    },
+    {
+      "path": "test-evidence/zip-install-success-2026-12-10.txt",
+      "size_bytes": 2549,
+      "sha256": "82ce422ab1ff75a0123328cfc7fe3c62bf9223260b0aa79c1c3466c0a9cfef1e"
     }
   ]
 }

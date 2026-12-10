@@ -12,7 +12,7 @@ This packet is an incomplete working proof of concept, not a release or completi
 
 - `01`–`15`, `21`, and `22`: project documentation PDFs.
 - `16-Project-Presentation.pptx` and `17-Project-Presentation.pdf`: the 15-slide editable deck and reviewed PDF export. Native PowerPoint and first-party PPTX importer validation were not performed.
-- `18-ai_sales_agent.zip`: source-synchronized module archive. CRC and source-byte checks passed, but installation from the exact ZIP failed during PostgreSQL recovery; installability is not established.
+- `18-ai_sales_agent.zip`: the exact 43-entry archive (SHA-256 `acd24297f9fc8847c1bb1c74e2c5bfc86f0fc1741b0f247b52f11dfbf37ba19e`) installed in two disposable Odoo 19/PostgreSQL 18.7 databases. This does not establish live AI or authenticated UI acceptance; earlier failed and timed-out attempts remain historical in `test-evidence/`.
 - `20-Demonstration-Script.md`: capture plan only. No MP4 is included because successful live AI flows were not verified.
 - `docs-site/`, `source-docs/`, `diagrams/`, `screenshots/`, and `test-evidence/`: documentation and supporting evidence.
 - `release-manifest.json` and `SHA256SUMS`: the single canonical packet inventory and integrity pair. Regenerate and verify both after any packet edit.

@@ -32,7 +32,7 @@ This checklist is an open work tracker. A checkbox is marked complete only when 
 - [ ] MkDocs site builds strictly and remains accessible locally.
 - [x] Editable 12–15 slide deck and PDF are reviewed against actual screenshots and current results; 15 slides/pages, embedded architecture and UI captures, and no visible clipping. Artifact Tool first-party import/native PowerPoint execution remains unverified.
 - [ ] Genuine 5–10 minute MP4 demo, narration script, and subtitle file are produced.
-- [ ] Installable `ai_sales_agent` ZIP, release manifest, and checksums are verified.
+- [x] Exact `ai_sales_agent` ZIP installs in the documented disposable Odoo 19/PostgreSQL 18.7 environment; final release manifest and checksums are verified after the package refresh.
 - [ ] Secret and licence scans pass on the final tree and Git history.
 - [ ] Private GitHub release is published by the designated coordinator only after approval gates.
 - [ ] Development time is reported from measured records without invented effort.
@@ -40,5 +40,5 @@ This checklist is an open work tracker. A checkbox is marked complete only when 
 
 ## Current result
 
-The exact submission ZIP passed archive-integrity checks, but a disposable ZIP-only Odoo installation attempt failed: Odoo exited 255 while PostgreSQL entered recovery during product dependency loading; the cause is unknown. This does not establish an add-on defect or a successful ZIP installation. Some source, unit, fixture, isolated-worker, and tunnel evidence exists. The add-on integration and acceptance gates remain open. See [Test Status](../testing/test-status.md), [Submission Status](status.md), and the canonical coordination `FINAL_CHECKLIST.md` before making any delivery claim.
+The exact submission ZIP installed successfully in two disposable Odoo 19/PostgreSQL 18.7 databases; Odoo exited 0 and read-only PostgreSQL checks confirmed `ai_sales_agent=installed`. Earlier recovery and timeout attempts remain historical. This closes the archive-install check for the tested environment only. Live AI, authenticated browser flows, production security boundaries, protected remote access, a genuine demo video, reviewer access, and final time/cost reconciliation remain open. See [Test Status](../testing/test-status.md), [Submission Status](status.md), and the canonical coordination `FINAL_CHECKLIST.md` before making any delivery claim.
 

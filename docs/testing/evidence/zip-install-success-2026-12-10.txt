@@ -1,0 +1,18 @@
+Exact submission ZIP installation — PASS
+
+Evidence snapshot: 2026-12-10, after the 13:36 IST successful retry.
+Artifact: Odoo-AI-Sales-Agent-Submission/18-ai_sales_agent.zip
+SHA-256: acd24297f9fc8847c1bb1c74e2c5bfc86f0fc1741b0f247b52f11dfbf37ba19e
+Archive: 43 entries; ZIP CRC check passed; module root ai_sales_agent/__manifest__.py present.
+
+Two disposable Odoo installation runs succeeded against this exact archive:
+
+1. `codex-root-05` reported the later retry at 13:36:30 IST: Odoo 19.0 exited 0, and a read-only PostgreSQL query returned `ai_sales_agent` state `installed`. PostgreSQL was healthy and `OOMKilled=false`. The run used PostgreSQL 18.7-bookworm and Odoo 19.0, an internal-only Docker network, no host ports, synthetic temporary DB credentials, a read-only ZIP mount, and memory caps of 768 MiB for PostgreSQL and 1280 MiB for Odoo. Cleanup left no test containers, networks, or volumes.
+
+2. An independent run by `codex-root-final-audit-20261210` used the same ZIP hash with Odoo 19.0 and PostgreSQL 18.7-bookworm. The temporary network was internal-only, with no host ports or external network, the ZIP was mounted read-only, and the containers were capped at 512 MiB for PostgreSQL and 1024 MiB for Odoo. The Odoo log recorded 57 modules loaded and `Modules loaded` at 2026-12-10 08:04:29 UTC (13:34:29 IST); the Odoo CLI exited 0 and a read-only PostgreSQL query returned `installed`. The ephemeral test network, containers, extraction, and environment file were removed. The existing Odoo/PostgreSQL services were untouched.
+
+The successful command scope was a clean database install of `ai_sales_agent` using the built-in Odoo addons plus the extracted ZIP directory, `--stop-after-init`, and `--without-demo=all`. Temporary DB passwords were generated locally and were not printed or retained.
+
+Historical attempts are retained separately: the 11:30 IST attempt exited 255 while PostgreSQL entered recovery; a 13:30 retry timed out after 180 seconds without an Odoo exit-0 result; and one test-harness startup attempt initially used the wrong PostgreSQL 18 data-directory mount and stopped before Odoo ran. None of those attempts is represented as a module failure or pass. The two later exit-0 installs establish that this exact ZIP installs in the documented disposable Odoo 19/PostgreSQL 18.7 environment.
+
+This result establishes archive installation in those isolated environments only. It does not establish live Antigravity behavior, authenticated UI acceptance, worker isolation, or protected external deployment.
