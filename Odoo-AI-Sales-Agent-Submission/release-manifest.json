@@ -1,25 +1,13 @@
 {
-  "package_status": "working-candidate",
-  "generated_at": "2026-12-10T12:50:28+05:30",
-  "project": "Odoo 19 AI Sales Agent",
-  "developer": "Tuhin Das",
-  "repository": "https://github.com/oooosonuoooo/Odoo-19-AI-Sales-Agent",
-  "repository_visibility": "Confirm against current GitHub evidence; not queried by this packaging step.",
-  "source_git_commit": "01c8c244f61bc31ace8912852d253e02e471414c",
-  "release": "not published by this packaging step",
-  "acceptance": "incomplete; see 00-Candidate-Status.md",
-  "demonstration_video": {
-    "status": "not-created",
-    "reason": "Do not fabricate footage; see current status and demonstration script."
-  },
-  "inventory_excludes": [
-    "release-manifest.json and SHA256SUMS are excluded from the manifest to avoid recursive checksums."
-  ],
+  "generated_at_utc": "2026-12-10T07:29:28+00:00",
+  "submission_root": "Odoo-AI-Sales-Agent-Submission",
+  "file_count": 436,
+  "self_reference_note": "release-manifest.json and SHA256SUMS are excluded from this inventory to avoid recursive checksums.",
   "files": [
     {
       "path": "00-Candidate-Status.md",
-      "size_bytes": 7640,
-      "sha256": "5c477f5c0b97147c9eacd3ed40237928f55fe5691d518540cd99f106d730dbbe"
+      "size_bytes": 7723,
+      "sha256": "81f6fe48c7b796dac626522dfcf7af43b0e435ce4490e6653b582898788e8fc4"
     },
     {
       "path": "01-Executive-Summary.pdf",
@@ -73,8 +61,8 @@
     },
     {
       "path": "11-Test-Report.pdf",
-      "size_bytes": 148720,
-      "sha256": "081787da2f116ac44d29181df0d1ef8fc7e86f2ddfe8675088b3c9a3df188892"
+      "size_bytes": 148728,
+      "sha256": "11615300ffd20731e1dc25ab668c56431072c7e141680e9c33efbc7c1f87d4af"
     },
     {
       "path": "12-Deployment-Guide.pdf",
@@ -118,8 +106,8 @@
     },
     {
       "path": "21-Submission-Checklist.pdf",
-      "size_bytes": 45454,
-      "sha256": "077961127a38b118cc59a9a2b8961b809b418038e63677d0a4d64ed48f942103"
+      "size_bytes": 45642,
+      "sha256": "60bbcf3ccb32f82254352d594d44a9929deef4b5cfe13e6d4118332499b8696b"
     },
     {
       "path": "22-Project-Access-Information.pdf",
@@ -128,13 +116,13 @@
     },
     {
       "path": "23-Current-Project-Status.md",
-      "size_bytes": 5134,
-      "sha256": "4461c665575fb7a490d18f2258b029338e044ea1b0828a77070ee73285e897a9"
+      "size_bytes": 5158,
+      "sha256": "20494689c6153cdd9534ad61ab422de811c9f3863a7e01a70a2c1839ccd7aec1"
     },
     {
       "path": "README.md",
       "size_bytes": 1542,
-      "sha256": "148b0fcd48619be288cad9e7d80a5e0d4b60001b4d420acd9f5166514d500f2c"
+      "sha256": "044d4378ac3a3b746700fbd76549632a03a77b3099f713df81b36e6d51ea15f1"
     },
     {
       "path": "diagrams/ai-request-flow.dot",
@@ -794,7 +782,7 @@
     {
       "path": "docs-site/index.html",
       "size_bytes": 22476,
-      "sha256": "b979cb188d7242d3ccb7b0bb9b453cb317ef1d2be5f62b4f756634a73ce37c9d"
+      "sha256": "7df9ec6ca2f716a00b8abb0d30af21710f4d1c81915ea93b1754652d22ccf355"
     },
     {
       "path": "docs-site/installation/installation-guide.html",
@@ -837,6 +825,11 @@
       "sha256": "82f3f1935c9d3a32b9035ede3cc5ba750106f6b676adbbf2e952b7a1168ec0d5"
     },
     {
+      "path": "docs-site/requirements.txt",
+      "size_bytes": 141,
+      "sha256": "898396d4c999d8ee3a668834aa55ef67bb0a3b5e761d84458de1a354caa16c78"
+    },
+    {
       "path": "docs-site/requirements/business-requirements.html",
       "size_bytes": 21339,
       "sha256": "959d63c7b0f09fd03d5ee71591ff0014e476c602370dd0d2b738a40807db25c2"
@@ -845,11 +838,6 @@
       "path": "docs-site/requirements/functional-requirements.html",
       "size_bytes": 21090,
       "sha256": "b1550ea01bf1cd8ad02b69ad1d6e793afef603d7853a971774c3b1c542afaa45"
-    },
-    {
-      "path": "docs-site/requirements.txt",
-      "size_bytes": 141,
-      "sha256": "898396d4c999d8ee3a668834aa55ef67bb0a3b5e761d84458de1a354caa16c78"
     },
     {
       "path": "docs-site/research/antigravity-isolation-audit.html",
@@ -888,8 +876,8 @@
     },
     {
       "path": "docs-site/search/search_index.json",
-      "size_bytes": 396314,
-      "sha256": "51ed3ca15a58f874574a8535f3b4bd8ac12b680546b45d259e4f5deca07534e5"
+      "size_bytes": 396502,
+      "sha256": "28003f91434fb7fc3932e242d3472425171b73b45facfbbc529f7b1edb1e6581"
     },
     {
       "path": "docs-site/search/worker.js",
@@ -938,8 +926,8 @@
     },
     {
       "path": "docs-site/submission/status.html",
-      "size_bytes": 24047,
-      "sha256": "b2942296a7a437b2d3cc4d72d7745ac3bac82be9fe393f6468e428f49d42341a"
+      "size_bytes": 24141,
+      "sha256": "e52abf300e775a3cbe40acceab58e97b0f3bc8b3a73cecaf0baf9b9272aec7b8"
     },
     {
       "path": "docs-site/testing/acceptance-and-security-matrix.html",
@@ -1028,8 +1016,8 @@
     },
     {
       "path": "docs-site/testing/evidence/mkdocs-strict-final-package-2026-12-10.txt",
-      "size_bytes": 589,
-      "sha256": "be30633b653b4f68435e42ae33260142ee7d73eacda0794193b5264527ffd2d9"
+      "size_bytes": 506,
+      "sha256": "46545edac15ccefa6b37d6ca5025d88c608c4ecb98f60548b49d1f4ad1b374d9"
     },
     {
       "path": "docs-site/testing/evidence/mkdocs-strict-t019-2026-12-10.txt",
@@ -1073,8 +1061,8 @@
     },
     {
       "path": "docs-site/testing/evidence/pdf-final-package-2026-12-10.txt",
-      "size_bytes": 134,
-      "sha256": "f84980c71176774466d473814c23876515c99dc9aa5b775034730db0973b7562"
+      "size_bytes": 1326,
+      "sha256": "c273db8e381e76a39ea34f1683c7df2510877c3399a0746b9a8fbbd9e70bd3b0"
     },
     {
       "path": "docs-site/testing/evidence/pdf-page-counts-2026-12-09.txt",
@@ -1303,8 +1291,8 @@
     },
     {
       "path": "docs-site/testing/test-status.html",
-      "size_bytes": 29064,
-      "sha256": "617321bbc26f02477b104a3bd80ce82b510e48666092aef23c974d73535de861"
+      "size_bytes": 29076,
+      "sha256": "d89117be8677b911f85ea023fc0bc656fd26631995ca4cf8be70aa9132bcbe32"
     },
     {
       "path": "docs-site/user-manual/end-user-manual.html",
@@ -1722,6 +1710,11 @@
       "sha256": "5973ceca9517215267a90e4c77d14e340c40fa3fe87fef5f9d91066b3c560e39"
     },
     {
+      "path": "source-docs/docs/requirements.txt",
+      "size_bytes": 141,
+      "sha256": "898396d4c999d8ee3a668834aa55ef67bb0a3b5e761d84458de1a354caa16c78"
+    },
+    {
       "path": "source-docs/docs/requirements/business-requirements.md",
       "size_bytes": 3918,
       "sha256": "2aac28d37d730ef3855c0fd47cb115e9a165e06d44c395f75db7098c2092b5cd"
@@ -1730,11 +1723,6 @@
       "path": "source-docs/docs/requirements/functional-requirements.md",
       "size_bytes": 4177,
       "sha256": "4e48071807667629b596fdf5171e1af347f2ed3e1bd4f8bf672d23c6d493ed6d"
-    },
-    {
-      "path": "source-docs/docs/requirements.txt",
-      "size_bytes": 141,
-      "sha256": "898396d4c999d8ee3a668834aa55ef67bb0a3b5e761d84458de1a354caa16c78"
     },
     {
       "path": "source-docs/docs/research/antigravity-isolation-audit.md",
@@ -1793,8 +1781,8 @@
     },
     {
       "path": "source-docs/docs/submission/status.md",
-      "size_bytes": 7640,
-      "sha256": "5c477f5c0b97147c9eacd3ed40237928f55fe5691d518540cd99f106d730dbbe"
+      "size_bytes": 7723,
+      "sha256": "81f6fe48c7b796dac626522dfcf7af43b0e435ce4490e6653b582898788e8fc4"
     },
     {
       "path": "source-docs/docs/testing/acceptance-and-security-matrix.md",
@@ -1863,8 +1851,8 @@
     },
     {
       "path": "source-docs/docs/testing/evidence/mkdocs-strict-final-package-2026-12-10.txt",
-      "size_bytes": 541,
-      "sha256": "95d657b1104521eeaf8ca3615ffedeb03a2844dc63e4a995152e9fecec271ad0"
+      "size_bytes": 506,
+      "sha256": "46545edac15ccefa6b37d6ca5025d88c608c4ecb98f60548b49d1f4ad1b374d9"
     },
     {
       "path": "source-docs/docs/testing/evidence/mkdocs-strict-t019-2026-12-10.txt",
@@ -1888,8 +1876,8 @@
     },
     {
       "path": "source-docs/docs/testing/evidence/pdf-final-package-2026-12-10.txt",
-      "size_bytes": 403,
-      "sha256": "1525ff138f1bf9cd9fde9ca01b8ce5a54842c082849d4ba174b5e0ede4516700"
+      "size_bytes": 1326,
+      "sha256": "c273db8e381e76a39ea34f1683c7df2510877c3399a0746b9a8fbbd9e70bd3b0"
     },
     {
       "path": "source-docs/docs/testing/evidence/presentation-artifact-tool-2026-12-10.txt",
@@ -1998,8 +1986,8 @@
     },
     {
       "path": "source-docs/docs/testing/test-status.md",
-      "size_bytes": 11943,
-      "sha256": "d3246554bce3abadc16f4113067f482eab75783fcbdca62a3f4ec639735e6f06"
+      "size_bytes": 11955,
+      "sha256": "bbe7a613d238aaa9f068c9fea8f44279f0e7c8c5c7e650bd3e31d7ee259a3481"
     },
     {
       "path": "source-docs/docs/user-manual/end-user-manual.md",
@@ -2073,8 +2061,8 @@
     },
     {
       "path": "test-evidence/mkdocs-strict-final-package-2026-12-10.txt",
-      "size_bytes": 541,
-      "sha256": "95d657b1104521eeaf8ca3615ffedeb03a2844dc63e4a995152e9fecec271ad0"
+      "size_bytes": 506,
+      "sha256": "46545edac15ccefa6b37d6ca5025d88c608c4ecb98f60548b49d1f4ad1b374d9"
     },
     {
       "path": "test-evidence/mkdocs-strict-t019-2026-12-10.txt",
@@ -2098,8 +2086,8 @@
     },
     {
       "path": "test-evidence/pdf-final-package-2026-12-10.txt",
-      "size_bytes": 403,
-      "sha256": "1525ff138f1bf9cd9fde9ca01b8ce5a54842c082849d4ba174b5e0ede4516700"
+      "size_bytes": 1326,
+      "sha256": "c273db8e381e76a39ea34f1683c7df2510877c3399a0746b9a8fbbd9e70bd3b0"
     },
     {
       "path": "test-evidence/presentation-artifact-tool-2026-12-10.txt",
