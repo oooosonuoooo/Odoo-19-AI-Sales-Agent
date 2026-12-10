@@ -258,7 +258,7 @@
                     <div class="col-md-9" role="main">
 
 <h1 id="client-submission-status">Client Submission Status<a class="headerlink" href="#client-submission-status" title="Permanent link">&para;</a></h1>
-<p><strong>Snapshot:</strong> 10 December 2026, 12:25 IST. This is a working status report, not a completion certificate. The project is not ready for final acceptance because live AI, security, browser, tunnel, and release gates remain open.</p>
+<p><strong>Snapshot:</strong> 10 December 2026, 12:49 IST. This is a working status report, not a completion certificate. The project is not ready for final acceptance because live AI, security, browser, tunnel, and release gates remain open.</p>
 <h2 id="current-deliverable-state">Current deliverable state<a class="headerlink" href="#current-deliverable-state" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -270,7 +270,7 @@
 <tbody>
 <tr>
 <td>Private GitHub repository</td>
-<td>Verified private in the recorded check. Core source commit 90d94a1 is already on private main; the current docs, T-009 updates, and submission candidate are awaiting the final commit/push. No GitHub release was listed in the recorded release check.</td>
+<td>Verified private. The docs, T-009 updates, and submission candidate were pushed to private <code>main</code> at commit <code>01c8c244</code>; the remote hash matched. This status snapshot predates the current metadata follow-up. No GitHub release was created.</td>
 </tr>
 <tr>
 <td>Odoo module</td>
@@ -302,11 +302,11 @@
 </tr>
 <tr>
 <td>Documentation sources</td>
-<td>Test status, matrix, security and submission notes include the 62 full-suite count, latest 13 focused checks, failed ZIP-only installation evidence, and the one-shot empty browser inventory. MkDocs 1.6.1 strict build passed at 12:25 IST with 188 files; the 188-file site is synced in this package. <a href="../testing/evidence/mkdocs-strict-final-package-2026-12-10.txt">Build evidence</a>.</td>
+<td>Test status, matrix, security and submission notes include the 62 full-suite count, latest 13 focused checks, failed ZIP-only installation evidence, and the one-shot empty browser inventory. The final MkDocs 1.6.1 strict build passed at 12:47 IST with 189 files. <a href="../testing/evidence/mkdocs-strict-final-package-2026-12-10.txt">Build evidence</a>.</td>
 </tr>
 <tr>
 <td>PDFs and docs site</td>
-<td>Documentation PDFs 01–15 and 21–22 were rebuilt from corrected Markdown at 12:09–12:10 IST; PDF 11 and 21 were refreshed after the latest test/status edit. Text/page checks passed; detailed visual review remains limited.</td>
+<td>PDFs 01–15 and 21–22 were regenerated at 12:49 IST. <code>pdfinfo</code> and text-extraction checks passed for 18 PDFs / 132 pages with no empty pages. Detailed visual review of every documentation page is not certified. <a href="../testing/evidence/pdf-final-package-2026-12-10.txt">Final PDF check</a>.</td>
 </tr>
 <tr>
 <td>Presentation</td>
@@ -322,7 +322,7 @@
 </tr>
 <tr>
 <td>Manifest, checksums, README</td>
-<td>The package README has been restored and refreshed. The package generator writes <code>release-manifest.json</code> and <code>SHA256SUMS</code>; these are regenerated and verified after the final package edits.</td>
+<td>The package README has been restored and refreshed. The package generator writes <code>release-manifest.json</code> and <code>SHA256SUMS</code>; exact-file and checksum verification passed after the final package edits.</td>
 </tr>
 <tr>
 <td>Test screenshots/evidence</td>
@@ -343,7 +343,7 @@
 <li>Preserve the live-Antigravity quota/authorization blocker. Do not claim live acceptance or make further calls under the current instruction.</li>
 <li>Resolve the network/egress boundary, prove direct database access is blocked, narrow the mounted session bus to authorized Secret Service operations, and independently verify keyring/isolated-home credential scope before any worker/tunnel start.</li>
 <li>Complete browser-based acceptance for all achievable flows; retain accurate scope and evidence for any scenario blocked by live AI.</li>
-<li>Refresh any affected PDF or site page after source changes, then verify the final package evidence and checksums.</li>
+<li>The final status correction was followed by a strict site/PDF rebuild and package checksum verification.</li>
 <li>Generate and verify the final manifest/checksums and rerun the redacted package/history secret scan after the package freeze. A package-root scan at 12:07 reported zero findings before the last source/site refresh. Rebuild the module ZIP only if add-on source changes; the current ZIP integrity passed but its isolated install attempt failed during PostgreSQL recovery.</li>
 <li>Capture a real demonstration video only after the demonstrated features pass; otherwise clearly record that the video remains blocked.</li>
 <li>Confirm current service state, local URLs, restart instructions, reviewer access requirements, development duration, and actual expenditure.</li>

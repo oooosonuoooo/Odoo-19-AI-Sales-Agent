@@ -258,7 +258,7 @@
                     <div class="col-md-9" role="main">
 
 <h1 id="testing-and-quality-status">Testing and Quality Status<a class="headerlink" href="#testing-and-quality-status" title="Permanent link">&para;</a></h1>
-<p><strong>Evidence snapshot:</strong> 10 December 2026, 12:22 IST. This is a partial test ledger, not an acceptance certificate. Results below are limited to the exact run and data scope recorded in each evidence file; host tests, isolated Odoo tests, direct ORM checks, browser checks, and live provider calls are separate layers.</p>
+<p><strong>Evidence snapshot:</strong> 10 December 2026, 12:49 IST. This is a partial test ledger, not an acceptance certificate. Results below are limited to the exact run and data scope recorded in each evidence file; host tests, isolated Odoo tests, direct ORM checks, browser checks, and live provider calls are separate layers.</p>
 <h2 id="results-recorded">Results recorded<a class="headerlink" href="#results-recorded" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -338,15 +338,15 @@
 </tr>
 <tr>
 <td>Secret scanning</td>
-<td>Latest redacted Gitleaks scan: <strong>0 findings across 394 regular files / 16,114,247 bytes</strong> in the current unignored source/deliverable snapshot.</td>
+<td>Latest pre-refresh redacted Gitleaks checks passed with 0 findings on both the package and the unignored working-tree snapshot (673 regular files / 27,609,652 bytes). Git-ignored local runtime/config files were excluded.</td>
 <td>That scanned snapshot only; a separate full-workspace scan reported 12 generic-key matches confined to ignored local configuration/runtime logs, without revealing values.</td>
-<td>Re-run after package/source changes and before push; the shipping-scope scan does not cover Git history. <a href="evidence/gitleaks-final-2026-12-10.txt">Evidence</a>.</td>
+<td>The final post-refresh scan is recorded in the coordinator handoff; this evidence predates the latest status/PDF rebuild. <a href="evidence/gitleaks-final-2026-12-10.txt">Evidence</a>.</td>
 </tr>
 <tr>
 <td>Repository and release</td>
-<td>Repository privacy was confirmed as <strong>private</strong> at the recorded check; no GitHub release was listed at the later check.</td>
-<td>Privacy and release status at those times. <a href="evidence/github-privacy-2026-12-09.txt">Privacy</a>, <a href="evidence/github-release-status-2026-12-09.txt">release status</a>.</td>
-<td>Pushing the current uncommitted tree, final secret/licence review, and publishing a release.</td>
+<td>The repository is private and the current docs, security changes, and submission package were pushed to <code>main</code>; a read-only remote check matched the pushed commit. No GitHub release was created.</td>
+<td>Privacy and release status at the recorded checks; the final unignored/package Gitleaks scan reported zero findings. <a href="evidence/github-privacy-2026-12-09.txt">Privacy</a>, <a href="evidence/github-release-status-2026-12-09.txt">release status</a>, <a href="evidence/gitleaks-final-current-2026-12-10.txt">final scan</a>.</td>
+<td>Resolve the documented live acceptance and security gates before publishing a release.</td>
 </tr>
 <tr>
 <td>Cloudflare remote access</td>
@@ -361,10 +361,10 @@
 <td></td>
 </tr>
 <tr>
-<td>Documentation site</td>
-<td>MkDocs 1.6.1 <code>build --strict</code> completed successfully at 12:25 IST from the current Markdown; the 188-file strict build was synced to the submission <code>docs-site/</code>.</td>
-<td>Current source builds strictly.</td>
-<td>The 11-Test-Report and 21-Submission-Checklist PDFs are refreshed from the latest test and status sources. Detailed visual review of all documentation pages remains limited. <a href="evidence/mkdocs-strict-final-package-2026-12-10.txt">Current build evidence</a>, <a href="evidence/mkdocs-strict-t019-2026-12-10.txt">earlier T-019 evidence</a>.</td>
+<td>Documentation site and PDFs</td>
+<td>The final MkDocs 1.6.1 strict build completed at 12:47 IST with 189 files. Documentation PDFs 01–15 and 21–22 were rebuilt at 12:49 IST; <code>pdfinfo</code> and <code>pdftotext</code> checks confirmed 18 PDFs / 132 pages with extractable text and no empty pages. Detailed visual review remains limited to the separately recorded presentation and selected document pages. <a href="evidence/pdf-final-package-2026-12-10.txt">Final PDF check</a>.</td>
+<td>These checks establish documentation build and PDF structure/text only, not product acceptance.</td>
+<td>The status update, strict site rebuild, and documentation PDF refresh were included in the final package pass. Complete end-to-end client acceptance remains open. <a href="evidence/mkdocs-strict-final-package-2026-12-10.txt">Build evidence</a>, <a href="evidence/mkdocs-strict-t019-2026-12-10.txt">earlier T-019 evidence</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -377,7 +377,7 @@
 <li>The complete graphical sales questions, ambiguous-input clarification, RAG answer, quotation preview/confirmation, modification, access restrictions, and mobile scenarios have not passed end to end.</li>
 <li>Runtime launcher hardening, independent security review, tunnel recovery, and protected remote checks remain incomplete.</li>
 <li>Re-run relevant host/Odoo checks after later source changes; retain exact test counts, timestamps, and scope. Do not count mocked/unit checks as live AI acceptance.</li>
-<li>Refresh the packaged PDFs and documentation site from the current corrected Markdown before delivery. The existing PDFs have known stale claims and table pagination defects.</li>
+<li>The final post-push metadata correction was included in the strict site/PDF rebuild; see the final package evidence. The existing PDFs have known stale claims and table pagination defects.</li>
 <li>Run final redacted secret and licence scans on the complete release tree, then verify ZIP, manifest, checksums, private repository, and release contents.</li>
 </ul>
 <p>The canonical project ledger is <code>/home/sonu/Projects/Odoo-19-AI-Sales-Agent-coord/TEST_STATUS.md</code>; supporting evidence is stored under <code>docs/testing/evidence/</code>.</p></div>
