@@ -2,46 +2,45 @@
 
 **Status:** Draft only. Do not send. This is a progress update, not a final handover.
 
-**Snapshot:** 10 December 2026, 12:10 IST  
-**To:** [Client contact and authorized reviewer]  
-**Subject:** Odoo 19 AI Sales Agent — proof-of-concept status and remaining acceptance work
+**Snapshot:** 10 December 2026, 13:30 IST
+
+**To:** [Client contact and authorized reviewer]
+
+**Subject:** Odoo 19 AI Sales Agent — proof-of-concept status and open acceptance gates
 
 Dear [Client Name],
 
-I am preparing the handover for the Odoo 19 Community AI Sales Agent proof of concept. The implementation and submission materials are in progress, but the application has not passed the required live acceptance checks and is not ready for final delivery or external review. I will send a final handover only after the remaining security, functional, package, and release checks are resolved or explicitly agreed as limitations.
+The Odoo 19 Community AI Sales Agent proof of concept and submission packet are available for review as a private candidate. They are not ready for final acceptance or external reviewer access. The project remains incomplete because live AI behavior, application security boundaries, authenticated browser workflows, and installation from the exact submission ZIP have not passed acceptance.
 
-## Verified so far
+## Verified work
 
-- A local Odoo 19/PostgreSQL environment and the Sales assistant implementation are available. The observed HTTP check returned the Odoo login page; it does not establish an authenticated Sales workflow.
-- The offline host and RAG suite reported 62 passing tests in its 11:28 run ([evidence](../testing/evidence/unit-suite-full-current-2026-12-10.txt)). A separate focused worker/launcher rerun passed 13 tests at 11:37 ([evidence](../testing/evidence/t009-targeted-final-2026-12-10.txt)); the focused cases overlap the full suite and should not be added to it. These checks do not exercise live Antigravity, complete Odoo graphical workflows, or remote access.
-- An earlier isolated Odoo test run recorded 11 TransactionCases with no failures or errors; it was against an earlier source snapshot and should not be read as current end-to-end acceptance.
-- A candidate documentation packet, add-on ZIP, diagrams, screenshots, and demonstration script are present. The screenshots show the interface with runtime disabled.
+- The private GitHub repository is `oooosonuoooo/Odoo-19-AI-Sales-Agent`. The latest pre-refresh source snapshot was `f8c57c5f4c3ed7c792678671528d1062221240fb`; the packet is kept on the private repository and no GitHub release has been published.
+- The offline host suite recorded 62 passing tests (43 root, 8 root RAG, 11 add-on RAG). A separate focused launcher/worker run recorded 13 passing tests, with eight worker tests overlapping the 62-test suite. An isolated Odoo 19 fixture run recorded 11 TransactionCases with no failures or errors; Odoo also printed 14, and that count discrepancy remains documented. These checks do not establish live AI or complete browser acceptance.
+- The docs packet includes 18 PDFs, a 15-slide editable presentation and PDF, two genuine runtime-disabled interface screenshots, diagrams, test evidence, and an installation ZIP. Strict MkDocs and PDF structural/text checks passed on the previous package snapshot; the final metadata refresh rebuild and integrity results are recorded with the package evidence.
+- The canonical package inventory uses `release-manifest.json` and `SHA256SUMS`. The last verified package snapshot contained 436 inventoried payload files and 437 checksum rows, with no alternate manifest pair.
 
-## Still open
+## Acceptance gates still open
 
-- Antigravity usage is exhausted. Per the current project instruction, no further model calls will be made. The ten requested live AI scenarios, including reporting and confirmed quotation workflows, therefore remain unverified.
-- Security acceptance remains open. The worker and Cloudflare Tunnel are stopped. The current review has not shown that the AI worker cannot reach PostgreSQL, and the mounted session bus/keyring access has not been independently narrowed and verified. The worker and tunnel must remain stopped pending that review.
-- The browser check reached only the blank Odoo login page. Authenticated, restricted-user, multi-company, quotation-confirmation, and mobile acceptance flows have not been completed. No external reviewer session has been run.
-- A genuine demonstration video has not been recorded. The demonstration script is a capture plan only.
-- The installable ZIP passed archive integrity checks, but a clean disposable Odoo install attempt ended when the disposable PostgreSQL service entered recovery mode. That attempt did not establish a successful install from the submission ZIP; the cause was not confirmed.
-- The 15-slide editable presentation and its correctly named 15-page PDF are present and visually reviewed. The package manifest/checksums, final redacted scans, complete commit/push review, and release review remain pending. No GitHub release has been published. Local documentation and runtime changes are not all committed or pushed.
-- The repository was last verified private. The authorized reviewer’s GitHub username/email and access instructions are still pending. No credentials are included in this draft or the submission packet.
-- The project budget is ₹0 in the directive; actual expenditure still needs reconciliation before it can be reported.
+- **Live AI:** The previous Antigravity request reported exhausted quota. No live inference was made during this finalization, as directed. All ten required live scenarios remain unverified.
+- **Runtime security:** Security acceptance remains **FAIL / conditional**. The production worker does not have a verified network egress boundary; a prior synthetic probe reached host Odoo, and direct database access has not been proven blocked. A separate `bwrap --unshare-net` smoke blocked loopback probes to Odoo and PostgreSQL, but that was not the production runner and also blocks provider egress. D-Bus method filtering, keyring/authentication scope, and an allowlisted provider path remain unresolved. Keep the worker and Cloudflare Tunnel stopped.
+- **Browser:** No authenticated Sales/chat flow, restricted-user or multi-company behavior, quotation confirmation flow, mobile acceptance, or reviewer session has passed. The local URL was previously observed at the Odoo login page; the current task exposed no browser tabs.
+- **Install ZIP:** CRC and source-byte checks passed, but installation from the exact ZIP exited 255 while PostgreSQL entered recovery. The cause is unknown, so ZIP installability is not established.
+- **Delivery:** No protected external deployment URL or GitHub release exists. No genuine demonstration MP4 has been recorded. Reviewer access is pending an authorized reviewer identity. Actual development time and expenditure still require reconciliation; the assignment budget is zero additional spend.
 
-The current private repository is [https://github.com/oooosonuoooo/Odoo-19-AI-Sales-Agent](https://github.com/oooosonuoooo/Odoo-19-AI-Sales-Agent). This is not a release link, and the current working changes are not all present in the remote repository.
+The submission packet is a working candidate and preserves these limitations. No passwords or authentication credentials are included. The private repository will remain private, and no access invitation or external endpoint is enabled by this draft.
 
-## Final handover fields — fill only after verification
+## Final handover fields — complete only after acceptance
 
-- Release URL: [add only after the private release is published and verified]
-- Protected reviewer URL: [add only after security review and remote verification]
-- Local application URL: `http://127.0.0.1:8069` (local login route observed; authenticated acceptance is pending)
-- Final submission packet: [add verified path after package freeze]
-- Demonstration video: [add only if a genuine accepted-flow recording is produced]
-- Reviewer access: [provision only after receiving the authorized identity through the agreed secure channel; never place credentials in the packet]
+- Release URL: [only after a private release is intentionally published and verified]
+- Protected reviewer URL: [only after security review and remote verification]
+- Local application URL: `http://127.0.0.1:8069` (login route observed previously; authenticated acceptance is pending)
+- Submission packet: `Odoo-AI-Sales-Agent-Submission/` in the private repository
+- Demonstration video: [only if a genuine accepted-flow recording is produced]
+- Reviewer access: [arrange only after authorized identity and secure channel are confirmed]
+- Actual development duration and expenditure: [reconcile from the project ledger and receipts]
 
-Please provide the authorized reviewer’s GitHub username and email through the agreed secure channel when access is ready to be arranged. The repository will remain private. No access invitation or external endpoint will be enabled as part of this draft.
+Please share the authorized reviewer identity through the agreed secure channel when access is ready to be arranged. This draft is not an access invitation or a release announcement.
 
 Regards,  
 Tuhin Das  
-AI Engineering | ERP Automation | Software Development  
-[Email] | [GitHub] | [LinkedIn] | [Portfolio]
+AI Engineering | ERP Automation | Software Development
