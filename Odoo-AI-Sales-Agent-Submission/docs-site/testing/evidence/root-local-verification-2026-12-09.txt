@@ -1,0 +1,26 @@
+Codex root local verification record
+Date: 2026-12-09 (IST)
+Scope: host-side, non-live verification of the current shared checkout.
+
+Command: ./scripts/run_unit_tests.sh
+Environment: Python 3.14.10, pytest 9.1.1
+Result:
+- tests/test_antigravity_worker.py, tests/test_html_and_argument_safety.py,
+  tests/test_intent_router.py, tests/test_security_helpers.py,
+  tests/test_sales_tools_dates.py, tests/test_demo_metrics.py: 36 passed.
+- tests/test_rag_engine.py (root pytest suite): 8 passed.
+- addons/ai_sales_agent/tests/test_rag_engine.py (unittest discovery): 11 passed.
+- Total: 55 passed, 0 failed.
+
+Additional read-only/static checks in the same verification pass:
+- git diff --check: passed.
+- docker compose config --quiet: passed.
+- Python stdlib XML parser: all 3 addon XML files parsed successfully.
+- node --check addons/ai_sales_agent/static/src/js/ai_sales_agent.js: passed.
+
+Limitations: these host-side tests do not exercise Odoo TransactionCase/HttpCase,
+the graphical browser workflow, Cloudflare remote workflows, or a successful
+Antigravity inference. The independent T-008 report currently records zero
+remaining Antigravity weekly quota through 2026-12-13 17:28 IST, so no further
+live inference requests should be made before quota reset. This record does
+not represent full acceptance.

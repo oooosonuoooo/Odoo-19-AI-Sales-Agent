@@ -1,0 +1,53 @@
+digraph DeploymentArchitecture {
+  graph [rankdir=TB, bgcolor="#FFFFFF", pad="0.35", nodesep="0.48", ranksep="0.72",
+    splines=ortho, fontname="DejaVu Sans", fontsize=19,
+    label="Odoo AI Sales Agent | Deployment Architecture\nDeveloped by Tuhin Das | Source-based view, 2026-12-09",
+    labelloc=t, labeljust=l, compound=true];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11,
+    color="#9FB3C8", fillcolor="#F3F7FB", fontcolor="#102A43", margin="0.18,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#52667A", fontcolor="#334E68", arrowsize=0.72];
+
+  reviewer [label="Authorized reviewer\n(identity not yet supplied)", fillcolor="#DCEEFF", color="#2F80ED"];
+  access [label="Cloudflare Access\nemail OTP gate", fillcolor="#FFF4D6", color="#C77D11"];
+  ai_service [label="Google AI model service\nvia Antigravity CLI", fillcolor="#F1EAFE", color="#7656A8"];
+
+  subgraph cluster_host {
+    label="Local Linux host | project-only services";
+    color="#52667A"; penwidth=1.3; style="rounded"; fontcolor="#102A43";
+
+    cloudflared [label="cloudflared Quick Tunnel\noutbound connection to Cloudflare", fillcolor="#DCEEFF", color="#2F80ED"];
+
+    subgraph cluster_docker {
+      label="Docker Compose network: odoo_internal";
+      color="#2F80ED"; penwidth=1.2; style="rounded"; fontcolor="#102A43";
+      odoo [label="Odoo 19 Community\n127.0.0.1:8069 → container :8069", fillcolor="#DCEEFF", color="#2F80ED"];
+      postgres [label="PostgreSQL 18\ndb:5432 on internal bridge\n127.0.0.1:5439 host mapping", shape=cylinder, fillcolor="#E8EEF4", color="#52667A"];
+      odoo -> postgres [label="Odoo ORM / project DB"];
+    }
+
+    subgraph cluster_worker {
+      label="Separate host worker process";
+      color="#7656A8"; penwidth=1.2; style="rounded,dashed"; fontcolor="#4B367C";
+      worker [label="Python worker\nHMAC, replay guard, limits", fillcolor="#F1EAFE", color="#7656A8"];
+      bwrap [label="Bubblewrap sandbox\nrestricted filesystem / environment", fillcolor="#F1EAFE", color="#7656A8"];
+      agy [label="Unmodified agy CLI\nstructured JSON", fillcolor="#F1EAFE", color="#7656A8"];
+      dbus [label="Host session D-Bus\nkeyring authentication caveat", fillcolor="#FFF4D6", color="#C77D11"];
+      worker -> bwrap -> agy;
+      dbus -> agy [style=dashed, label="session auth access"];
+    }
+    socket [label="Bind-mounted Unix socket\nHMAC-authenticated Odoo ↔ worker", fillcolor="#F1EAFE", color="#7656A8"];
+    gate [label="Runtime authorization + quota gate\nDo not call while quota exhausted or entitlement unverified", fillcolor="#FCE8E6", color="#C0392B"];
+  }
+
+  reviewer -> access [label="HTTPS"];
+  access -> cloudflared [label="authorized traffic"];
+  cloudflared -> odoo [label="tunnel to loopback HTTP"];
+  odoo -> socket [label="request class only"];
+  socket -> worker [label="local AF_UNIX"];
+  agy -> ai_service [label="model inference; network is not unshared by bwrap"];
+  gate -> socket [label="when explicitly enabled and allowed", style=dashed, color="#C0392B"];
+
+  note [shape=note, label="Observed safeguards: PostgreSQL is not tunneled; the worker socket is local and ACL-restricted.\nThe Quick Tunnel hostname is temporary and currently limited to the developer account.\nAntigravity quota exhaustion was reported on 2026-12-09; no successful inference is available until the gate is cleared.",
+    fillcolor="#FFF9E8", color="#C77D11", fontsize=10];
+  {rank=same; note; reviewer;}
+}

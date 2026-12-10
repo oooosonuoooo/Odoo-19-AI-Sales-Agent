@@ -1,0 +1,50 @@
+# Offline host unit suite evidence
+
+Captured: 2026-12-10T11:24:48+05:30
+Command: `bash scripts/run_unit_tests.sh` (exit 0)
+Observed result: 43 root pytest + 8 root RAG pytest + 11 add-on RAG unittest = 62 passed, 0 failures/errors.
+Scope: offline unit/fixture tests only; this does not establish live Antigravity, authenticated browser flows, worker/tunnel security, or external deployment.
+
+## Captured test output
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/sonu/Projects/Odoo-19-AI-Sales-Agent
+configfile: pytest.ini
+plugins: anyio-4.15.1, Faker-40.54.0, typeguard-4.6.0, platformdirs-4.14.5
+collected 43 items
+
+tests/test_antigravity_worker.py ........                                [ 18%]
+tests/test_html_and_argument_safety.py .....                             [ 30%]
+tests/test_intent_router.py .............                                [ 60%]
+tests/test_security_helpers.py ....                                      [ 69%]
+tests/test_sales_tools_dates.py ..........                               [ 93%]
+tests/test_demo_metrics.py ...                                           [100%]
+
+============================== 43 passed in 1.27s ==============================
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/sonu/Projects/Odoo-19-AI-Sales-Agent
+configfile: pytest.ini
+plugins: anyio-4.15.1, Faker-40.54.0, typeguard-4.6.0, platformdirs-4.14.5
+collected 8 items
+
+tests/test_rag_engine.py ........                                        [100%]
+
+============================== 8 passed in 1.12s ===============================
+test_context_marks_retrieved_content_as_untrusted_data (test_rag_engine.KnowledgeBaseTests.test_context_marks_retrieved_content_as_untrusted_data) ... ok
+test_default_benchmarks_do_not_reference_removed_duplicate_article (test_rag_engine.KnowledgeBaseTests.test_default_benchmarks_do_not_reference_removed_duplicate_article) ... ok
+test_empty_query_and_unknown_terms_return_no_matches (test_rag_engine.KnowledgeBaseTests.test_empty_query_and_unknown_terms_return_no_matches) ... ok
+test_invalid_provenance_is_rejected (test_rag_engine.KnowledgeBaseTests.test_invalid_provenance_is_rejected) ... ok
+test_local_provenance_cannot_escape_the_bundled_knowledge_file (test_rag_engine.KnowledgeBaseTests.test_local_provenance_cannot_escape_the_bundled_knowledge_file) ... ok
+test_local_provenance_is_accepted_and_marked_local (test_rag_engine.KnowledgeBaseTests.test_local_provenance_is_accepted_and_marked_local) ... ok
+test_prompt_injection_like_chunk_is_not_indexed (test_rag_engine.KnowledgeBaseTests.test_prompt_injection_like_chunk_is_not_indexed) ... ok
+test_results_and_context_are_bounded (test_rag_engine.KnowledgeBaseTests.test_results_and_context_are_bounded) ... ok
+test_retrieval_ranks_relevant_chunk_and_includes_citation (test_rag_engine.KnowledgeBaseTests.test_retrieval_ranks_relevant_chunk_and_includes_citation) ... ok
+test_shipped_custom_priority_citation_is_bundled_and_local (test_rag_engine.KnowledgeBaseTests.test_shipped_custom_priority_citation_is_bundled_and_local) ... ok
+test_shipped_sales_corpus_answers_required_knowledge_questions_with_source (test_rag_engine.KnowledgeBaseTests.test_shipped_sales_corpus_answers_required_knowledge_questions_with_source) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.400s
+
+OK

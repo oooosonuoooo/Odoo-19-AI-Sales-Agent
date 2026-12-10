@@ -1,0 +1,6 @@
+Final strict documentation build for the refreshed submission package
+Timestamp: 10 December 2026, 12:25 IST
+Command: UV_CACHE_DIR=/tmp/uv-cache-odoo19-ai-sales-final uv run --with mkdocs==1.6.1 -- mkdocs build --strict --site-dir /tmp/odoo19-ai-sales-final-site
+Exit code: 0
+Result: MkDocs 1.6.1 strict build passed. The generated site copied to Odoo-AI-Sales-Agent-Submission/docs-site contains 188 files.
+Scope: Markdown links/navigation and strict build validation only; this is not product-flow or deployment acceptance. No worker, tunnel, browser, or provider inference was started.

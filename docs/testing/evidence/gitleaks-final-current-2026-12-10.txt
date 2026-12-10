@@ -1,0 +1,7 @@
+Redacted Gitleaks scan summary
+
+Pre-finalization scan, 10 December 2026:
+- Unignored tracked/current workspace: 673 regular files, 27,609,498 bytes; exit 0, zero findings.
+- Submission packet: 434 files; exit 0, zero findings.
+
+The final packet is regenerated from this evidence snapshot. A last scan of the regenerated packet and the unignored workspace is performed after the manifest/checksum files are written. The scan parsed reports in memory; secret values and raw scanner output are not recorded. Git-ignored runtime/configuration files and future changes are outside this scope.

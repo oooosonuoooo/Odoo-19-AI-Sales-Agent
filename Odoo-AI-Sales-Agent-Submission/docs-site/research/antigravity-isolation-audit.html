@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <meta name="author" content="Tuhin Das">
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Antigravity Isolation Audit - Odoo 19 AI Sales Agent</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../assets/site.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../index.html">Odoo 19 AI Sales Agent</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../index.html" class="nav-link">Overview</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../submission/executive-summary.html" class="nav-link">Executive Summary</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Requirements</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../requirements/business-requirements.html" class="dropdown-item">Business Requirements</a>
+</li>
+                                    
+<li>
+    <a href="../requirements/functional-requirements.html" class="dropdown-item">Functional Requirements</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Architecture</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../architecture/system-architecture.html" class="dropdown-item">System Architecture</a>
+</li>
+                                    
+<li>
+    <a href="../architecture/technical-design.html" class="dropdown-item">Technical Design</a>
+</li>
+                                    
+<li>
+    <a href="../data/database-and-orm.html" class="dropdown-item">Database and ORM</a>
+</li>
+                                    
+<li>
+    <a href="../api/tool-interface.html" class="dropdown-item">API and Tool Interface</a>
+</li>
+                                    
+<li>
+    <a href="odoo19-compatibility-and-install.html" class="dropdown-item">Odoo 19 Compatibility Research</a>
+</li>
+                                    
+<li>
+    <a href="sales-orm-contract.html" class="dropdown-item">Sales ORM Source Contract</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Product Guides</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../installation/installation-guide.html" class="dropdown-item">Installation and Configuration</a>
+</li>
+                                    
+<li>
+    <a href="../user-manual/end-user-manual.html" class="dropdown-item">End User Manual</a>
+</li>
+                                    
+<li>
+    <a href="../developer-manual/project-map.html" class="dropdown-item">Developer Manual</a>
+</li>
+                                    
+<li>
+    <a href="../developer_manual/technical-defence.html" class="dropdown-item">Technical Defence Guide</a>
+</li>
+                                    
+<li>
+    <a href="../ai/agent-workflow.html" class="dropdown-item">AI Agent Workflow</a>
+</li>
+                                    
+<li>
+    <a href="../ai/rag-architecture.html" class="dropdown-item">RAG and Knowledge</a>
+</li>
+                                    
+<li>
+    <a href="antigravity-isolation-audit.html" class="dropdown-item active" aria-current="page">Antigravity Isolation Audit</a>
+</li>
+                                    
+<li>
+    <a href="antigravity-odoo.html" class="dropdown-item">Antigravity Terms and Odoo Notes</a>
+</li>
+                                    
+<li>
+    <a href="rag-design.html" class="dropdown-item">RAG Design Record</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Security</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../security/security-architecture.html" class="dropdown-item">Security Architecture</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Operations</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../testing/test-status.html" class="dropdown-item">Testing and Quality</a>
+</li>
+                                    
+<li>
+    <a href="../testing/acceptance-and-security-matrix.html" class="dropdown-item">Acceptance and Security Matrix</a>
+</li>
+                                    
+<li>
+    <a href="../deployment/cloudflare-deployment.html" class="dropdown-item">Cloudflare Deployment</a>
+</li>
+                                    
+<li>
+    <a href="../operations/troubleshooting.html" class="dropdown-item">Troubleshooting</a>
+</li>
+                                    
+<li>
+    <a href="../operations/development-time.html" class="dropdown-item">Development Time</a>
+</li>
+                                    
+<li>
+    <a href="../dependency-register.html" class="dropdown-item">Dependency Register</a>
+</li>
+                                    
+<li>
+    <a href="../limitations.html" class="dropdown-item">Limitations and Future Scope</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Submission</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../submission/checklist.html" class="dropdown-item">Submission Checklist</a>
+</li>
+                                    
+<li>
+    <a href="../submission/access-information.html" class="dropdown-item">Access Information</a>
+</li>
+                                    
+<li>
+    <a href="../submission/status.html" class="dropdown-item">Client Submission Status</a>
+</li>
+                                    
+<li>
+    <a href="../submission/client-submission-email-draft.html" class="dropdown-item">Unsent Client Email Draft</a>
+</li>
+                                    
+<li>
+    <a href="../submission/client-email-draft.html" class="dropdown-item">Superseded Email Draft</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Demonstration</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../demo/demonstration-script.html" class="dropdown-item">Recording Script and Capture Plan</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../ai/rag-architecture.html" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="antigravity-odoo.html" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#antigravity-cli-runtime-isolation-boundary-audit-agy-001" class="nav-link">Antigravity CLI Runtime Isolation &amp; Boundary Audit (AGY-001)</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-cli-discovery-entitlement-terms-summary" class="nav-link">1. CLI Discovery &amp; Entitlement / Terms Summary</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-supported-headless-flags-observed-cli-behavior" class="nav-link">2. Supported Headless Flags &amp; Observed CLI Behavior</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-process-filesystem-credential-ipc-isolation-runtimeantigravity_worker" class="nav-link">3. Process, Filesystem, Credential &amp; IPC Isolation (runtime/antigravity_worker/)</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#4-verification-evidence" class="nav-link">4. Verification Evidence</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="antigravity-cli-runtime-isolation-boundary-audit-agy-001">Antigravity CLI Runtime Isolation &amp; Boundary Audit (<code>AGY-001</code>)<a class="headerlink" href="#antigravity-cli-runtime-isolation-boundary-audit-agy-001" title="Permanent link">&para;</a></h1>
+<p><strong>Owner:</strong> <code>antigravity-01</code><br />
+<strong>Status:</strong> Historical isolated smoke evidence retained; current runtime disabled pending security and architecture fixes<br />
+<strong>Evidence snapshot:</strong> 2026-12-10 11:28 IST; current offline source review at <code>docs/testing/evidence/t009-security-review-current-2026-12-10.txt</code> supersedes the older 23:33 snapshot. Runtime remains disabled pending network-boundary review and provider quota availability.<br />
+<strong>Developer Attribution:</strong> Odoo AI Sales Agent — Developed by Tuhin Das</p>
+<hr />
+<h2 id="1-cli-discovery-entitlement-terms-summary">1. CLI Discovery &amp; Entitlement / Terms Summary<a class="headerlink" href="#1-cli-discovery-entitlement-terms-summary" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Executable &amp; Version:</strong> <code>/home/sonu/.local/bin/agy</code>, version <code>1.5.27</code>.</li>
+<li><strong>Available Models (<code>agy models</code>):</strong></li>
+<li><code>gemini-4-hydrogen-low</code></li>
+<li><code>gemini-4-hydrogen-medium</code></li>
+<li><code>gemini-4-hydrogen-high</code></li>
+<li><code>gemini-4-hydrogen-xhigh</code></li>
+<li><strong>Quota Check (<code>agy usage</code>):</strong></li>
+<li>Earlier observation on 2026-12-09: <code>Gemini Models Weekly Limit Remaining: 23%</code> and <code>Five Hour Limit Remaining: 96%</code>; this is a historical reading, not the current status.</li>
+<li>Later agent-reported observation at <code>2026-12-09 22:14:59 IST</code>: weekly quota remaining <code>0%</code>, reset reported for <code>2026-12-13 17:28:29 IST</code>, and the provider returned <code>RESOURCE_EXHAUSTED</code> (HTTP 429). The reset is after the 11 December submission deadline. Runtime was confirmed disabled at approximately 23:01 IST. The project owner directed the team to stop further Antigravity calls.</li>
+<li><strong>Cost &amp; Quota Caveat:</strong> Recorded additional spend is <code>₹0</code>; this does not establish that the account has a no-cost entitlement. Quota is <strong>finite</strong>, and the latest report shows <code>0%</code> until after the deadline. Do not make further live calls unless the owner authorizes an eligible account with available quota.</li>
+<li><strong>Application Role Caveat:</strong> Current source sends a privacy-masked natural-language request with opaque turn-local record aliases and receives a structured intent/tool/argument proposal. Odoo validates it and resolves aliases locally. Offline mocked tests cover this flow but do not prove live Antigravity interpretation, which remains unrun under the owner's hold.</li>
+<li><strong>Public Terms Boundary (<code>docs/research/antigravity-odoo.md</code>):</strong></li>
+<li>Unmodified headless CLI invocation wrapped by a UI/tool is permitted.</li>
+<li>Extracting OAuth tokens, proxying raw model credentials, sharing individual entitlements with external unverified users, or sending real customer/confidential business figures is prohibited.</li>
+</ul>
+<hr />
+<h2 id="2-supported-headless-flags-observed-cli-behavior">2. Supported Headless Flags &amp; Observed CLI Behavior<a class="headerlink" href="#2-supported-headless-flags-observed-cli-behavior" title="Permanent link">&para;</a></h2>
+<p>Tested flags on <code>agy 1.5.27</code>:
+- <code>-p &lt;prompt&gt;</code> (<code>--print</code>), <code>--model &lt;id&gt;</code>, <code>--output-format json</code>, <code>--print-timeout &lt;duration&gt;</code>, <code>--disable-slash-commands</code>, <code>--sandbox</code>, <code>--json-schema</code>.
+- <strong>Important Compatibility Findings:</strong>
+  - Passing <code>--settings '{"mcpServers": {}}'</code> on the CLI returns <code>Error: --settings: unknown setting "mcpServers"</code>. Instead, MCP isolation is enforced cleanly by setting <code>HOME</code> inside the <code>bwrap</code> sandbox to <code>runtime/antigravity_home</code> containing <code>.gemini/settings.json</code> (<code>{"mcpServers": {}}</code>) and <code>.gemini/antigravity-cli/settings.json</code> (<code>{"permissions": {"allow": []}, "trustedWorkspaces": []}</code>).
+  - Running <code>agy</code> against the developer's normal <code>$HOME</code> loads ~28,468 input tokens (global instructions/skills) and timed out at 45s (<code>DEADLINE_EXCEEDED</code>). Running <code>agy</code> inside <code>bwrap</code> with isolated <code>runtime/antigravity_home</code> reduced input tokens to <strong>11,185</strong> and completed in <strong>17.68s</strong> (<code>200 OK</code>).</p>
+<hr />
+<h2 id="3-process-filesystem-credential-ipc-isolation-runtimeantigravity_worker">3. Process, Filesystem, Credential &amp; IPC Isolation (<code>runtime/antigravity_worker/</code>)<a class="headerlink" href="#3-process-filesystem-credential-ipc-isolation-runtimeantigravity_worker" title="Permanent link">&para;</a></h2>
+<p>The Odoo backend has <strong>zero direct shell execution</strong> of <code>agy</code>. Current launchers use <code>env -i</code> with explicit worker/tunnel allowlists, and the runner fails closed if required Bubblewrap is unavailable. The runner also validates and binds the owner-authorized session D-Bus socket into the CLI child. The current independent read-only review passes the configured PID/IPC/UTS namespaces, D-Bus socket validation/read-only bind, and child-secret boundary. Security remains <strong>FAIL</strong> because there is no network namespace or egress allowlist; a synthetic Bubblewrap probe reached host loopback at <code>127.0.0.1:8069</code>. D-Bus/keyring connectivity and runtime namespace behavior were not exercised. Keep the worker and tunnel stopped.</p>
+<ol>
+<li><strong>Out-of-Container Host Worker (<code>runtime/antigravity_worker/server.py</code>):</strong></li>
+<li>The server is designed to listen on a local Unix domain socket (<code>runtime/sockets/antigravity.sock</code>). At the 23:08 IST check, the socket file existed but no process was listening; no matching host systemd service was active.</li>
+<li>Requires HMAC-SHA256 (<code>X-Worker-Signature</code>) + timestamp replay window (<code>±60s</code>, <code>X-Worker-Timestamp</code>) with constant-time <code>hmac.compare_digest</code>.</li>
+<li>Enforces max request body (<code>131,072</code> bytes), sliding-window rate limiting, bounded concurrency (<code>threading.Semaphore</code>), and prompt length cap (<code>12,000</code> chars).</li>
+<li><strong>Bubblewrap Namespace Sandbox (<code>runtime/antigravity_worker/runner.py</code>):</strong></li>
+<li><code>shell=False</code> and <code>start_new_session=True</code> with process-group <code>SIGKILL</code> cleanup on timeout.</li>
+<li>When Bubblewrap runs, <code>--clearenv</code> strips unrelated host variables from the CLI child and sets a narrow environment including <code>PATH</code>, <code>HOME</code>, <code>XDG_RUNTIME_DIR</code>, and <code>DBUS_SESSION_BUS_ADDRESS</code>. The worker retains its HMAC secret in the parent process; the reviewed bwrap/agy child environment does not receive it, and a separate PID namespace is configured.</li>
+<li><code>--ro-bind</code> only system OS trees (<code>/usr</code>, <code>/lib</code>, <code>/lib64</code>, <code>/bin</code>, <code>/sbin</code>, <code>/etc</code>), <code>--proc /proc</code>, <code>--dev /dev</code>, and <code>--tmpfs /tmp</code>. The current command includes <code>--unshare-pid</code>, <code>--unshare-ipc</code>, and <code>--unshare-uts</code>, but not <code>--unshare-net</code>; PID/IPC/UTS isolation is configured, while network isolation and egress filtering are not established.</li>
+<li>Mounts <code>/home/sonu/.local/bin/agy</code> read-only at <code>/sandbox_bin/agy</code> and binds only <code>runtime/antigravity_home</code> at <code>/sandbox_home/runtime</code> (<code>--chdir /sandbox_home/runtime/sandbox_workspace</code>).</li>
+<li><strong>Historical Probe:</strong> <code>/home/sonu</code>, <code>~/.ssh</code>, <code>~/.config/google-chrome</code>, <code>~/.cloudflared</code>, and <code>.env</code> returned <code>No such file or directory</code> in the earlier sandbox check. This does not establish the D-Bus credential boundary below.</li>
+<li><strong>Required Bubblewrap:</strong> Current source rejects disabled, missing, or non-executable Bubblewrap and no longer falls through to direct <code>agy</code>. Offline checks passed for these cases. PID/IPC/UTS namespace flags and the child-secret boundary are now present; the remaining security failure is missing network isolation/egress filtering and synthetic-confirmed host-loopback reachability. D-Bus/keyring scope and live authentication remain unverified.</li>
+<li><strong>Host Environment and D-Bus Credential Boundary (Unverified):</strong></li>
+<li><code>start.sh</code> and <code>tunnel-start.sh</code> now launch children through explicit environment allowlists. The worker allowlist includes the authorized session-bus address and <code>AGY_WORKER_SHARED_SECRET</code>; values must never be printed or copied into evidence.</li>
+<li>A prior probe without <code>/run/user/1000/bus</code> failed with <code>Please sign in to view account usage</code>; the current source now validates and binds the bus socket. This wires the authorized bridge but does not prove that Secret Service/keyring access is restricted to the intended credential.</li>
+<li>Independent review passes the D-Bus/PID/IPC/UTS static controls and child-secret boundary, but remains <strong>FAIL</strong> because no <code>--unshare-net</code> or egress allowlist is configured and a synthetic probe reached host loopback. Keep <code>AGY_RUNTIME_ENABLED=false</code>; do not start the worker or tunnel.</li>
+<li><strong>Untrusted Output &amp; Data Minimization:</strong></li>
+<li>User input is wrapped in <code>&lt;UNTRUSTED_USER_INPUT&gt;</code> tags; RAG excerpts are wrapped in <code>&lt;KNOWLEDGE_CONTEXT&gt;</code>.</li>
+<li>Output is parsed strictly as JSON and allowlist-validated against <code>ALLOWED_INTENTS</code> and <code>ALLOWED_TOOLS</code> (<code>runner.py:20-47,188-227</code>).</li>
+<li>The current proposal prompt masks customer/product/order selectors as opaque aliases and masks likely sensitive spans. Quantities and period language remain available to the model; live ORM records and results stay in Odoo PostgreSQL. This masking is not proof of anonymization, and live provider behavior remains unverified.</li>
+</ol>
+<hr />
+<h2 id="4-verification-evidence">4. Verification Evidence<a class="headerlink" href="#4-verification-evidence" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Historical Worker Unit Tests (<code>pytest tests/test_antigravity_worker.py</code>):</strong> <strong>6/6 PASSED</strong> at an earlier implementation snapshot (HMAC replay, routing, schema/tool allowlist, <code>bwrap</code> <code>--clearenv</code>, timeout/auth/quota/malformed JSON and socket rate-limit cases). They do not cover the current launcher environment leak or missing-Bubblewrap fail-open.</li>
+<li><strong>Historical Standalone Worker Smoke Test (<code>python3 scripts/test_worker_live.py</code>):</strong> <strong>PASSED (HTTP 200, 17,681 ms, 11,356 total tokens)</strong> in an earlier quota window with <code>bwrap_enabled=true</code> and <code>gemini-4-hydrogen-low</code>. This was not an Odoo UI acceptance flow or current health check; later quota evidence reports <code>RESOURCE_EXHAUSTED</code> and no further inference is authorized.</li>
+<li><strong>Current Odoo TransactionCases:</strong> 11 post-tests, 0 failures, 0 errors, exit 0, including update and cross-company cases: <a href="../testing/evidence/odoo-transactioncase-2026-12-09.txt"><code>odoo-transactioncase-2026-12-09.txt</code></a>.</li>
+<li><strong>Current Host Unit Suites:</strong> 55 passed, including worker and RAG unit tests; these are not live Antigravity tests: <a href="../testing/evidence/unit-suite-current-2026-12-09.txt"><code>unit-suite-current-2026-12-09.txt</code></a>.</li>
+<li><strong>Current Runtime State (23:08 IST check):</strong> Odoo/PostgreSQL healthy; worker socket has no listener; runtime gate is disabled; no <code>cloudflared</code> process is running; no worker systemd service was found. No live AI call was made for these checks.</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

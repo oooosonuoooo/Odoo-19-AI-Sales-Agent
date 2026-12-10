@@ -1,0 +1,66 @@
+digraph AiRequestFlow {
+  graph [
+    rankdir=TB, bgcolor="#FFFFFF", pad="0.30", nodesep="0.30", ranksep="0.42",
+    splines=polyline, fontname="DejaVu Sans", fontsize=20,
+    label="Odoo AI Sales Agent | AI Request Processing\nDeveloped by Tuhin Das | Source-based view, 2026-12-09",
+    labelloc=t, labeljust=l, compound=true
+  ];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9,
+        color="#9FB3C8", fillcolor="#F3F7FB", fontcolor="#102A43", margin="0.15,0.09"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#52667A", fontcolor="#334E68", arrowsize=0.72];
+
+  start [label="User submits a natural-language request\nin the Odoo Sales OWL assistant", fillcolor="#DCEEFF", color="#2F80ED"];
+  endpoint [label="Authenticated JSON-RPC endpoint\nchecks Odoo identity + assistant access", fillcolor="#DCEEFF", color="#2F80ED"];
+  validate [label="ChatService validates length/rate\nand loads user/company session"];
+  injection [shape=diamond, label="Prompt-injection\nheuristic match?", fillcolor="#FFF4D6", color="#C77D11"];
+  alert [label="Record security alert; withhold original text;\ncreate an out-of-scope safe request", fillcolor="#FFF4D6", color="#C77D11"];
+  local_route [label="Local intent router\nselects one allowlisted tool + local arguments"];
+  gate [shape=diamond, label="Explicit runtime\nauthorization enabled\nfor this user?", fillcolor="#FFF4D6", color="#C77D11"];
+  unavailable [label="Return clear runtime unavailable error\nNo report, model fallback, or business write", fillcolor="#FCE8E6", color="#C0392B"];
+  safe_prompt [label="Send bounded safe prompt + minimal session flags\nEntity text, prices, and ORM results stay local", fillcolor="#E9F7EF", color="#2E7D32"];
+  adapter [label="Odoo Antigravity adapter\nHMAC over local Unix socket", fillcolor="#F1EAFE", color="#7656A8"];
+  worker [label="Host worker checks request size, HMAC,\ntimestamp/nonce, rate and concurrency", fillcolor="#F1EAFE", color="#7656A8"];
+  sandbox [label="bwrap runs agy CLI with restricted env/filesystem\n(no direct Odoo DB or host credentials)", fillcolor="#F1EAFE", color="#7656A8"];
+  model [label="Antigravity model returns structured JSON\n(no arbitrary code or Odoo method names)", fillcolor="#F1EAFE", color="#7656A8"];
+  check [label="Odoo checks intent/tool match\nand validates returned structure"];
+  reject [label="Reject malformed, mismatched, or unavailable output\nStore an error; no simulated response", fillcolor="#FCE8E6", color="#C0392B"];
+
+  choice [shape=diamond, label="Locally selected\nrequest type", fillcolor="#DCEEFF", color="#2F80ED"];
+  read [label="Fixed SalesTools query\nthrough request user's Odoo ORM", fillcolor="#E8EEF4", color="#52667A"];
+  facts [label="Format actual authorized records, amounts,\nperiod, currency, citations and Odoo links", fillcolor="#E8EEF4", color="#52667A"];
+  knowledge [label="Retrieve bounded, versioned local Markdown\nfrom SQLite FTS5 / BM25; attach citations", fillcolor="#E9F7EF", color="#2E7D32"];
+  synth [label="For public references only, optional grounded\nAntigravity synthesis; local custom-field docs stay local", fillcolor="#E9F7EF", color="#2E7D32"];
+  write [label="QuotationActions resolves records and native\nOdoo pricing/taxes; builds a preview", fillcolor="#FFF4D6", color="#C77D11"];
+  pending [label="Persist user/company/session-bound\nexpiring proposal and token hash", fillcolor="#FFF4D6", color="#C77D11"];
+  decision [shape=diamond, label="User explicitly\nconfirms?", fillcolor="#FFF4D6", color="#C77D11"];
+  cancel [label="Cancel / discard proposal\nNo sale record change", fillcolor="#FCE8E6", color="#C0392B"];
+  recheck [label="Revalidate identity, permissions, token, expiry,\nidempotency, target state and preview under lock"];
+  apply [label="Apply only the approved change\nthrough Odoo ORM transaction", fillcolor="#E8EEF4", color="#52667A"];
+  audit [label="Append confirmation outcome to audit log", fillcolor="#E8EEF4", color="#52667A"];
+  response [label="Return response to the Odoo assistant\nwith actual data or proposal controls", fillcolor="#DCEEFF", color="#2F80ED"];
+
+  start -> endpoint -> validate -> injection;
+  injection -> alert [label="yes"];
+  alert -> local_route;
+  injection -> local_route [label="no"];
+  local_route -> gate;
+  gate -> unavailable [label="no"];
+  gate -> safe_prompt [label="yes"];
+  safe_prompt -> adapter -> worker -> sandbox -> model -> check;
+  check -> reject [label="invalid / error"];
+  check -> choice [label="matches local route"];
+  choice -> read [label="read/report"];
+  read -> facts -> response;
+  choice -> knowledge [label="knowledge"];
+  knowledge -> synth -> response;
+  choice -> write [label="create/update"];
+  write -> pending -> decision;
+  decision -> cancel [label="no"];
+  cancel -> response;
+  decision -> recheck [label="yes"];
+  recheck -> apply -> audit -> response;
+
+  notice [shape=note, label="The model classifies and structures a request; it never authorizes a write.\nEvery numerical result comes from the authenticated user's ORM queries, not model arithmetic.\nCurrent defaults keep runtime authorization disabled until explicitly configured.",
+          fillcolor="#FFF9E8", color="#C77D11", fontsize=9];
+  {rank=same; notice; unavailable; reject;}
+}

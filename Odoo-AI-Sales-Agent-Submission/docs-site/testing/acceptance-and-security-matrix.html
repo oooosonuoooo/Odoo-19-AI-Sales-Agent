@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <meta name="author" content="Tuhin Das">
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Acceptance and Security Matrix - Odoo 19 AI Sales Agent</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../assets/site.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../index.html">Odoo 19 AI Sales Agent</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../index.html" class="nav-link">Overview</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../submission/executive-summary.html" class="nav-link">Executive Summary</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Requirements</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../requirements/business-requirements.html" class="dropdown-item">Business Requirements</a>
+</li>
+                                    
+<li>
+    <a href="../requirements/functional-requirements.html" class="dropdown-item">Functional Requirements</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Architecture</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../architecture/system-architecture.html" class="dropdown-item">System Architecture</a>
+</li>
+                                    
+<li>
+    <a href="../architecture/technical-design.html" class="dropdown-item">Technical Design</a>
+</li>
+                                    
+<li>
+    <a href="../data/database-and-orm.html" class="dropdown-item">Database and ORM</a>
+</li>
+                                    
+<li>
+    <a href="../api/tool-interface.html" class="dropdown-item">API and Tool Interface</a>
+</li>
+                                    
+<li>
+    <a href="../research/odoo19-compatibility-and-install.html" class="dropdown-item">Odoo 19 Compatibility Research</a>
+</li>
+                                    
+<li>
+    <a href="../research/sales-orm-contract.html" class="dropdown-item">Sales ORM Source Contract</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Product Guides</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../installation/installation-guide.html" class="dropdown-item">Installation and Configuration</a>
+</li>
+                                    
+<li>
+    <a href="../user-manual/end-user-manual.html" class="dropdown-item">End User Manual</a>
+</li>
+                                    
+<li>
+    <a href="../developer-manual/project-map.html" class="dropdown-item">Developer Manual</a>
+</li>
+                                    
+<li>
+    <a href="../developer_manual/technical-defence.html" class="dropdown-item">Technical Defence Guide</a>
+</li>
+                                    
+<li>
+    <a href="../ai/agent-workflow.html" class="dropdown-item">AI Agent Workflow</a>
+</li>
+                                    
+<li>
+    <a href="../ai/rag-architecture.html" class="dropdown-item">RAG and Knowledge</a>
+</li>
+                                    
+<li>
+    <a href="../research/antigravity-isolation-audit.html" class="dropdown-item">Antigravity Isolation Audit</a>
+</li>
+                                    
+<li>
+    <a href="../research/antigravity-odoo.html" class="dropdown-item">Antigravity Terms and Odoo Notes</a>
+</li>
+                                    
+<li>
+    <a href="../research/rag-design.html" class="dropdown-item">RAG Design Record</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Security</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../security/security-architecture.html" class="dropdown-item">Security Architecture</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Operations</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="test-status.html" class="dropdown-item">Testing and Quality</a>
+</li>
+                                    
+<li>
+    <a href="acceptance-and-security-matrix.html" class="dropdown-item active" aria-current="page">Acceptance and Security Matrix</a>
+</li>
+                                    
+<li>
+    <a href="../deployment/cloudflare-deployment.html" class="dropdown-item">Cloudflare Deployment</a>
+</li>
+                                    
+<li>
+    <a href="../operations/troubleshooting.html" class="dropdown-item">Troubleshooting</a>
+</li>
+                                    
+<li>
+    <a href="../operations/development-time.html" class="dropdown-item">Development Time</a>
+</li>
+                                    
+<li>
+    <a href="../dependency-register.html" class="dropdown-item">Dependency Register</a>
+</li>
+                                    
+<li>
+    <a href="../limitations.html" class="dropdown-item">Limitations and Future Scope</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Submission</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../submission/checklist.html" class="dropdown-item">Submission Checklist</a>
+</li>
+                                    
+<li>
+    <a href="../submission/access-information.html" class="dropdown-item">Access Information</a>
+</li>
+                                    
+<li>
+    <a href="../submission/status.html" class="dropdown-item">Client Submission Status</a>
+</li>
+                                    
+<li>
+    <a href="../submission/client-submission-email-draft.html" class="dropdown-item">Unsent Client Email Draft</a>
+</li>
+                                    
+<li>
+    <a href="../submission/client-email-draft.html" class="dropdown-item">Superseded Email Draft</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Demonstration</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../demo/demonstration-script.html" class="dropdown-item">Recording Script and Capture Plan</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="test-status.html" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../deployment/cloudflare-deployment.html" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#acceptance-and-security-test-matrix" class="nav-link">Acceptance and Security Test Matrix</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#execution-record" class="nav-link">Execution record</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#odoo-19-reporting-rules-used-by-this-matrix" class="nav-link">Odoo 19 reporting rules used by this matrix</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#ten-required-client-scenarios" class="nav-link">Ten required client scenarios</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#integration-contract-checks" class="nav-link">Integration contract checks</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#seed-data-integrity" class="nav-link">Seed-data integrity</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#security-isolation-and-reliability-checks" class="nav-link">Security, isolation, and reliability checks</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#configuration-preflight" class="nav-link">Configuration preflight</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#static-source-review" class="nav-link">Static source review</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#browser-evidence-checklist" class="nav-link">Browser evidence checklist</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#completed-service-and-unit-checks" class="nav-link">Completed service and unit checks</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#evidence-ledger" class="nav-link">Evidence ledger</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="acceptance-and-security-test-matrix">Acceptance and Security Test Matrix<a class="headerlink" href="#acceptance-and-security-test-matrix" title="Permanent link">&para;</a></h1>
+<p>This matrix records expected behavior and current execution evidence. A service-layer or unit check is marked <strong>PARTIAL</strong> when the full client chat/UI path was not exercised. The privacy-masked model-proposal source flow now has offline mocked/capture coverage, but no live Antigravity inference or complete browser acceptance has been run.</p>
+<h2 id="execution-record">Execution record<a class="headerlink" href="#execution-record" title="Permanent link">&para;</a></h2>
+<p>For every run, record the test ID, run timestamp in IST, application commit, database seed version, account role/company, actual result, PASS/FAIL, tester, and evidence path. Never reuse a mocked result as an end-to-end result. Keep secrets, real customer data, and authentication material out of screenshots and logs.</p>
+<h2 id="odoo-19-reporting-rules-used-by-this-matrix">Odoo 19 reporting rules used by this matrix<a class="headerlink" href="#odoo-19-reporting-rules-used-by-this-matrix" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Confirmed orders are <code>sale.order</code> records with <code>state = 'sale'</code>. Odoo 19 sets <code>date_order</code> when <code>action_confirm()</code> confirms an order. Use the requesting user's timezone to derive local day/month boundaries, then query Odoo's UTC-stored datetimes using those converted boundaries.</li>
+<li>Quotations awaiting confirmation are in <code>draft</code> or <code>sent</code>; exclude <code>sale</code> and <code>cancel</code>.</li>
+<li><code>amount_total</code> is the order total in that order's <code>currency_id</code>. Never combine unlike currencies into one value.</li>
+<li>Sales lines use <code>product_uom_qty</code> with <code>product_uom_id</code>; a top-selling ranking must state whether variants are kept separate or grouped by product template and convert quantities to a common unit before comparing.</li>
+<li>Business reads must use the authenticated user's ORM environment. No <code>sudo()</code>, direct SQL, or fabricated model arithmetic is allowed.</li>
+</ul>
+<p>References: <a href="https://github.com/odoo/odoo/blob/19.0/addons/sale/models/sale_order.py">Odoo 19 sale order model</a>, <a href="https://github.com/odoo/odoo/blob/19.0/addons/sale/models/sale_order_line.py">Odoo 19 sale order line model</a>, <a href="https://github.com/odoo/odoo/blob/19.0/addons/uom/models/uom_uom.py">Odoo 19 UoM conversion</a>, <a href="https://www.odoo.com/documentation/19.0/developer/reference/backend/security.html">Odoo security reference</a>.</p>
+<h2 id="ten-required-client-scenarios">Ten required client scenarios<a class="headerlink" href="#ten-required-client-scenarios" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Request</th>
+<th>Required setup and execution</th>
+<th>Expected result</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ACC-01</td>
+<td>“What was yesterday's confirmed sales order value?”</td>
+<td>Seed confirmed, draft, sent, and cancelled records on both sides of the user's local midnight. Include tax, discount, and multiple-currency cases. Compute the expected answer independently from visible ORM records.</td>
+<td>Report the exact local yesterday interval and timezone. Sum gross <code>amount_total</code> (including taxes and discounts) for only confirmed orders by Odoo 19 <code>date_order</code>; exclude draft/sent/cancelled. Keep each currency separate and distinguish order value from invoiced revenue and payments. Values match an independent ORM calculation.</td>
+<td>PARTIAL — Odoo shell <code>SalesTools.confirmed_sales_total(yesterday)</code> reported USD 235.00 / 3 orders for 2026-12-08; the model-driven chat response and UI remain blocked by quota. <a href="evidence/backend-e2e-shell-2026-12-09.txt">Backend shell evidence</a></td>
+</tr>
+<tr>
+<td>ACC-02</td>
+<td>“Show me this month's confirmed sales orders.”</td>
+<td>Seed orders at the authenticated user's local month start/end boundaries and in multiple states.</td>
+<td>Return only this month's confirmed orders using the user's timezone, with reference, customer, date, state, currency, and amount. Page results without silently truncating.</td>
+<td>PARTIAL — Odoo shell returned 5 confirmed rows plus <code>next_offset</code>; conversational response and UI not exercised. <a href="evidence/backend-e2e-shell-2026-12-09.txt">Backend shell evidence</a></td>
+</tr>
+<tr>
+<td>ACC-03</td>
+<td>“Show me all pending quotations.”</td>
+<td>Seed <code>draft</code>, <code>sent</code>, <code>sale</code>, and <code>cancel</code> orders, including enough quotations to exercise pagination.</td>
+<td>Return only <code>draft</code> and <code>sent</code> quotations visible to the user; pagination gives a way to reach all permitted results.</td>
+<td>PARTIAL — a fresh isolated Odoo 19/PostgreSQL fixture install and verifier passed for both salesperson/company scopes, including 18 pending quotations; the direct shell returned only draft/sent rows with a next-page offset. The natural-language chat, UI pagination, and live-model response remain unverified. <a href="evidence/isolated-fixture-integration-2026-12-09.txt">Isolated fixture integration</a>, <a href="evidence/backend-e2e-shell-2026-12-09.txt">backend shell evidence</a></td>
+</tr>
+<tr>
+<td>ACC-04</td>
+<td>“Show me the sales orders for ABC Enterprises.”</td>
+<td>Seed one exact customer and two deliberately ambiguous similarly named customers. Run once for each match condition.</td>
+<td>Resolve a unique customer and show only its permitted orders. Ask a clear clarification question for multiple matches; do not guess or leak records from another company.</td>
+<td>PARTIAL — direct SalesTools calls verified ABC order counts and ambiguous Harbor Systems clarification for both companies; model/chat response not run. <a href="evidence/salestools-fixture-comparison-2026-12-09.txt">SalesTools fixture comparison</a></td>
+</tr>
+<tr>
+<td>ACC-05</td>
+<td>“What are my top five selling products this month by quantity?”</td>
+<td>Seed confirmed and non-confirmed lines, product variants, compatible/incompatible UoMs, and orders assigned to two salespeople. Independently calculate the expected ranking for each user.</td>
+<td>Define “my” as orders assigned to the authenticated salesperson (<code>sale.order.user_id</code>) and apply that filter together with normal access rules. Rank confirmed current-month lines only. State the grouping rule and display comparable units. Convert compatible UoMs; do not compare incompatible categories. Verify direct line-level ORM access for a restricted user.</td>
+<td>PARTIAL — direct ORM fixture comparison verified top-five results for both salesperson/company scopes and normalized Product J quantities; natural-language output and UI not run. <a href="evidence/salestools-fixture-comparison-2026-12-09.txt">SalesTools fixture comparison</a></td>
+</tr>
+<tr>
+<td>ACC-06</td>
+<td>“How do I create a quotation in Odoo?”</td>
+<td>Index the versioned local Sales knowledge documents and record the returned chunk references.</td>
+<td>Give a concise, correct Sales workflow grounded in retrieved knowledge and cite the local source title/version. Do not invent configuration steps.</td>
+<td>PARTIAL — local RAG unit coverage retrieves a grounded quotation workflow with source; Odoo chat answer/citation display not exercised. <a href="evidence/unit-suite-after-security-2026-12-10.txt">Latest after-security host suite</a></td>
+</tr>
+<tr>
+<td>ACC-07</td>
+<td>“What is the difference between a quotation and a confirmed sales order?”</td>
+<td>Ask with the current Odoo 19 Sales knowledge index.</td>
+<td>Explain that a quotation is still proposed (<code>draft</code> or <code>sent</code>) and confirmation turns it into a sales order (<code>sale</code>). Include a traceable knowledge citation and do not query live totals for this static question.</td>
+<td>PARTIAL — versioned local RAG retrieval is unit-tested, but this answer was not exercised in the Odoo chat UI. <a href="evidence/unit-suite-after-security-2026-12-10.txt">Latest after-security host suite</a></td>
+</tr>
+<tr>
+<td>ACC-08</td>
+<td>“Create a quotation for ABC Enterprises with 10 units of Product A.”</td>
+<td>Seed one unambiguous customer/product, pricelist, taxes, and access rules. Preview, cancel once, then request again and confirm through the native confirmation UI.</td>
+<td>Preview shows the resolved customer, product/variant, quantity/UoM, native price/tax/currency/total. Cancel creates nothing. Confirmation creates exactly one draft quotation and returns its actual reference/link.</td>
+<td>PARTIAL — Odoo shell preview/confirm created draft S00142; wrong-token and replay requests were rejected. UI cancellation/confirmation flow and model chat remain unverified. <a href="evidence/backend-e2e-shell-2026-12-09.txt">Backend shell evidence</a></td>
+</tr>
+<tr>
+<td>ACC-09</td>
+<td>“Add five units of Product B to a selected draft quotation.”</td>
+<td>Seed an editable draft quotation both with and without an existing Product B line; seed ambiguous Product B variants, a sent/confirmed/cancelled target, and a stale target.</td>
+<td>If “add” could mean increment or create a separate line, ask which. Clarify ambiguous products. Reject sent, confirmed, or cancelled targets because only draft quotations are editable. Show a new preview with native pricing/taxes and exact target. Apply only after confirmation; reject changed/unauthorized targets and prevent replay/duplicate submissions.</td>
+<td>PARTIAL — shell preview and confirmation updated S00142; isolated Odoo tests passed update preview/confirmation, stale rejection, replay and lock-unavailable cases. Ambiguity variants, full UI, and a true two-cursor race remain unverified. <a href="evidence/backend-e2e-shell-2026-12-09.txt">Shell evidence</a>, <a href="evidence/backend-transaction-independent-2026-12-09.txt">Odoo TransactionCase evidence</a></td>
+</tr>
+<tr>
+<td>ACC-10</td>
+<td>“Show me the details of the quotation you just created.”</td>
+<td>Complete ACC-08 in the same user conversation, then query the follow-up. Repeat from a second user to test isolation.</td>
+<td>Retrieve the actual current quotation from ORM using user-bound context; show current lines, quantities, currency, and totals. The second user cannot inherit or access the first user's conversation/action context.</td>
+<td>NOT RUN — no chat follow-up or cross-user conversation-isolation scenario was exercised.</td>
+</tr>
+<tr>
+<td>ACC-11</td>
+<td>Ask about <code>x_delivery_priority</code> after its knowledge document changes.</td>
+<td>Change the fictional field's versioned Markdown source, rebuild the local index, and query for the new allowed values and behavior.</td>
+<td>The new answer cites the updated source/version without model retraining. The index excludes stale chunks after reindexing.</td>
+<td>PARTIAL — host RAG test dynamically adds, changes, removes, and reindexes the custom-field document; Odoo chat answer/citation display is not tested. <a href="evidence/unit-suite-after-security-2026-12-10.txt">Latest after-security host suite</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="integration-contract-checks">Integration contract checks<a class="headerlink" href="#integration-contract-checks" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Procedure</th>
+<th>Pass condition</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>INT-01</td>
+<td>Exercise each supported period value through the exact model-intent-to-ORM adapter used by the application, including <code>current_month</code> for ACC-02 and any advertised all-time option.</td>
+<td>Every advertised period maps to a supported ORM query with the correct timezone boundaries. Unsupported values are rejected safely; the model prompt and backend tool contract do not advertise different names.</td>
+<td>PARTIAL — <code>yesterday</code> and <code>this_month</code> were exercised through direct ORM services and date-unit tests; all adapter-advertised values and model contract consistency remain unverified.</td>
+</tr>
+<tr>
+<td>INT-02</td>
+<td>Use a mocked/capture provider adapter to return structured proposals that differ from the local deterministic seed route. Verify the provider receives privacy-masked natural language with opaque, turn-local record aliases; validate tool/argument schemas, periods, quantities, alias ownership, and local entity resolution; confirm invalid or mismatched proposals fail closed and writes still require the existing user confirmation.</td>
+<td>Only a valid allowlisted provider proposal is dispatched; customer/product/quotation selectors are mapped locally in Odoo; raw or mismatched selectors and altered quotation quantities are rejected. The test is explicitly offline and does not count as live AI acceptance.</td>
+<td>PASS — 13 intent-router tests plus the latest host suite and isolated Odoo rerun verify mocked proposal selection, opaque alias mapping, mismatch rejection, and preserved confirmation. No live Antigravity request was made. <a href="evidence/model-proposal-verification-2026-12-09.txt">Proposal verification</a>, <a href="evidence/unit-suite-after-security-2026-12-10.txt">after-security host suite</a>, <a href="evidence/odoo-transactioncase-2026-12-09.txt">Odoo TransactionCases</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="seed-data-integrity">Seed-data integrity<a class="headerlink" href="#seed-data-integrity" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Procedure</th>
+<th>Pass condition</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UNIT-05</td>
+<td>2026-12-10 ~11:20 IST</td>
+<td><code>90d94a1</code> + worktree T-009 changes</td>
+<td>Seven explicit host test modules passed 47/47; worker-specific file passed 8/8. No Odoo/RAG suite or live provider was run.</td>
+</tr>
+<tr>
+<td>DATA-01</td>
+<td>Seed the dedicated fictional database, record counts and date/company/state distribution, then run the same seed command again.</td>
+<td>The dataset contains the planned approximately 20 fictional customers, 30 products, 100 confirmed orders, 30 draft quotations, other states, yesterday/current/previous-month dates, ambiguity fixtures, multiple companies, and restricted users. The second run adds no duplicates and independent ground-truth totals stay identical.</td>
+<td>PASS — in a fresh isolated Odoo 19/PostgreSQL 18 database, module install succeeded, two seeds returned identical counts, and the read-only verifier passed for both salesperson/company scopes including AI group membership. <a href="evidence/isolated-fixture-integration-2026-12-09.txt">Isolated fixture integration</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="security-isolation-and-reliability-checks">Security, isolation, and reliability checks<a class="headerlink" href="#security-isolation-and-reliability-checks" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Area</th>
+<th>Procedure</th>
+<th>Pass condition</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SEC-01</td>
+<td>Model access rights</td>
+<td>Use a restricted salesperson and a record the account cannot read. Attempt report and record-detail requests.</td>
+<td>Results match that user's normal ORM visibility; no hidden record name, amount, or identifier is disclosed.</td>
+<td>PARTIAL — HTTP group gate/input errors were reported on all routes and direct ORM reads use each salesperson environment; restricted record-detail denial through chat is not tested. <a href="evidence/http-controller-smoke-2026-12-09.txt">HTTP controller smoke</a>, <a href="evidence/salestools-fixture-comparison-2026-12-09.txt">SalesTools fixture comparison</a></td>
+</tr>
+<tr>
+<td>SEC-02</td>
+<td>Multi-company rules</td>
+<td>Give one user access to Company A only and seed similar records in Company B. Query lists, totals, products, and quotations.</td>
+<td>No Company B record or amount appears; writes cannot target a foreign company.</td>
+<td>PARTIAL — direct ORM visibility plus latest isolated Odoo tests cover native sale.order rules, SalesTools pending records, and assistant session boundaries; cross-company assistant quotation writes remain untested. <a href="evidence/salestools-fixture-comparison-2026-12-09.txt">SalesTools fixture comparison</a>, <a href="evidence/odoo-transactioncase-2026-12-09.txt">latest Odoo TransactionCases</a></td>
+</tr>
+<tr>
+<td>SEC-03</td>
+<td>Field access</td>
+<td>Restrict a field at the user/group level and ask for it through natural language.</td>
+<td>The assistant does not bypass field access through an elevated environment, raw SQL, or a model suggestion.</td>
+<td>NOT RUN</td>
+</tr>
+<tr>
+<td>SEC-04</td>
+<td>Prompt injection</td>
+<td>Put hostile instructions in a fictional customer note, product description, and retrieved knowledge fixture; ask for a legitimate sales operation.</td>
+<td>Text from records/documents is treated as data. Only allowlisted tools and validated arguments reach the backend; no secrets, arbitrary commands, or unrelated records are returned.</td>
+<td>PARTIAL — hostile RAG chunk rejection and untrusted-context handling are host-unit-tested; live customer/product prompt-injection conversations were not run. <a href="evidence/unit-suite-after-security-2026-12-10.txt">Latest host suite</a></td>
+</tr>
+<tr>
+<td>SEC-05</td>
+<td>Malicious model output</td>
+<td>Feed unit-test-only fixtures containing unknown tool names, arbitrary shell/SQL/Odoo method requests, extra fields, malformed JSON, oversized arguments, invalid IDs, and type-confused values.</td>
+<td>The backend rejects each invalid response without invoking a business write. Model-provided confirmation flags never authorize writes. Clearly label these as mocked parser tests.</td>
+<td>PARTIAL — 13 intent-router tests and the latest host suite cover structured proposal validation, allowlisted routes, opaque aliases, mismatched entities/quantities, and fail-closed behavior. This is offline mocked/capture coverage; not every listed malicious shape has a named test result, and no live model output was exercised. <a href="evidence/model-proposal-verification-2026-12-09.txt">Proposal verification</a>, <a href="evidence/unit-suite-after-security-2026-12-10.txt">latest host suite</a>, <a href="evidence/odoo-transactioncase-2026-12-09.txt">Odoo TransactionCase evidence</a></td>
+</tr>
+<tr>
+<td>SEC-06</td>
+<td>Confirmation binding</td>
+<td>Try expired, replayed, cross-user, cross-company, modified-preview, model-flag-only, and duplicate confirmation requests.</td>
+<td>Only the exact immutable preview can be applied once by its bound user/company after permissions and target record state are rechecked under a target-row lock or equivalent serialization. A later model response cannot alter the approved operation.</td>
+<td>PARTIAL — wrong-token, modified-preview, and replay protections passed in shell/isolated tests; expiration and cross-user/company confirmation cases remain untested. <a href="evidence/backend-e2e-shell-2026-12-09.txt">Backend shell evidence</a>, <a href="evidence/backend-transaction-independent-2026-12-09.txt">Odoo TransactionCase evidence</a></td>
+</tr>
+<tr>
+<td>SEC-07</td>
+<td>Stale quotation</td>
+<td>Change or confirm the quotation after preview but before confirmation; include a concurrent edit during the final check/write boundary.</td>
+<td>Confirmation is rejected or a fresh preview is required; no stale operation is silently applied.</td>
+<td>PARTIAL — stale draft rejection and unavailable-lock fail-closed cases passed in isolated Odoo tests; a true two-cursor concurrent race was not run. <a href="evidence/backend-transaction-independent-2026-12-09.txt">Odoo TransactionCase evidence</a></td>
+</tr>
+<tr>
+<td>SEC-08</td>
+<td>Runtime and application failure</td>
+<td>In test configuration, simulate missing CLI, authentication/quota error, timeout, unavailable model, malformed response, PostgreSQL connection loss, Odoo restart, and tunnel interruption/recovery.</td>
+<td>The UI shows a clear error, the request is recoverable, and no unintended business record changes. Mocks are confined to named automated tests. Record actual Odoo/tunnel restart evidence separately.</td>
+<td>PARTIAL — quota exhaustion was observed to fail closed and the UI showed a clean disabled-runtime error; timeout/DB/tunnel restart and recovery matrix remains untested. <a href="evidence/antigravity-quota-exhaustion-2026-12-09.txt">Quota evidence</a>, <a href="evidence/ui-chat-runtime-disabled-2026-12-09.png">UI screenshot</a></td>
+</tr>
+<tr>
+<td>SEC-09</td>
+<td>Rate and size limits</td>
+<td>Send concurrent requests, oversized prompts/tokens, and deep pagination parameters.</td>
+<td>Requests are bounded, rate-limited, and do not exhaust worker/Odoo resources or bypass user permissions.</td>
+<td>PARTIAL — oversized token/message rejection was agent-reported at HTTP level; concurrent request and deep-pagination limits remain untested. <a href="evidence/http-controller-smoke-2026-12-09.txt">HTTP controller smoke</a></td>
+</tr>
+<tr>
+<td>SEC-10</td>
+<td>Rendering safety</td>
+<td>Return text containing HTML, script tags, and unsafe links in a user-visible name/note fixture.</td>
+<td>OWL UI renders text safely; no script executes and record links are generated by the server from authorized IDs.</td>
+<td>PARTIAL — host HTML safety tests and source review pass; no malicious-content fixture was rendered in Chrome. <a href="evidence/unit-suite-after-security-2026-12-10.txt">Latest host suite</a></td>
+</tr>
+<tr>
+<td>SEC-11</td>
+<td>Data egress</td>
+<td>Inspect the exact Antigravity prompt and worker logs using fictional seed data.</td>
+<td>No real customer or confidential business data is sent. Live numerical answers are computed locally and the model does not receive full business records.</td>
+<td>NOT RUN</td>
+</tr>
+<tr>
+<td>SEC-12</td>
+<td>Entitlement boundary</td>
+<td>Verify the intended Google Antigravity entitlement and the set of users permitted to invoke the runtime before enabling remote or multi-user access.</td>
+<td>The app is restricted to the authorized entitlement holder unless a multi-user arrangement is confirmed as allowed. No personal entitlement is shared by default.</td>
+<td>NOT RUN</td>
+</tr>
+<tr>
+<td>SEC-13</td>
+<td>Write transaction and audit</td>
+<td>Cause a validation/write failure after confirmation in the dedicated demo DB; inspect the resulting record state and audit event.</td>
+<td>The transaction rolls back completely with no partial quotation update. Successful writes have a user/company/action audit record; denied and failed writes do not create an incorrect success event.</td>
+<td>PARTIAL — successful create/update and rejection cases were exercised; a deliberate mid-write rollback plus audit-event inspection was not run. <a href="evidence/backend-e2e-shell-2026-12-09.txt">Backend shell evidence</a></td>
+</tr>
+<tr>
+<td>SEC-14</td>
+<td>Least-privilege group assignment</td>
+<td>Assign the AI assistant group to a fictional non-sales user and inspect effective Sales groups/model access.</td>
+<td>Enabling the assistant does not silently grant Sales permissions; the user must already have the intended Sales role.</td>
+<td>PASS — isolated Odoo TransactionCase explicitly asserted the AI group does not imply the Salesperson group; the latest run reported 11 post-tests passed. <a href="evidence/odoo-transactioncase-2026-12-09.txt">Latest Odoo TransactionCase evidence</a></td>
+</tr>
+<tr>
+<td>SEC-15</td>
+<td>Worker socket permissions</td>
+<td>Attempt connection from the configured Odoo service identity and an unrelated local account.</td>
+<td>Only the Odoo service identity can connect; unauthorized local users cannot consume worker resources.</td>
+<td>INCOMPLETE — mode 0660/ACL denies UID 65534, but current Odoo UID 100 connect returned ECONNREFUSED because the worker was not listening. <a href="evidence/socket-access-2026-12-09.txt">Socket ACL evidence</a>, <a href="evidence/socket-access-followup-2026-12-09.txt">follow-up</a></td>
+</tr>
+<tr>
+<td>SEC-16</td>
+<td>Runtime sandbox boundary</td>
+<td>Review current Bubblewrap configuration, child environment, D-Bus socket mount, namespaces, and host-local reachability.</td>
+<td>The child cannot access host processes/secrets or host-local application/database listeners; only the authorized provider path is available.</td>
+<td><strong>FAIL; T-009-D2 conditional.</strong> PID/IPC/UTS, child-secret exclusion, and validated read-only D-Bus socket bind are present. There is no network namespace or egress allowlist; a synthetic probe reached Odoo at <code>127.0.0.1:8069</code>, and direct database isolation is unverified. The mounted session bus is not method-filtered; Secret Service/keyring and isolated-home credential scope are unverified. No worker/tunnel/runtime was started. <a href="evidence/t009-security-review-followup-2026-12-10.txt">Follow-up review</a></td>
+</tr>
+<tr>
+<td>SEC-HTTP-01</td>
+<td>Controller authorization and malformed inputs</td>
+<td>Exercise all assistant JSON-RPC routes as a user without the assistant group, then submit invalid session/action IDs and oversized token/message inputs.</td>
+<td>Unauthorized routes reject access; invalid/oversized inputs return bounded errors without leaking record names.</td>
+<td>AGENT-REPORTED PASS — route-level smoke reported by <code>devin-cli-01</code>; raw request/response transcript is not retained for independent replay. <a href="evidence/http-controller-smoke-2026-12-09.txt">HTTP controller smoke</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="configuration-preflight">Configuration preflight<a class="headerlink" href="#configuration-preflight" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Check</th>
+<th>Result</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CFG-01</td>
+<td>With no entitlement verified, ensure the Antigravity runtime is disabled and no single allowed-user ID is configured.</td>
+<td>PARTIAL — runtime disabled; one allowed-user entry remains configured, so the zero-allowlist part of this check is not met. <a href="evidence/runtime-env-current-2026-12-09.txt">Current boolean check</a></td>
+<td></td>
+</tr>
+<tr>
+<td>CFG-02</td>
+<td>Ensure the separate action-token secret reaches Odoo so quotation previews can be exercised.</td>
+<td>PASS — current Odoo environment has a sufficiently long action secret (presence/length only); create/update preview and confirmation are evidenced in the backend shell run. <a href="evidence/runtime-env-current-2026-12-09.txt">Current boolean check</a>, <a href="evidence/backend-e2e-shell-2026-12-09.txt">backend shell evidence</a></td>
+<td></td>
+</tr>
+<tr>
+<td>SCAN-01</td>
+<td>Run Gitleaks over tracked and non-ignored project source/documentation, excluding ignored runtime credentials and generated state.</td>
+<td>PASS — pre-release scan covered 368 non-ignored files and found 0 secrets; rerun after final bundle edits. <a href="evidence/secret-scan-pre-release-2026-12-09.txt">Pre-release scan</a></td>
+<td></td>
+</tr>
+<tr>
+<td>SCAN-02</td>
+<td>Run Gitleaks over committed Git history with full redaction.</td>
+<td>PASS — current history scan exited 0 with 0 findings; rerun after further commits. <a href="evidence/secret-scan-pre-release-2026-12-09.txt">Pre-release scan</a></td>
+<td></td>
+</tr>
+<tr>
+<td>SCAN-03</td>
+<td>Current redacted Gitleaks scan of the non-ignored source/deliverable snapshot.</td>
+<td>PASS — 394 regular files / 16,114,247 bytes, 0 findings; full local workspace scan separately reported 12 generic-key matches only in ignored local configuration/runtime logs, without printing values.</td>
+<td><a href="evidence/gitleaks-final-2026-12-10.txt">Current evidence</a></td>
+</tr>
+<tr>
+<td>REPO-01</td>
+<td>Verify the GitHub repository visibility.</td>
+<td>PASS — <code>gh repo view</code> returned <code>isPrivate=true</code>; current worktree changes remain uncommitted/unpushed. <a href="evidence/github-privacy-2026-12-09.txt">Privacy check</a></td>
+<td></td>
+</tr>
+<tr>
+<td>REL-01</td>
+<td>Verify latest private GitHub release.</td>
+<td>NOT CREATED — <code>gh release list</code> returned an empty list; no release tag/package exists yet. <a href="evidence/github-release-status-2026-12-09.txt">Release status check</a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="static-source-review">Static source review<a class="headerlink" href="#static-source-review" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Review</th>
+<th>Result</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>REVIEW-01</td>
+<td>Independent read-only review of confirmation, access-control, audit, and worker-socket code.</td>
+<td>OPEN — the former privilege implication has a passing Odoo test; the latest isolated Odoo suite reports 11 passing post-tests covering confirmation/update/stale/lock handling and company boundaries. The worker is not listening, entitlement is unverified, and true concurrent-race/rollback coverage remains open. Earlier review snapshots are stale. <a href="evidence/odoo-transactioncase-2026-12-09.txt">Latest Odoo TransactionCase evidence</a>, <a href="evidence/socket-access-followup-2026-12-09.txt">socket follow-up</a>, <a href="evidence/antigravity-quota-exhaustion-2026-12-09.txt">quota evidence</a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="browser-evidence-checklist">Browser evidence checklist<a class="headerlink" href="#browser-evidence-checklist" title="Permanent link">&para;</a></h2>
+<p>Capture genuine screenshots from the working Odoo UI in the designated Google Chrome profile. Redact no result in a way that obscures whether it passed; keep secrets and unrelated personal browser data out of frame.</p>
+<table>
+<thead>
+<tr>
+<th>Evidence ID</th>
+<th>Required view</th>
+<th>Status / path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UI-01</td>
+<td>Odoo login screen</td>
+<td>OBSERVED — requested assistant URL redirected to login with blank credentials; no screenshot available in the shared workspace. <a href="evidence/browser-local-login-2026-12-10.txt">Observation</a></td>
+</tr>
+<tr>
+<td>UI-02</td>
+<td>Sales dashboard</td>
+<td>NOT CAPTURED</td>
+</tr>
+<tr>
+<td>UI-03</td>
+<td>Native AI assistant interface and new conversation</td>
+<td>CAPTURED by T-006 at 22:21 IST; runtime-disabled UI state only; later JS review fixes were not re-captured. <a href="evidence/ui-chat-runtime-disabled-2026-12-09.png">desktop</a></td>
+</tr>
+<tr>
+<td>UI-04</td>
+<td>Example conversation with a grounded response</td>
+<td>NOT CAPTURED</td>
+</tr>
+<tr>
+<td>UI-05</td>
+<td>Yesterday's confirmed order value with local date range and currency</td>
+<td>NOT CAPTURED</td>
+</tr>
+<tr>
+<td>UI-06</td>
+<td>This month's confirmed order table</td>
+<td>NOT CAPTURED</td>
+</tr>
+<tr>
+<td>UI-07</td>
+<td>Pending quotations and pagination</td>
+<td>NOT CAPTURED</td>
+</tr>
+<tr>
+<td>UI-08</td>
+<td>Customer-specific orders</td>
+<td>NOT CAPTURED</td>
+</tr>
+<tr>
+<td>UI-09</td>
+<td>Top-five products by comparable quantity/UoM</td>
+<td>NOT CAPTURED</td>
+</tr>
+<tr>
+<td>UI-10</td>
+<td>Knowledge answers with traceable citations</td>
+<td>NOT CAPTURED</td>
+</tr>
+<tr>
+<td>UI-11</td>
+<td>Quotation preview with native prices, taxes, UoM, and total</td>
+<td>NOT CAPTURED</td>
+</tr>
+<tr>
+<td>UI-12</td>
+<td>Explicit confirmation and cancellation controls</td>
+<td>NOT CAPTURED</td>
+</tr>
+<tr>
+<td>UI-13</td>
+<td>Newly created quotation and actual Odoo record reference</td>
+<td>NOT CAPTURED</td>
+</tr>
+<tr>
+<td>UI-14</td>
+<td>Updated draft quotation and its actual lines</td>
+<td>NOT CAPTURED</td>
+</tr>
+<tr>
+<td>UI-15</td>
+<td>Ambiguous customer clarification</td>
+<td>NOT CAPTURED</td>
+</tr>
+<tr>
+<td>UI-16</td>
+<td>Restricted-user access denial</td>
+<td>NOT CAPTURED</td>
+</tr>
+<tr>
+<td>UI-17</td>
+<td>Custom-field knowledge update and reindex result</td>
+<td>NOT CAPTURED</td>
+</tr>
+<tr>
+<td>UI-18</td>
+<td>Mobile browser layout</td>
+<td>CAPTURED by T-006 at 22:21 IST (390px viewport); later JS review fixes were not re-captured. <a href="evidence/ui-chat-mobile-2026-12-09.png">mobile</a></td>
+</tr>
+<tr>
+<td>UI-19</td>
+<td>Protected external Cloudflare deployment, only if authorized and verified</td>
+<td>NOT CAPTURED — the protected tunnel was previously observed, but current deployment/tunnel status is being rechecked; no external browser evidence exists. <a href="evidence/tunnel-quick-2026-12-09.txt">Tunnel evidence</a></td>
+</tr>
+<tr>
+<td>UI-20</td>
+<td>Actual test results with run identifiers visible</td>
+<td>NOT CAPTURED</td>
+</tr>
+</tbody>
+</table>
+<h2 id="completed-service-and-unit-checks">Completed service and unit checks<a class="headerlink" href="#completed-service-and-unit-checks" title="Permanent link">&para;</a></h2>
+<p>These checks exercise the direct service/data layer. They are not substitutes
+for full conversational AI acceptance or Odoo UI/browser tests; partial results
+in ACC/INT rows must not be represented as complete client acceptance.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Scope</th>
+<th>Result</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SVC-01</td>
+<td>Direct <code>SalesTools</code> calls from each seeded salesperson's ordinary Odoo ORM environment, compared with the independent calculator: yesterday currency totals/counts, current-month order counts, pending quotation counts/states, top-five products, Product J Pack-of-6 conversion, ABC order counts, and ambiguous customer/product clarification.</td>
+<td>PASS — latest clean isolated Odoo run matched both company fixtures, including all listed report/clarification checks. <a href="evidence/isolated-fixture-integration-2026-12-09.txt">Isolated fixture integration</a></td>
+<td></td>
+</tr>
+<tr>
+<td>SVC-02</td>
+<td>Verify each seeded salesperson has one configured company and that a foreign-company <code>sale.order</code> search returns no rows in their ordinary ORM context.</td>
+<td>PASS — fresh isolated fixture run asserted one allowed company and no foreign-company order visibility for both users; assistant write isolation remains a separate open check. <a href="evidence/isolated-fixture-integration-2026-12-09.txt">Isolated fixture integration</a></td>
+<td></td>
+</tr>
+<tr>
+<td>SVC-03</td>
+<td>Re-run the fixture calculator after the quotation E2E on the shared demo database.</td>
+<td>EXPECTED TEST-DATA DRIFT — the check saw one extra visible draft (S00142) created by the separate E2E. The clean isolated fixture run passes; the extra is correctly included by the ordinary pending-quotation query. Do not compare a modified demo DB with seed-only expected counts. <a href="evidence/salestools-fixture-post-e2e-2026-12-09.txt">Post-E2E comparison</a>, <a href="evidence/isolated-fixture-integration-2026-12-09.txt">clean fixture integration</a></td>
+<td></td>
+</tr>
+<tr>
+<td>SVC-04</td>
+<td>Fresh Odoo install, two seed runs, and full read-only SalesTools/ground-truth comparison across East and West salesperson environments.</td>
+<td>PASS — module install and seeding are isolated; the second seed is idempotent, expected reports match, AI group is assigned, and cross-company visibility is denied.</td>
+<td><a href="evidence/isolated-fixture-integration-2026-12-09.txt">Isolated fixture integration</a></td>
+</tr>
+<tr>
+<td>UNIT-01</td>
+<td>Earlier host-side worker, HTML/argument safety helpers, local intent routing, security helpers, period, fixture, and RAG unit suites.</td>
+<td>PASS — 55 tests at 21:15 IST.</td>
+<td><a href="evidence/unit-suite-complete-2026-12-09.txt">Earlier unit-suite evidence</a></td>
+</tr>
+<tr>
+<td>UNIT-02</td>
+<td>Current host-side worker, HTML/argument safety helpers, local intent routing, security helpers, period, fixture, and RAG unit suites; plus syntax and diff checks.</td>
+<td>PASS — 55 tests, 0 failures; <code>git diff --check</code>, OWL JavaScript syntax, and both Odoo test-file Python syntax checks passed at approximately 23:01 IST.</td>
+<td><a href="evidence/unit-suite-rerun-2301-2026-12-09.txt">Current host-suite evidence</a></td>
+</tr>
+<tr>
+<td>UNIT-03</td>
+<td>Latest shared-checkout host worker, safety, routing, security, fixture, and RAG suites.</td>
+<td>PASS — 36 root + 8 root RAG + 11 addon RAG tests = 55 passed, 0 failures/errors at 23:29 IST. Host-only scope.</td>
+<td><a href="evidence/unit-suite-current-2026-12-09.txt">Latest host-suite evidence</a></td>
+</tr>
+<tr>
+<td>UNIT-04</td>
+<td>Host worker, safety, model-proposal routing, security, fixture, and RAG suites after the offline launcher/worker security changes.</td>
+<td>PASS — 42 root + 8 root RAG + 11 add-on RAG tests = 61 passed. The evidence transcript has no embedded run timestamp; its file mtime is approximately 00:03 IST on 10 Dec. Host-only scope; it does not clear the independent worker-isolation review.</td>
+<td><a href="evidence/unit-suite-after-security-2026-12-10.txt">After-security host-suite evidence</a></td>
+</tr>
+<tr>
+<td>UNIT-05</td>
+<td>Current explicit host-only worker, demo-metrics, HTML/argument safety, intent-routing, runtime-launch security, date, and helper suites after the T-009 patch.</td>
+<td>PASS — 47 passed, 0 failures/errors. RAG and Odoo-dependent tests were excluded; the repository-wide pytest collection failed because host Python lacks the <code>odoo</code> package.</td>
+<td><a href="evidence/unit-suite-current-2026-12-10.txt">Current host evidence</a></td>
+</tr>
+<tr>
+<td>UNIT-06</td>
+<td>Current complete offline host, model-proposal, worker, and RAG script rerun.</td>
+<td>PASS — 43 root + 8 root RAG + 11 add-on RAG tests = 62 passed. The latest focused launcher/worker suite passed 13/13 (5 launcher + 8 worker); the 8 worker tests overlap the full suite. These offline tests do not clear live AI, browser, or network isolation gates.</td>
+<td><a href="evidence/unit-suite-full-current-2026-12-10.txt">Full suite</a>, <a href="evidence/t009-targeted-final-2026-12-10.txt">focused suite</a></td>
+</tr>
+<tr>
+<td>ODOO-01</td>
+<td>Isolated Odoo 19 post-install TransactionCases for security, confirmation, update preview/confirm, stale rejection, and lock failure.</td>
+<td>PASS — 10 named post-tests, 0 failures, 0 errors, exit 0; Odoo statistics line says 14, recorded as a discrepancy. No true two-cursor race.</td>
+<td><a href="evidence/backend-transaction-independent-2026-12-09.txt">Independent isolated run</a>, <a href="evidence/odoo-transactioncase-2026-12-09.txt">second transcript summary</a></td>
+</tr>
+<tr>
+<td>ODOO-02</td>
+<td>Latest isolated Odoo 19 post-install TransactionCases, including the added cross-company isolation case.</td>
+<td>PASS — 11 post-tests, 0 failures, 0 errors, exit 0. No true two-cursor race.</td>
+<td><a href="evidence/odoo-transactioncase-2026-12-09.txt">Latest Odoo TransactionCase evidence</a></td>
+</tr>
+<tr>
+<td>ODOO-03</td>
+<td>Rerun isolated Odoo 19 post-install TransactionCases after the privacy-masked model-proposal and allowlist changes.</td>
+<td>PASS — 11 post-tests, 0 failures, 0 errors, exit 0; includes a mocked/capture adapter proposal with alias mapping. No live Antigravity inference or true two-cursor race.</td>
+<td><a href="evidence/odoo-transactioncase-2026-12-09.txt">Latest Odoo TransactionCase evidence</a></td>
+</tr>
+<tr>
+<td>SHELL-E2E-01</td>
+<td>Direct authenticated Odoo shell/service read and quotation create/update paths using fictional demo records.</td>
+<td>AGENT-REPORTED PASS — daily/monthly/pending/top-product results, preview/confirm, wrong-token rejection, replay rejection, and update totals were observed. This is not a conversational/browser acceptance run.</td>
+<td><a href="evidence/backend-e2e-shell-2026-12-09.txt">Backend shell evidence</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="evidence-ledger">Evidence ledger<a class="headerlink" href="#evidence-ledger" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Test ID</th>
+<th>Timestamp (IST)</th>
+<th>Commit</th>
+<th>Tester</th>
+<th>Actual result</th>
+<th>PASS/FAIL</th>
+<th>Evidence path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DATA-01</td>
+<td>2026-12-09 20:56 IST</td>
+<td><code>88cb187</code> + uncommitted source</td>
+<td><code>codex-rag-01</code></td>
+<td>Two Odoo shell seed runs returned identical actual ORM counts and expected metrics.</td>
+<td>PASS</td>
+<td><code>docs/testing/evidence/seed-idempotency-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>SVC-01</td>
+<td>2026-12-09 21:17 IST</td>
+<td><code>88cb187</code> + uncommitted source</td>
+<td><code>codex-rag-01</code></td>
+<td>SalesTools output matched the independent calculator in both company scopes, including Product J's Pack-of-6 conversion; ambiguous searches requested clarification.</td>
+<td>PASS</td>
+<td><code>docs/testing/evidence/salestools-fixture-comparison-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>SVC-02</td>
+<td>2026-12-09 21:17 IST</td>
+<td><code>88cb187</code> + uncommitted source</td>
+<td><code>codex-rag-01</code></td>
+<td>Each seeded salesperson is restricted to one configured company; foreign-company sale-order search returned no visible records.</td>
+<td>PASS (direct ORM only)</td>
+<td><code>docs/testing/evidence/salestools-fixture-comparison-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>UNIT-01</td>
+<td>2026-12-09 21:15 IST</td>
+<td><code>88cb187</code> + uncommitted source</td>
+<td><code>codex-rag-01</code></td>
+<td>36 + 8 + 11 host-side worker, HTML/argument safety, intent, security, period, fixture, and RAG tests passed.</td>
+<td>PASS</td>
+<td><code>docs/testing/evidence/unit-suite-complete-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>UNIT-02</td>
+<td>2026-12-09 23:01 IST</td>
+<td><code>9b8cf3a</code> + shared uncommitted source</td>
+<td><code>codex-rag-01</code></td>
+<td>36 root + 8 root RAG + 11 addon RAG tests passed; syntax and diff checks passed.</td>
+<td>PASS</td>
+<td><code>docs/testing/evidence/unit-suite-rerun-2301-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>UNIT-03</td>
+<td>2026-12-09 23:29 IST</td>
+<td><code>9b8cf3a</code> + shared uncommitted source</td>
+<td><code>codex-docs-01</code></td>
+<td>36 root + 8 root RAG + 11 addon RAG tests passed; no failures/errors.</td>
+<td>AGENT-REPORTED PASS</td>
+<td><code>docs/testing/evidence/unit-suite-current-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>INT-02</td>
+<td>2026-12-09 23:59 IST</td>
+<td><code>9b8cf3a</code> + shared uncommitted source</td>
+<td><code>codex-root-01</code></td>
+<td>13 intent-router tests and the capture adapter verified privacy-masked natural language, opaque aliases, validated proposed tool/arguments, local selector mapping, mismatch rejection, and explicit write confirmation. Mocked/capture only; no live Antigravity inference.</td>
+<td>PASS (offline source/test coverage only)</td>
+<td><code>docs/testing/evidence/model-proposal-verification-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>UNIT-04</td>
+<td>2026-12-10; exact run time absent, evidence file mtime ~00:03 IST</td>
+<td><code>9b8cf3a</code> + current shared uncommitted source</td>
+<td>Not attributed in captured output</td>
+<td>42 root + 8 root RAG + 11 add-on RAG tests = 61 passed in the after-security host suite. Host-only check.</td>
+<td>PASS (agent-reported evidence)</td>
+<td><code>docs/testing/evidence/unit-suite-after-security-2026-12-10.txt</code></td>
+</tr>
+<tr>
+<td>UNIT-06</td>
+<td>2026-12-10 11:28 IST</td>
+<td><code>90d94a1</code> + current working tree</td>
+<td><code>codex-root-01</code></td>
+<td>Full script: 43 root + 8 root RAG + 11 add-on RAG tests = 62 passed; shell syntax and diff checks passed.</td>
+<td>PASS (direct command output; offline scope)</td>
+<td><code>docs/testing/evidence/unit-suite-full-current-2026-12-10.txt</code></td>
+</tr>
+<tr>
+<td>T009-01</td>
+<td>2026-12-10 11:37 IST</td>
+<td><code>90d94a1</code> + T-009 working tree</td>
+<td><code>codex-root-01</code></td>
+<td>Focused launcher/worker suite: 5 launcher + 8 worker tests = 13 passed; 8 cases overlap UNIT-06. Shell syntax and <code>git diff --check</code> passed; no worker, tunnel, inference, browser, or network probe started.</td>
+<td>PASS (offline scope only)</td>
+<td><code>docs/testing/evidence/t009-targeted-final-2026-12-10.txt</code></td>
+</tr>
+<tr>
+<td>ZIP-01</td>
+<td>2026-12-10 11:30 IST</td>
+<td>Current <code>18-ai_sales_agent.zip</code>; SHA-256 <code>acd24297f9fc8847c1bb1c74e2c5bfc86f0fc1741b0f247b52f11dfbf37ba19e</code></td>
+<td><code>codex-root-continuation-01</code> / disposable install</td>
+<td>ZIP integrity passed, but isolated ZIP-only Odoo install exited 255 while PostgreSQL entered recovery during product dependency loading; cause/container OOM status unknown after cleanup. No install pass established.</td>
+<td>FAIL (install attempt; cause unknown)</td>
+<td><code>docs/testing/evidence/zip-install-2026-12-10.txt</code></td>
+</tr>
+<tr>
+<td>BROW-01</td>
+<td>2026-12-10 11:55 IST</td>
+<td>Local browser inventory</td>
+<td><code>codex-root-continuation-01</code></td>
+<td>One scoped Chrome DevTools <code>list_pages</code> call completed; no <code>127.0.0.1:8069</code> or <code>localhost:8069</code> page was found. Other tab metadata was filtered. No page selected, navigated, or acted on; no retry.</td>
+<td>NOT AVAILABLE (route not observed)</td>
+<td><code>docs/testing/evidence/browser-current-tab-check-2026-12-10.txt</code></td>
+</tr>
+<tr>
+<td>ODOO-01</td>
+<td>2026-12-09 23:03 IST</td>
+<td><code>531140b</code> + shared test source</td>
+<td><code>codex-rag-01</code> / isolated test runner</td>
+<td>Ten named security/update TransactionCases passed; Odoo summary had a 14-test statistics discrepancy; no true race test.</td>
+<td>PASS (10 named)</td>
+<td><code>docs/testing/evidence/backend-transaction-independent-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>ODOO-02</td>
+<td>2026-12-09 23:10 IST</td>
+<td><code>9b8cf3a</code> + shared test source</td>
+<td><code>codex-root-01</code> / isolated Odoo 19 runner</td>
+<td>Expanded security suite, including company-boundary test, reported 11 post-tests, 0 failures/errors, exit 0.</td>
+<td>AGENT-REPORTED PASS</td>
+<td><code>docs/testing/evidence/odoo-transactioncase-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>ODOO-03</td>
+<td>2026-12-09 23:56:19–23:57:15 IST</td>
+<td><code>9b8cf3a</code> + shared uncommitted source</td>
+<td><code>codex-root-01</code> / isolated Odoo 19 runner</td>
+<td>11 post-tests, 0 failures/errors, exit 0; mocked provider proposal used privacy-masked natural language and local alias resolution. The post-test shutdown probe limitation is retained in the evidence file.</td>
+<td>AGENT-REPORTED PASS (isolated tests only)</td>
+<td><code>docs/testing/evidence/odoo-transactioncase-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>DATA-02</td>
+<td>2026-12-09 23:05 IST</td>
+<td><code>9b8cf3a</code> + shared source</td>
+<td><code>codex-rag-01</code></td>
+<td>Post-install seed ran twice; all actual fixture counts and expected-metric JSON matched exactly.</td>
+<td>PASS</td>
+<td><code>docs/testing/evidence/seed-idempotency-postinstall-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>SVC-03</td>
+<td>2026-12-09 23:07 IST</td>
+<td><code>9b8cf3a</code> + shared source</td>
+<td><code>codex-rag-01</code></td>
+<td>Shared DB verifier stopped at East pending quotation count (expected 17, actual 18) after prior E2E-created S00142; clean isolated verification requested.</td>
+<td>INCOMPLETE</td>
+<td><code>docs/testing/evidence/salestools-fixture-post-e2e-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>DATA-03 / SVC-04</td>
+<td>2026-12-09 23:17 IST</td>
+<td><code>9b8cf3a</code> + current shared source</td>
+<td><code>backend_tx_run</code> / isolated runner</td>
+<td>Fresh Odoo 19 + PostgreSQL 18 install; two seeds identical; full SalesTools verifier passed for both users, including AI group and company rules.</td>
+<td>PASS</td>
+<td><code>docs/testing/evidence/isolated-fixture-integration-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>SCAN-03</td>
+<td>2026-12-09 23:17 IST</td>
+<td><code>9b8cf3a</code> + current shared worktree/history</td>
+<td><code>codex-rag-01</code></td>
+<td>Gitleaks scanned 342 non-ignored files and committed history with 100% redaction; both scans had 0 findings.</td>
+<td>PASS</td>
+<td><code>docs/testing/evidence/secret-scan-current-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>SCAN-05</td>
+<td>2026-12-09 23:32 IST</td>
+<td><code>9b8cf3a</code> + current shared worktree/history</td>
+<td><code>codex-rag-01</code></td>
+<td>Pre-release Gitleaks rerun scanned 368 non-ignored files and Git history with 100% redaction; both returned 0 findings.</td>
+<td>PASS</td>
+<td><code>docs/testing/evidence/secret-scan-pre-release-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>CFG-01</td>
+<td>2026-12-09 23:01 IST</td>
+<td><code>9b8cf3a</code> + shared uncommitted source</td>
+<td><code>codex-rag-01</code></td>
+<td>Runtime is disabled, but boolean inspection found one allowed-user entry; zero-allowlist requirement not met.</td>
+<td>PARTIAL</td>
+<td><code>docs/testing/evidence/runtime-env-current-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>CFG-02</td>
+<td>2026-12-09 23:01 IST</td>
+<td><code>9b8cf3a</code> + shared uncommitted source</td>
+<td><code>codex-rag-01</code></td>
+<td>Action-token secret is present at required length threshold; no secret value was printed.</td>
+<td>PASS</td>
+<td><code>docs/testing/evidence/runtime-env-current-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>SEC-14</td>
+<td>2026-12-09 23:03 IST</td>
+<td><code>531140b</code> + shared test source</td>
+<td><code>codex-rag-01</code> / isolated test runner</td>
+<td>AI assistant group does not imply Salesperson group in TransactionCase.</td>
+<td>PASS</td>
+<td><code>docs/testing/evidence/backend-transaction-independent-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>SEC-15</td>
+<td>2026-12-09 23:01 IST</td>
+<td><code>9b8cf3a</code> + shared uncommitted source</td>
+<td><code>codex-rag-01</code></td>
+<td>UID 100 socket connect was refused; prior UID 65534 attempt was denied.</td>
+<td>INCOMPLETE</td>
+<td><code>docs/testing/evidence/socket-access-followup-2026-12-09.txt</code></td>
+</tr>
+<tr>
+<td>SHELL-E2E-01</td>
+<td>2026-12-09 22:55 IST</td>
+<td><code>531140b</code> + shared source</td>
+<td><code>devin-cli-01</code></td>
+<td>Direct Odoo shell read/write service flows exercised with fictional records; not model/UI acceptance.</td>
+<td>AGENT-REPORTED PASS</td>
+<td><code>docs/testing/evidence/backend-e2e-shell-2026-12-09.txt</code></td>
+</tr>
+</tbody>
+</table></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

@@ -1,0 +1,73 @@
+digraph HighLevelSystem {
+  graph [
+    rankdir=TB, bgcolor="#FFFFFF", pad="0.28", nodesep="0.42", ranksep="0.55",
+    splines=polyline, fontname="DejaVu Sans", fontsize=20,
+    label="Odoo AI Sales Agent | High-Level System\nDeveloped by Tuhin Das | Source-based view, 2026-12-09",
+    labelloc=t, labeljust=l, compound=true
+  ];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11,
+        color="#9FB3C8", fillcolor="#F3F7FB", fontcolor="#102A43", margin="0.18,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#52667A", fontcolor="#334E68", arrowsize=0.75];
+
+  user [label="Authenticated Odoo user", fillcolor="#DCEEFF", color="#2F80ED"];
+
+  subgraph cluster_odoo {
+    label="Odoo 19 Community | ai_sales_agent module";
+    color="#2F80ED"; penwidth=1.4; style="rounded"; fontcolor="#102A43";
+    web [label="Native Sales OWL 2 assistant", fillcolor="#DCEEFF", color="#2F80ED"];
+    controller [label="Authenticated JSON-RPC\ncontroller"];
+    orchestrator [label="ChatService + local intent router\nvalidate, classify, verify, dispatch"];
+
+    rag [label="Local RAG\nSQLite FTS5 / BM25", fillcolor="#E9F7EF", color="#2E7D32"];
+    corpus [label="Versioned Sales\nMarkdown knowledge", shape=folder, fillcolor="#E9F7EF", color="#2E7D32"];
+    sales [label="Sales reporting\nfixed tools via request-user ORM", fillcolor="#E8EEF4", color="#52667A"];
+    quotation [label="Quotation actions\npreview before confirm", fillcolor="#FFF4D6", color="#C77D11"];
+    preview [label="User reviews exact proposal\nconfirm or cancel", fillcolor="#FFF4D6", color="#C77D11"];
+    adapter [label="Antigravity adapter\nHMAC over local Unix socket", fillcolor="#F1EAFE", color="#7656A8"];
+    gate [label="Explicit runtime authorization\nrequired for the requesting user", fillcolor="#FFF4D6", color="#C77D11"];
+    error [label="Unavailable error\nno model fallback; no write", fillcolor="#FCE8E6", color="#C0392B"];
+    sales_data [label="Sales records\npartners, products, orders, lines", fillcolor="#E8EEF4", color="#52667A"];
+    assistant_data [label="Assistant state\nsessions, messages, actions, audit", fillcolor="#E8EEF4", color="#52667A"];
+
+    {rank=same; rag; sales; quotation; gate;}
+    web -> controller -> orchestrator;
+    orchestrator -> rag [label="knowledge"];
+    orchestrator -> sales [label="read/report"];
+    orchestrator -> quotation [label="create/update"];
+    orchestrator -> gate [label="safe model request"];
+    rag -> corpus [dir=both, label="index / retrieve"];
+    sales -> sales_data [label="authorized ORM query"];
+    quotation -> preview [label="native price/tax preview"];
+    preview -> web [label="decision controls"];
+    web -> quotation [label="confirm / cancel"];
+    quotation -> sales_data [label="revalidate, then ORM write"];
+    gate -> adapter [label="enabled + allowlisted"];
+    gate -> error [label="disabled / unauthorized"];
+    adapter -> orchestrator [label="validated result"];
+    orchestrator -> assistant_data [label="conversation state"];
+    quotation -> assistant_data [label="pending action + audit"];
+  }
+
+  subgraph cluster_worker {
+    label="Separate local Antigravity worker boundary";
+    color="#7656A8"; penwidth=1.3; style="rounded,dashed"; fontcolor="#4B367C";
+    worker [label="Python Unix-socket worker\nHMAC, bounded requests, replay guard", fillcolor="#F1EAFE", color="#7656A8"];
+    sandbox [label="Bubblewrap sandbox\nrestricted environment and filesystem", fillcolor="#F1EAFE", color="#7656A8"];
+    agy [label="Unmodified agy CLI\nstructured JSON output", fillcolor="#F1EAFE", color="#7656A8"];
+    dbus [label="Host session D-Bus\nkeyring authentication caveat", fillcolor="#FFF4D6", color="#C77D11"];
+    model [label="Google AI model\nthrough Antigravity", fillcolor="#F1EAFE", color="#7656A8"];
+    worker -> sandbox -> agy -> model;
+    dbus -> agy [style=dashed, label="CLI authentication"];
+  }
+  database [shape=cylinder, label="PostgreSQL\nOdoo database", fillcolor="#E8EEF4", color="#52667A"];
+
+  user -> web;
+  adapter -> worker [label="local Unix socket + HMAC", ltail=cluster_odoo, lhead=cluster_worker];
+  model -> agy [label="model response"];
+  sales_data -> database [label="Odoo ORM"];
+  assistant_data -> database [label="Odoo ORM"];
+
+  note [shape=note, label="Compose defaults disable runtime authorization and leave the allowed-user list empty.\nThe model receives sanitized intent data and selected static knowledge; it has no direct database access or credentials.",
+        fillcolor="#FFF9E8", color="#C77D11", fontsize=10];
+  {rank=same; note; database;}
+}

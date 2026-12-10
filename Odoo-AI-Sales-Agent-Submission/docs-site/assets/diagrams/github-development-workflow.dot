@@ -1,0 +1,30 @@
+digraph GitHubDevelopmentWorkflow {
+  graph [rankdir=LR, bgcolor="#FFFFFF", pad="0.35", nodesep="0.5", ranksep="0.78",
+    splines=ortho, fontname="DejaVu Sans", fontsize=19,
+    label="Odoo AI Sales Agent | GitHub Development Workflow\nDeveloped by Tuhin Das | Observed and target gates, 2026-12-09",
+    labelloc=t, labeljust=l, compound=true];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10,
+    color="#9FB3C8", fillcolor="#F3F7FB", fontcolor="#102A43", margin="0.18,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#52667A", fontcolor="#334E68", arrowsize=0.72];
+
+  tasks [label="Canonical task board\nagent owns one scoped task", fillcolor="#E8EEF4", color="#52667A"];
+  checkout [label="Shared project checkout\nmain branch (observed)", fillcolor="#DCEEFF", color="#2F80ED"];
+  local_changes [label="Local source changes\nseveral agent-owned edits\nreview and preserve dirty tree", fillcolor="#E8EEF4", color="#52667A"];
+  commit [label="Meaningful commit\nno force-push", fillcolor="#E8EEF4", color="#52667A"];
+  private_remote [label="Private GitHub repository\noooosonuoooo/Odoo-19-AI-Sales-Agent", fillcolor="#DCEEFF", color="#2F80ED"];
+  tasks -> checkout [label="claim before editing"];
+  checkout -> local_changes;
+  local_changes -> commit [label="review and verify"];
+  commit -> private_remote [label="coordinator-controlled push"];
+
+  release_checks [label="Final gate\nacceptance, tests, security scan, licences,\nno secrets, reviewer/access check", fillcolor="#FFF4D6", color="#C77D11"];
+  tag [label="Versioned release\nv1.0.0 planned", fillcolor="#FCE8E6", color="#C0392B"];
+  package [label="Submission package\nmodule ZIP, docs, deck, video, checksums", fillcolor="#FCE8E6", color="#C0392B"];
+  private_remote -> release_checks [style=dashed, label="pending completion"];
+  release_checks -> tag [style=dashed, label="only when all pass"];
+  release_checks -> package [style=dashed, label="evidence-backed outputs"];
+
+  note [shape=note, label="Observed on 2026-12-09: the private repository exists; local main has commits beyond origin/main\nand the shared tree has uncommitted in-progress work. No v1.0.0 release is claimed.",
+    fillcolor="#FFF9E8", color="#C77D11", fontsize=10];
+  {rank=same; note; package;}
+}

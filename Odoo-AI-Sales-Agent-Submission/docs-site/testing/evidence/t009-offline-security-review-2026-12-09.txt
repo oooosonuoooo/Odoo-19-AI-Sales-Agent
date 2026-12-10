@@ -1,0 +1,10 @@
+Independent offline security review of T-009 remediation snapshot
+Timestamp IST: 2026-12-09T23:57:51+05:30
+Commit: 9b8cf3a
+Checks: pytest tests/test_antigravity_worker.py tests/test_security_helpers.py (11 passed); git diff --check (pass); bash -n deployment/scripts/start.sh deployment/scripts/tunnel-start.sh (pass).
+No worker, Odoo service, Cloudflare tunnel, browser, database or live AI process was started.
+
+Review result: remediation is not safe to activate at this snapshot. runner.py still sets DBUS_SESSION_BUS_ADDRESS from /run/user/<uid>/bus, conditionally bind-mounts that host session bus into Bubblewrap, and returns env={} for the outer command; _default_run maps an empty env to None, so the outer Bubblewrap process inherits the worker environment, including AGY_WORKER_SHARED_SECRET. The observed command has no explicit PID namespace. The sanitized inner CLI env alone does not establish isolation.
+Launcher env allowlist behavior for start.sh/tunnel-start.sh has no dedicated automated test in the current tests directory.
+Required follow-up: remove host D-Bus exposure, pass a minimal explicit environment to Bubblewrap, add offline command/environment assertions, and have this review repeated before any service restart.
+This is a source review plus offline unit/syntax evidence, not a live sandbox penetration test.

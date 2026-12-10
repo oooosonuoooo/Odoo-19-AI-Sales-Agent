@@ -1,0 +1,46 @@
+digraph AuthenticationAuthorization {
+  graph [rankdir=TB, bgcolor="#FFFFFF", pad="0.35", nodesep="0.48", ranksep="0.65",
+    splines=ortho, fontname="DejaVu Sans", fontsize=19,
+    label="Odoo AI Sales Agent | Authentication and Authorization\nDeveloped by Tuhin Das | Source-based view, 2026-12-09",
+    labelloc=t, labeljust=l, compound=true];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10,
+    color="#9FB3C8", fillcolor="#F3F7FB", fontcolor="#102A43", margin="0.18,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#52667A", fontcolor="#334E68", arrowsize=0.72];
+
+  remote [label="Remote reviewer\ncurrently not identified", fillcolor="#DCEEFF", color="#2F80ED"];
+  access [label="Cloudflare email OTP\nonly configured owner account", fillcolor="#FFF4D6", color="#C77D11"];
+  login [label="Odoo authentication\nauthenticated session required", fillcolor="#DCEEFF", color="#2F80ED"];
+  group [label="Controller checks\nAI assistant group OR system admin", fillcolor="#E8EEF4", color="#52667A"];
+  scope [label="Session/history rules\nuser_id = current user\ncompany_id ∈ active companies", fillcolor="#E8EEF4", color="#52667A"];
+  sales_acl [label="SalesTools uses request.env\nOdoo ACL + record rules apply", fillcolor="#E8EEF4", color="#52667A"];
+  records [label="Sales records readable\nonly when user is authorized", shape=cylinder, fillcolor="#E8EEF4", color="#52667A"];
+  remote -> access [label="external path only"];
+  access -> login [label="HTTPS tunnel"];
+  login -> group;
+  group -> scope [label="AI membership is separate\nfrom Sales permissions"];
+  scope -> sales_acl;
+  sales_acl -> records;
+
+  runtime [label="Runtime gate\nAGY_RUNTIME_ENABLED + user ID allowlist", fillcolor="#FFF4D6", color="#C77D11"];
+  worker [label="HMAC-authenticated worker\nUnix socket ACL + sandbox", fillcolor="#F1EAFE", color="#7656A8"];
+  quota [label="Antigravity quota / entitlement\ncurrently exhausted or unverified", fillcolor="#FCE8E6", color="#C0392B"];
+  model [label="Antigravity inference\nno business authority", fillcolor="#F1EAFE", color="#7656A8"];
+  group -> runtime [label="AI request path"];
+  runtime -> quota [label="must pass first"];
+  quota -> worker [label="only if enabled, authorized, available", style=dashed];
+  worker -> model;
+
+  proposal [label="Stored preview bound to\nuser + company + session + expiry + hashes", fillcolor="#FFF4D6", color="#C77D11"];
+  explicit [label="Explicit confirm or cancel\nin OWL interface", fillcolor="#FFF4D6", color="#C77D11"];
+  recheck [label="Revalidate token, state, target,\npermissions and idempotency", fillcolor="#E8EEF4", color="#52667A"];
+  write [label="Transactional ORM write + audit\nquotation remains a draft", fillcolor="#E8EEF4", color="#52667A"];
+  group -> proposal [label="write request"];
+  proposal -> explicit;
+  explicit -> recheck [label="confirm only"];
+  recheck -> write [label="valid proposal"];
+  explicit -> proposal [label="cancel: discard", style=dashed];
+
+  note [shape=note, label="Verified HTTP check: a demo user without the AI group was denied on assistant routes.\nDo not grant administrator rights to solve an access error. The assistant group does not imply Salesperson rights.",
+    fillcolor="#FFF9E8", color="#C77D11", fontsize=10];
+  {rank=same; note; remote;}
+}

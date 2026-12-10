@@ -1,0 +1,14 @@
+Worker socket follow-up
+Date: 2026-12-09, approximately 23:01 IST
+Scope: attempted a read-only GET /health over the mounted Unix socket as Odoo
+container UID 100. No model inference was requested.
+
+Command result:
+- Odoo UID 100 socket connect: ConnectionRefusedError [Errno 111]. No HTTP
+  response was received.
+- The prior unrelated-UID test (UID 65534) was denied at 22:21 IST; see
+  socket-access-2026-12-09.txt.
+
+Result: SEC-15 remains incomplete. The ACL allows the intended Odoo UID, but the
+worker was not accepting connections during this follow-up. Do not treat ACL
+permissions alone as a successful worker-health test.

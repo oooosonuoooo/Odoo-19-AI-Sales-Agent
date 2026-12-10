@@ -1,0 +1,9 @@
+Current-source strict documentation build after the 12:03 status and test-ledger refresh
+Timestamp: 10 December 2026, 12:07 IST
+Command: UV_CACHE_DIR=/tmp/uv-cache-odoo19-ai-sales-agent-t019 uv run --with mkdocs==1.6.1 -- mkdocs build --strict --site-dir /tmp/odoo19-ai-sales-agent-t019-final-site
+Exit code: 0
+Output: INFO - Cleaning site directory
+INFO - Building documentation to directory: /tmp/odoo19-ai-sales-agent-t019-final-site
+INFO - Documentation built in 1.45 seconds
+Scope: Current Markdown source passed strict MkDocs validation. Generated output contains 184 files and is ready to copy to the submission package after final source freeze. This does not verify PDF layout, deck content, live application behavior, or release acceptance.
+Tooling: MkDocs 1.6.1 and free dependencies from the task-specific UV cache. No runtime service, worker, tunnel, browser, provider inference, or paid dependency was started.

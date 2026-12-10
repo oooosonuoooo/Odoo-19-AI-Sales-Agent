@@ -1,0 +1,21 @@
+Independent host-side suite rerun by codex-rag-01
+Date: 2026-12-09, approximately 23:01 IST
+Checkout HEAD: 9b8cf3a (main; shared working tree also had uncommitted source)
+Command: ./scripts/run_unit_tests.sh
+Environment: Python 3.14.10, pytest 9.1.1
+
+Results:
+- Root worker, safety, routing, security, sales-date, and demo-metric suites: 36 passed.
+- Root RAG suite: 8 passed.
+- Addon RAG suite: 11 passed.
+- Total: 55 passed, 0 failed.
+
+Additional checks completed in the same verification pass:
+- git diff --check: passed.
+- node --check addons/ai_sales_agent/static/src/js/ai_sales_agent.js: passed.
+- Python 3.11 syntax compilation of both Odoo security TransactionCase files: passed.
+
+This host-side run does not execute Odoo TransactionCase/HttpCase, the browser UI,
+Cloudflare remote workflows, or Antigravity inference. The independent isolated
+Odoo test run is tracked separately. The live Antigravity quota is exhausted and
+owner entitlement remains unverified, so no model call was made.

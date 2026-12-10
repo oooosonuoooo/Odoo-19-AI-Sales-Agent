@@ -1,0 +1,19 @@
+Privacy-masked structured model-proposal verification
+Date: 2026-12-09
+Checkout: shared main working tree; changes are uncommitted.
+
+Implementation verified:
+- Odoo sends the natural-language request to the provider with customer, product, quotation, and order selectors replaced by opaque turn-local aliases.
+- User-requested quantities and period language remain available for classification; emails, URLs, quoted text, credential-like assignments, phone-like numbers, record references, and likely proper-name spans are masked.
+- Odoo validates the provider's intent/tool pair, tool-specific argument keys and types, period/date bounds, quantity bounds, and opaque aliases before dispatch.
+- Odoo resolves aliases back to the user's original selectors locally. Quotation creation/update proposals must match the locally extracted selectors and requested quantity, then still require explicit confirmation through the existing Odoo flow.
+- The validated provider proposal supplies the route passed to the dispatcher; invalid proposals fail closed.
+
+Verification commands and results:
+- `python3 -m pytest tests/test_intent_router.py -q`: 13 passed.
+- `./scripts/run_unit_tests.sh`: latest run root tests 42 passed; root RAG tests 8 passed; addon RAG tests 11 passed; 61 passed total, 0 failed.
+- `docker compose run --rm -T --no-deps --entrypoint odoo odoo -d codex_ai_sales_security_test_20261209b --stop-after-init --workers=0 --test-enable --test-tags /ai_sales_agent -u ai_sales_agent`: latest run exited 0; Odoo 19 reported 12 post-tests, 0 failed, 0 errors. See `odoo-transactioncase-2026-12-09.txt` for prior timestamps and shutdown health-check notes.
+
+The unit and TransactionCase tests use local fixtures and a mocked/capture adapter. They verify that a model proposal can choose a different valid route from the deterministic seed candidate, that an unparsed natural-language paraphrase is dispatched from the provider proposal, that opaque aliases map locally, and that raw or mismatched entity values and changed quotation quantities are rejected. They do not prove live Antigravity interpretation.
+
+No live model inference, new provider, quota workaround, customer data, external API, or business-record write was used. Live inference remains blocked by the owner's explicit hold and exhausted quota. Browser acceptance remains pending the serialized Chrome handoffs.

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <meta name="author" content="Tuhin Das">
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Odoo 19 Compatibility Research - Odoo 19 AI Sales Agent</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../assets/site.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../index.html">Odoo 19 AI Sales Agent</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../index.html" class="nav-link">Overview</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../submission/executive-summary.html" class="nav-link">Executive Summary</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Requirements</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../requirements/business-requirements.html" class="dropdown-item">Business Requirements</a>
+</li>
+                                    
+<li>
+    <a href="../requirements/functional-requirements.html" class="dropdown-item">Functional Requirements</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Architecture</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../architecture/system-architecture.html" class="dropdown-item">System Architecture</a>
+</li>
+                                    
+<li>
+    <a href="../architecture/technical-design.html" class="dropdown-item">Technical Design</a>
+</li>
+                                    
+<li>
+    <a href="../data/database-and-orm.html" class="dropdown-item">Database and ORM</a>
+</li>
+                                    
+<li>
+    <a href="../api/tool-interface.html" class="dropdown-item">API and Tool Interface</a>
+</li>
+                                    
+<li>
+    <a href="odoo19-compatibility-and-install.html" class="dropdown-item active" aria-current="page">Odoo 19 Compatibility Research</a>
+</li>
+                                    
+<li>
+    <a href="sales-orm-contract.html" class="dropdown-item">Sales ORM Source Contract</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Product Guides</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../installation/installation-guide.html" class="dropdown-item">Installation and Configuration</a>
+</li>
+                                    
+<li>
+    <a href="../user-manual/end-user-manual.html" class="dropdown-item">End User Manual</a>
+</li>
+                                    
+<li>
+    <a href="../developer-manual/project-map.html" class="dropdown-item">Developer Manual</a>
+</li>
+                                    
+<li>
+    <a href="../developer_manual/technical-defence.html" class="dropdown-item">Technical Defence Guide</a>
+</li>
+                                    
+<li>
+    <a href="../ai/agent-workflow.html" class="dropdown-item">AI Agent Workflow</a>
+</li>
+                                    
+<li>
+    <a href="../ai/rag-architecture.html" class="dropdown-item">RAG and Knowledge</a>
+</li>
+                                    
+<li>
+    <a href="antigravity-isolation-audit.html" class="dropdown-item">Antigravity Isolation Audit</a>
+</li>
+                                    
+<li>
+    <a href="antigravity-odoo.html" class="dropdown-item">Antigravity Terms and Odoo Notes</a>
+</li>
+                                    
+<li>
+    <a href="rag-design.html" class="dropdown-item">RAG Design Record</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Security</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../security/security-architecture.html" class="dropdown-item">Security Architecture</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Operations</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../testing/test-status.html" class="dropdown-item">Testing and Quality</a>
+</li>
+                                    
+<li>
+    <a href="../testing/acceptance-and-security-matrix.html" class="dropdown-item">Acceptance and Security Matrix</a>
+</li>
+                                    
+<li>
+    <a href="../deployment/cloudflare-deployment.html" class="dropdown-item">Cloudflare Deployment</a>
+</li>
+                                    
+<li>
+    <a href="../operations/troubleshooting.html" class="dropdown-item">Troubleshooting</a>
+</li>
+                                    
+<li>
+    <a href="../operations/development-time.html" class="dropdown-item">Development Time</a>
+</li>
+                                    
+<li>
+    <a href="../dependency-register.html" class="dropdown-item">Dependency Register</a>
+</li>
+                                    
+<li>
+    <a href="../limitations.html" class="dropdown-item">Limitations and Future Scope</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Submission</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../submission/checklist.html" class="dropdown-item">Submission Checklist</a>
+</li>
+                                    
+<li>
+    <a href="../submission/access-information.html" class="dropdown-item">Access Information</a>
+</li>
+                                    
+<li>
+    <a href="../submission/status.html" class="dropdown-item">Client Submission Status</a>
+</li>
+                                    
+<li>
+    <a href="../submission/client-submission-email-draft.html" class="dropdown-item">Unsent Client Email Draft</a>
+</li>
+                                    
+<li>
+    <a href="../submission/client-email-draft.html" class="dropdown-item">Superseded Email Draft</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Demonstration</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../demo/demonstration-script.html" class="dropdown-item">Recording Script and Capture Plan</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../api/tool-interface.html" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="sales-orm-contract.html" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#odoo-19-community-compatibility-low-resource-install-report-odoo-001" class="nav-link">Odoo 19 Community Compatibility &amp; Low-Resource Install Report (ODOO-001)</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#1-python-and-postgresql-compatibility-verified-in-odooreleasepy-requirementstxt" class="nav-link">1. Python and PostgreSQL Compatibility (Verified in odoo/release.py &amp; requirements.txt)</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#2-verified-odoo-19-sales-uom-model-changes-preventing-legacy-bugs" class="nav-link">2. Verified Odoo 19 Sales &amp; UoM Model Changes (Preventing Legacy Bugs)</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="3"><a href="#defects-caught-during-odoo-001-audit" class="nav-link">Defects Caught During ODOO-001 Audit</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#3-low-resource-isolated-install-path-recommendation" class="nav-link">3. Low-Resource Isolated Install Path Recommendation</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="odoo-19-community-compatibility-low-resource-install-report-odoo-001">Odoo 19 Community Compatibility &amp; Low-Resource Install Report (<code>ODOO-001</code>)<a class="headerlink" href="#odoo-19-community-compatibility-low-resource-install-report-odoo-001" title="Permanent link">&para;</a></h1>
+<p><strong>Owner:</strong> <code>antigravity-01</code><br />
+<strong>Status:</strong> Verified against upstream Odoo <code>19.0</code> source<br />
+<strong>Pinned Source Commit:</strong> <a href="https://github.com/odoo/odoo/commit/b2d91ae393ddf57ebb0acc9e6062cf581a35c983"><code>b2d91ae393ddf57ebb0acc9e6062cf581a35c983</code></a> (<code>refs/heads/19.0</code>)<br />
+<strong>Developer Attribution:</strong> Odoo AI Sales Agent — Developed by Tuhin Das</p>
+<hr />
+<h2 id="1-python-and-postgresql-compatibility-verified-in-odooreleasepy-requirementstxt">1. Python and PostgreSQL Compatibility (Verified in <code>odoo/release.py</code> &amp; <code>requirements.txt</code>)<a class="headerlink" href="#1-python-and-postgresql-compatibility-verified-in-odooreleasepy-requirementstxt" title="Permanent link">&para;</a></h2>
+<p>From <a href="https://github.com/odoo/odoo/blob/b2d91ae393ddf57ebb0acc9e6062cf581a35c983/odoo/release.py"><code>odoo/release.py</code></a>:
+- <code>version_info = (19, 0, 0, FINAL, 0, '')</code> (<code>19.0</code>, LGPL-3)
+- <code>MIN_PY_VERSION = (3, 10)</code>, <code>MAX_PY_VERSION = (3, 14)</code>
+- <code>MIN_PG_VERSION = 13</code></p>
+<p>From <a href="https://github.com/odoo/odoo/blob/b2d91ae393ddf57ebb0acc9e6062cf581a35c983/requirements.txt"><code>requirements.txt</code></a>:
+- Explicit dependency pins exist for Python 3.11, 3.12 (Ubuntu Noble), 3.13 (Debian Trixie), and 3.14 (Ubuntu Resolute), including <code>psycopg2==2.9.9</code> (3.12) / <code>2.9.10</code> (3.13+), <code>lxml</code>, <code>Werkzeug==3.0.1</code> (3.12+), <code>libsass==0.22.0</code>, <code>reportlab</code>, <code>python-ldap</code>, <code>Pillow</code>, <code>cryptography==42.0.8</code>.
+- <strong>Host Compatibility Assessment:</strong>
+  - Host PostgreSQL cluster is 18.7 (<code>&gt;= 13</code> supported), and cached Docker images <code>postgres:18-alpine</code> (304 MB) and <code>postgres:18.7-bookworm</code> (458 MB) are already locally available.
+  - Host Python interpreters available without <code>sudo</code>: Python <code>3.11.15</code>, <code>3.12.13</code> (via <code>uv</code>), <code>3.13.15</code>, <code>3.14.10</code>, plus <code>libxml2-dev</code>, <code>libldap-dev</code>, <code>libpq5</code>, <code>libsasl2-2</code>, <code>libxslt1.1</code>.</p>
+<hr />
+<h2 id="2-verified-odoo-19-sales-uom-model-changes-preventing-legacy-bugs">2. Verified Odoo 19 Sales &amp; UoM Model Changes (Preventing Legacy Bugs)<a class="headerlink" href="#2-verified-odoo-19-sales-uom-model-changes-preventing-legacy-bugs" title="Permanent link">&para;</a></h2>
+<p>Inspection of the pinned Odoo <code>19.0</code> source confirmed critical schema changes relative to older Odoo versions:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Odoo 19 Field / Method</th>
+<th>Legacy Trap Avoided</th>
+<th>Source Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sale.order</code></td>
+<td><code>state</code> (<code>draft</code>, <code>sent</code>, <code>sale</code>, <code>cancel</code>) + <code>locked</code> (<code>Boolean</code>)</td>
+<td>Legacy <code>'done'</code> state is gone; locked confirmed orders keep <code>state='sale'</code> and <code>locked=True</code></td>
+<td><code>addons/sale/models/sale_order.py#L26-L82</code></td>
+</tr>
+<tr>
+<td><code>sale.order</code></td>
+<td><code>date_order</code> + <code>_prepare_confirmation_values()</code></td>
+<td>Confirmation sets <code>state='sale'</code> and <code>date_order=fields.Datetime.now()</code>; SQL check enforces <code>date_order IS NOT NULL</code> when <code>state='sale'</code></td>
+<td><code>addons/sale/models/sale_order.py#L42-L97,L1233-L1244</code></td>
+</tr>
+<tr>
+<td><code>sale.order</code></td>
+<td><code>amount_untaxed</code>, <code>amount_tax</code>, <code>amount_total</code>, <code>currency_id</code>, <code>company_id</code>, <code>fiscal_position_id</code></td>
+<td>Monetary totals are tax-excluded/tax/tax-included in order <code>currency_id</code>; never sum unlike currencies without explicit <code>res.currency._convert</code></td>
+<td><code>addons/sale/models/sale_order.py#L233-L235,L527-L529</code>; <code>odoo/addons/base/models/res_currency.py#L284-L303</code></td>
+</tr>
+<tr>
+<td><code>sale.order.line</code></td>
+<td><code>product_uom_id</code> (Many2one <code>uom.uom</code>), <code>product_uom_qty</code>, <code>allowed_uom_ids</code></td>
+<td><strong>NOT</strong> <code>product_uom</code></td>
+<td><code>addons/sale/models/sale_order_line.py#L127-L138</code></td>
+</tr>
+<tr>
+<td><code>sale.order.line</code></td>
+<td><code>tax_ids</code> (Many2many <code>account.tax</code>)</td>
+<td><strong>NOT</strong> <code>tax_id</code></td>
+<td><code>addons/sale/models/sale_order_line.py#L162-L170</code></td>
+</tr>
+<tr>
+<td><code>sale.order.line</code></td>
+<td><code>display_type</code>, <code>is_downpayment</code>, <code>is_expense</code>, <code>price_subtotal</code>, <code>price_tax</code>, <code>price_total</code></td>
+<td>Must filter <code>display_type = False</code> for product quantity rankings</td>
+<td><code>addons/sale/models/sale_order_line.py#L63-L201</code></td>
+</tr>
+<tr>
+<td><code>uom.uom</code></td>
+<td><code>relative_uom_id</code>, <code>relative_factor</code>, <code>factor</code>, <code>parent_path</code>, <code>_has_common_reference(other_uom)</code>, <code>_compute_quantity(qty, to_unit, round=False)</code></td>
+<td><strong><code>uom.category</code> / <code>uom.category_id</code> was removed in Odoo 19!</strong> Always use <code>_has_common_reference()</code> instead of <code>.category_id</code></td>
+<td><code>addons/uom/models/uom_uom.py#L17-L45,L144-L173,L215-L227</code></td>
+</tr>
+<tr>
+<td><code>product.template</code> / <code>product.product</code></td>
+<td><code>type</code> (<code>consu</code>, <code>service</code>, <code>combo</code>), <code>uom_id</code>, <code>uom_ids</code> (Packagings), <code>list_price</code> / <code>lst_price</code>, <code>active</code>, <code>sale_ok</code>, <code>default_code</code></td>
+<td><code>product.packaging</code> merged into <code>uom.uom</code> / <code>uom_ids</code> on template</td>
+<td><code>addons/product/models/product_template.py#L59-L128</code>; <code>addons/product/models/product_product.py#L35-L60</code></td>
+</tr>
+<tr>
+<td>Security (<code>sale</code>)</td>
+<td><code>sales_team.group_sale_salesman</code>, <code>group_sale_salesman_all_leads</code>, <code>group_sale_manager</code> + <code>ir.rule</code> (<code>sale_order_comp_rule</code>, <code>sale_order_personal_rule</code>, <code>sale_order_see_all</code>)</td>
+<td>Personal rule restricts salesmen to <code>['|', ('user_id','=',user.id), ('user_id','=',False)]</code>; <code>res.partner</code> is read-only for salesmen</td>
+<td><code>addons/sale/security/ir.model.access.csv</code>; <code>addons/sale/security/ir_rules.xml</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="defects-caught-during-odoo-001-audit">Defects Caught During <code>ODOO-001</code> Audit<a class="headerlink" href="#defects-caught-during-odoo-001-audit" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong><code>addons/ai_sales_agent/services/sales_tools.py:307</code> (<code>top_selling_products</code>)</strong>: References <code>line_uom.category_id != base_uom.category_id</code>, which raises <code>AttributeError</code> in Odoo 19 because <code>uom.uom</code> no longer has <code>category_id</code>. Must use <code>not line_uom._has_common_reference(base_uom)</code> (verified in <code>addons/uom/models/uom_uom.py#L215-L227</code>).</li>
+<li><strong><code>addons/ai_sales_agent/services/sales_tools.py:142</code> (<code>_order_record</code>)</strong>: Calls <code>datetime.strptime(when, "%Y-%m-%d %H:%M:%S")</code> on <code>read(["date_order"])</code> output; Odoo ORM <code>read()</code> returns Python <code>datetime</code> objects for <code>Datetime</code> fields (strings only appear over JSON/XML-RPC). Must accept both <code>datetime</code> and <code>str</code>.</li>
+<li><strong><code>addons/ai_sales_agent/tests/test_rag_engine.py:116</code></strong>: Fails after new knowledge files (<code>04_quotation_creation.md</code>) were added to <code>addons/ai_sales_agent/knowledge/</code> without adjusting corpus titles/chunk ranking expectations.</li>
+</ol>
+<hr />
+<h2 id="3-low-resource-isolated-install-path-recommendation">3. Low-Resource Isolated Install Path Recommendation<a class="headerlink" href="#3-low-resource-isolated-install-path-recommendation" title="Permanent link">&para;</a></h2>
+<p>Host memory constraints (~1.6–1.7 GiB free RAM, 4 cores, no passwordless <code>sudo</code>) require minimal footprint and strict isolation from existing host Postgres (<code>5432</code>), <code>n8n</code> (<code>5678</code>), <code>open-webui</code> (<code>3000</code>), and <code>avant-postgres-1</code> (<code>54329</code>):</p>
+<ul>
+<li><strong>Database:</strong> Run the already-cached <code>postgres:18-alpine</code> (304 MB) container on an isolated Docker bridge network (<code>odoo_internal</code>) with no public port exposure (<code>compose.yaml</code>).</li>
+<li><strong>Odoo 19 Application Runtime (Primary vs. Fallback):</strong></li>
+<li><strong>Primary (<code>compose.yaml</code>):</strong> Official <code>odoo:19.0</code> image (<code>proxy_mode = True</code>, <code>list_db = False</code>, <code>without_demo = True</code>, bound strictly to <code>127.0.0.1:8069</code>), tuned down to <code>workers = 0</code> or <code>1</code> and <code>limit_memory_soft = 536870912</code> (~512 MB) to stay comfortably within available host RAM.</li>
+<li><strong>Observed Docker Hub Bottleneck &amp; Native Fallback:</strong> Multiple concurrent <code>docker pull odoo:19</code> / <code>odoo:19.0</code> commands have stalled for &gt;25 minutes on this host without completing image download, whereas <code>git clone --depth 1</code> from GitHub completes in seconds (~1–2 MB/s). If Docker Hub blob transfer continues to fail/stall, deploy Odoo <code>19.0</code> via shallow Git checkout (<code>b2d91ae393ddf57ebb0acc9e6062cf581a35c983</code>) inside a dedicated Python 3.12 <code>uv</code> virtual environment connecting over loopback (<code>127.0.0.1:5439</code>) to the isolated <code>postgres:18-alpine</code> Docker container.</li>
+<li><strong>AI Runtime Boundary:</strong> Keep <code>antigravity_worker</code> outside Odoo/Postgres containers on the host, communicating over an HMAC-SHA256-authenticated Unix domain socket (<code>runtime/sockets/antigravity.sock</code>) with <code>bwrap</code> sandboxing and scrubbed environment variables.</li>
+</ul></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

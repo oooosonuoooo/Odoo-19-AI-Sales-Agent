@@ -1,0 +1,65 @@
+site_name: Odoo 19 AI Sales Agent
+site_description: Source-grounded product and operations documentation for Tuhin Das's Odoo 19 Community proof of concept.
+site_author: Tuhin Das
+docs_dir: docs
+site_dir: Odoo-AI-Sales-Agent-Submission/docs-site
+use_directory_urls: false
+theme:
+  name: mkdocs
+  navigation_depth: 3
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - attr_list
+  - toc:
+      permalink: true
+  - tables
+extra_css:
+  - assets/site.css
+extra:
+  developer: Tuhin Das
+  github: https://github.com/oooosonuoooo
+  linkedin: https://www.linkedin.com/in/tuhin-das-728020270/
+  portfolio: https://drive.google.com/drive/folders/19pjViIKyjfyRd-ovCmQJS_MXIs93l74Q
+nav:
+  - Overview: index.md
+  - Executive Summary: submission/executive-summary.md
+  - Requirements:
+      - Business Requirements: requirements/business-requirements.md
+      - Functional Requirements: requirements/functional-requirements.md
+  - Architecture:
+      - System Architecture: architecture/system-architecture.md
+      - Technical Design: architecture/technical-design.md
+      - Database and ORM: data/database-and-orm.md
+      - API and Tool Interface: api/tool-interface.md
+      - Odoo 19 Compatibility Research: research/odoo19-compatibility-and-install.md
+      - Sales ORM Source Contract: research/sales-orm-contract.md
+  - Product Guides:
+      - Installation and Configuration: installation/installation-guide.md
+      - End User Manual: user-manual/end-user-manual.md
+      - Developer Manual: developer-manual/project-map.md
+      - Technical Defence Guide: developer_manual/technical-defence.md
+      - AI Agent Workflow: ai/agent-workflow.md
+      - RAG and Knowledge: ai/rag-architecture.md
+      - Antigravity Isolation Audit: research/antigravity-isolation-audit.md
+      - Antigravity Terms and Odoo Notes: research/antigravity-odoo.md
+      - RAG Design Record: research/rag-design.md
+  - Security:
+      - Security Architecture: security/security-architecture.md
+  - Operations:
+      - Testing and Quality: testing/test-status.md
+      - Acceptance and Security Matrix: testing/acceptance-and-security-matrix.md
+      - Cloudflare Deployment: deployment/cloudflare-deployment.md
+      - Troubleshooting: operations/troubleshooting.md
+      - Development Time: operations/development-time.md
+      - Dependency Register: dependency-register.md
+      - Limitations and Future Scope: limitations.md
+  - Submission:
+      - Submission Checklist: submission/checklist.md
+      - Access Information: submission/access-information.md
+      - Client Submission Status: submission/status.md
+      - Unsent Client Email Draft: submission/client-submission-email-draft.md
+      - Superseded Email Draft: submission/client-email-draft.md
+  - Demonstration:
+      - Recording Script and Capture Plan: demo/demonstration-script.md

@@ -1,0 +1,26 @@
+Artifact Tool presentation candidate validation
+Date: 2026-12-10, final candidate snapshot 12:02 IST; package copies made at 12:09 IST.
+
+Editable deck: `Odoo-AI-Sales-Agent-Submission/16-Project-Presentation.pptx`
+SHA-256: f837119bb93a707d90f407e1f4cb7f47f5aeb1a4f49b094b44663a2a8dc5b5e8
+Size: 442,322 bytes; 15 slides; ZIP CRC passed.
+
+Artifact Tool finalizer receipt: `.codex-presentation-build/artifact-tool-final/validation.json`.
+Its `finalSha256` matches the deck above. Package integrity status: pass with 0 findings.
+Presentation layout validator: pass with 0 findings and 0 warnings at 13.3333 x 7.5 in.
+The deck embeds non-empty architecture and desktop/mobile screenshot image payloads.
+
+PDF: `Odoo-AI-Sales-Agent-Submission/17-Project-Presentation.pdf`
+SHA-256: 98be6aa1f6019e5d44dbc53e1844a4e1747bcbcb1894719737f4eeffda88ded6
+Size: 631,788 bytes; `pdfinfo` reports 15 pages. All 15 pages were rendered to
+JPEGs and visually reviewed as a contact sheet; the architecture diagram and
+desktop/mobile screenshots are visible. Slides 4, 11, and 12 were inspected at
+full-page render size. The deck reports the current 62 full offline and 13
+focused test counts, separates historical Odoo cases, and states that live AI,
+remote deployment, and successful-flow video are not verified.
+
+Validation limit: first-party `PresentationFile.importPptx` was not performed.
+Prior bounded importer diagnostics hung on a one-slide smoke deck and timed out
+on the 15-slide candidate. Structural package/layout validators and the local
+PDF render passed; this evidence does not claim a successful first-party import
+or native PowerPoint execution.

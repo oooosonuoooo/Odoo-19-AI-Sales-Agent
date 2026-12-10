@@ -318,6 +318,22 @@ class AntigravityRunner:
                 "The required Antigravity sandbox is unavailable.",
             )
 
+        xdg_runtime = os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
+        dbus_addr = os.environ.get("DBUS_SESSION_BUS_ADDRESS", f"unix:path={xdg_runtime}/bus")
+        bus_sock = Path(xdg_runtime) / "bus"
+        expected_dbus_prefix = f"unix:path={bus_sock}"
+        if (
+            not bus_sock.is_socket()
+            or not os.access(bus_sock, os.W_OK)
+            or not dbus_addr.startswith(expected_dbus_prefix)
+            or (len(dbus_addr) > len(expected_dbus_prefix) and dbus_addr[len(expected_dbus_prefix)] != ",")
+        ):
+            raise WorkerError(
+                "DBUS_UNAVAILABLE",
+                "The authorized Antigravity keyring bridge is unavailable.",
+                503,
+                retryable=True,
+            )
         workspace_dir = prepare_isolated_home(self.config.isolated_home)
         timeout_arg = f"{self.config.timeout_seconds}s"
         agy_cmd = [
@@ -333,11 +349,6 @@ class AntigravityRunner:
             "--disable-slash-commands",
             "--sandbox",
         ]
-
-        if not self.config.enable_bwrap:
-            raise WorkerError("SANDBOX_UNAVAILABLE", "The required Antigravity sandbox is disabled.", 503)
-        if not Path(self.config.bwrap_bin).is_file() or not os.access(self.config.bwrap_bin, os.X_OK):
-            raise WorkerError("SANDBOX_UNAVAILABLE", "The required Antigravity sandbox is unavailable.", 503, retryable=True)
         bwrap_cmd = [
             self.config.bwrap_bin,
             "--ro-bind", "/usr", "/usr",
@@ -357,8 +368,14 @@ class AntigravityRunner:
             "--clearenv",
             "--setenv", "PATH", "/sandbox_bin:/usr/local/bin:/usr/bin:/bin",
             "--setenv", "HOME", "/sandbox_home/runtime",
+            "--setenv", "XDG_RUNTIME_DIR", xdg_runtime,
+            "--setenv", "DBUS_SESSION_BUS_ADDRESS", dbus_addr,
+            "--unshare-pid",
+            "--unshare-ipc",
+            "--unshare-uts",
             "--new-session",
             "--die-with-parent",
+            "--ro-bind", str(bus_sock), str(bus_sock),
         ]
         agy_cmd[0] = "/sandbox_bin/agy"
         return bwrap_cmd + agy_cmd, {"PATH": "/usr/local/bin:/usr/bin:/bin"}, workspace_dir

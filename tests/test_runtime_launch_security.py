@@ -5,14 +5,116 @@ from __future__ import annotations
 import json
 import os
 import re
+import shlex
+import signal
 import shutil
+import socket
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_worker_only_start_waits_for_health_without_running_compose(tmp_path: Path) -> None:
+    project = Path(tempfile.mkdtemp(prefix="w-", dir="/tmp"))
+    scripts = project / "deployment/scripts"
+    scripts.mkdir(parents=True)
+    (project / "scripts").mkdir()
+    shutil.copyfile(PROJECT_ROOT / "deployment/scripts/start.sh", scripts / "start.sh")
+    (scripts / "start.sh").chmod(0o755)
+    healthcheck_marker = tmp_path / "healthcheck-was-called"
+    healthcheck = scripts / "healthcheck.sh"
+    healthcheck.write_text(
+        "#!/bin/sh\n"
+        f"printf called > {shlex.quote(str(healthcheck_marker))}\n"
+        "exit 98\n",
+        encoding="utf-8",
+    )
+    healthcheck.chmod(0o755)
+    (project / ".env").write_text("AGY_WORKER_SHARED_SECRET=fixture-worker-secret\n", encoding="utf-8")
+
+    socket_path = project / "runtime/sockets/antigravity.sock"
+    socket_path.parent.mkdir(parents=True)
+    stale_socket = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    stale_socket.bind(str(socket_path))
+    stale_socket.close()
+
+    fake_worker = tmp_path / "fake_worker.py"
+    fake_worker.write_text(
+        "import json, os, socketserver, sys, time\n"
+        "from pathlib import Path\n"
+        "root=Path(sys.argv[1]); sock=root/'runtime/sockets/antigravity.sock'\n"
+        "time.sleep(0.25); sock.unlink(missing_ok=True)\n"
+        "class Handler(socketserver.StreamRequestHandler):\n"
+        " def handle(self):\n"
+        "  self.rfile.readline()\n"
+        "  while True:\n"
+        "   line=self.rfile.readline()\n"
+        "   if not line or line in (b'\\r\\n',b'\\n'): break\n"
+        "  body=json.dumps({'ok':True,'agy_bin_exists':True,'bwrap_enabled':True,'default_model':'fixture'}).encode()\n"
+        "  self.wfile.write(b'HTTP/1.0 200 OK\\r\\nContent-Length: '+str(len(body)).encode()+b'\\r\\n\\r\\n'+body)\n"
+        "class Server(socketserver.ThreadingMixIn,socketserver.UnixStreamServer): daemon_threads=True\n"
+        "server=Server(str(sock),Handler); os.chmod(sock,0o660); server.serve_forever()\n",
+        encoding="utf-8",
+    )
+
+    fake_bin = tmp_path / "fake-bin"
+    fake_bin.mkdir()
+    python_wrapper = fake_bin / "python3"
+    python_wrapper.write_text(
+        "#!/bin/sh\n"
+        "if [ \"${1:-}\" = \"$PWD/scripts/init_env.py\" ]; then exit 0; fi\n"
+        "if [ \"${1:-}\" = \"-\" ]; then project=\"$2\"; cat >/dev/null; "
+        f"exec /usr/bin/python3 {shlex.quote(str(fake_worker))} \"$project\"; fi\n"
+        "exec /usr/bin/python3 \"$@\"\n",
+        encoding="utf-8",
+    )
+    python_wrapper.chmod(0o755)
+    curl_wrapper = fake_bin / "curl"
+    curl_wrapper.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    curl_wrapper.chmod(0o755)
+    docker_marker = tmp_path / "docker-was-called"
+    docker_wrapper = fake_bin / "docker"
+    docker_wrapper.write_text(
+        f"#!/bin/sh\nprintf called > {shlex.quote(str(docker_marker))}\nexit 99\n",
+        encoding="utf-8",
+    )
+    docker_wrapper.chmod(0o755)
+
+    runtime_dir = tmp_path / "xdg-runtime"
+    runtime_dir.mkdir()
+    env = {
+        "PATH": f"{fake_bin}:/usr/local/bin:/usr/bin:/bin",
+        "XDG_RUNTIME_DIR": str(runtime_dir),
+        "DBUS_SESSION_BUS_ADDRESS": f"unix:path={runtime_dir / 'bus'}",
+    }
+    completed = subprocess.run(
+        [str(scripts / "start.sh"), "--worker-only"],
+        cwd=project,
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=10,
+        check=False,
+    )
+    pid_file = project / "deployment/state/antigravity_worker.pid"
+    pid = int(pid_file.read_text(encoding="utf-8")) if pid_file.exists() else None
+    try:
+        assert completed.returncode == 0, completed.stderr
+        assert "Antigravity worker ready (worker-only mode)." in completed.stdout
+        assert not healthcheck_marker.exists()
+        assert not docker_marker.exists()
+    finally:
+        if pid is not None:
+            try:
+                os.kill(pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+        shutil.rmtree(project, ignore_errors=True)
 
 
 def test_worker_launcher_reads_only_allowlisted_dotenv_keys(
@@ -98,7 +200,7 @@ def test_worker_launcher_reads_only_allowlisted_dotenv_keys(
     assert captured["argv"] == [sys.executable, "-m", "runtime.antigravity_worker.server"]
 
 
-@pytest.mark.parametrize("mode", ["named", "quick"])
+@pytest.mark.parametrize("mode", ["named", "quick", "no-connect"])
 def test_tunnel_child_gets_only_path_and_private_home(tmp_path: Path, mode: str) -> None:
     project = tmp_path / "tunnel project"
     script = project / "deployment/scripts/tunnel-start.sh"
@@ -114,7 +216,7 @@ def test_tunnel_child_gets_only_path_and_private_home(tmp_path: Path, mode: str)
             "CLOUDFLARE_TUNNEL_NAME=fixture-tunnel",
             f"CLOUDFLARE_TUNNEL_CONFIG={config}",
         ]
-        if mode == "named"
+        if mode in {"named", "no-connect"}
         else [
             "CLOUDFLARE_ALLOWED_MAIL=fixture@example.com",
             "CLOUDFLARE_LOCAL_URL=http://127.0.0.1:18069",
@@ -139,13 +241,18 @@ def test_tunnel_child_gets_only_path_and_private_home(tmp_path: Path, mode: str)
     env_keys_file = tmp_path / "cloudflared-env-keys.txt"
     argv_file = tmp_path / "cloudflared-argv.json"
     fake_cloudflared = fake_bin / "cloudflared"
+    tunnel_marker = (
+        ""
+        if mode == "no-connect"
+        else "marker = 'Registered tunnel connection' if '--config' in sys.argv else 'https://fixture.trycloudflare.com'\n"
+        "print(marker, file=sys.stderr, flush=True)\n"
+    )
     fake_cloudflared.write_text(
         "#!/usr/bin/python3\n"
         "import json, os, sys\n"
         f"open({str(env_keys_file)!r}, 'w', encoding='utf-8').write('\\n'.join(sorted(os.environ)))\n"
         f"open({str(argv_file)!r}, 'w', encoding='utf-8').write(json.dumps(sys.argv[1:]))\n"
-        "marker = 'Registered tunnel connection' if '--config' in sys.argv else 'https://fixture.trycloudflare.com'\n"
-        "print(marker, file=sys.stderr, flush=True)\n",
+        + tunnel_marker,
         encoding="utf-8",
     )
     fake_cloudflared.chmod(0o755)
@@ -157,6 +264,8 @@ def test_tunnel_child_gets_only_path_and_private_home(tmp_path: Path, mode: str)
         "AI_ACTION_TOKEN_SECRET": "parent-action-secret",
         "GITHUB_TOKEN": "parent-github-secret",
     }
+    if mode == "no-connect":
+        parent_env["CLOUDFLARE_STARTUP_TIMEOUT"] = "1"
     completed = subprocess.run(
         [str(script)],
         cwd=project,
@@ -166,6 +275,10 @@ def test_tunnel_child_gets_only_path_and_private_home(tmp_path: Path, mode: str)
         timeout=10,
         check=False,
     )
+    if mode == "no-connect":
+        assert completed.returncode != 0
+        assert "did not confirm a tunnel" in completed.stderr
+        return
     assert completed.returncode == 0, completed.stderr
 
     child_keys = set(env_keys_file.read_text(encoding="utf-8").splitlines())

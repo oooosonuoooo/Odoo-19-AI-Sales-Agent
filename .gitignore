@@ -66,6 +66,10 @@ site/
 .DS_Store
 
 # Large Media / Temp Recordings (Final curated deliverables live in Odoo-AI-Sales-Agent-Submission/ or release assets)
+
+# Machine-local dependency link used by the editable presentation exporter.
+.codex-presentation-build/
+.codex-presentation-build/node_modules
 *.raw.mkv
 *.raw.mp4
 tmp_*/

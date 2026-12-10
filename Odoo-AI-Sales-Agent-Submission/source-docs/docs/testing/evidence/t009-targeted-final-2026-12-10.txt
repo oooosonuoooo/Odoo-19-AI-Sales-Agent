@@ -1,0 +1,23 @@
+# Current targeted T-009 offline test evidence
+
+Started: 2026-12-10T11:37:20+05:30
+Finished: 2026-12-10T11:37:32+05:30
+Command: `python3 -m pytest -q tests/test_runtime_launch_security.py tests/test_antigravity_worker.py`
+Exit code: 0
+Scope: offline launcher and worker tests with fake runner/socket fixtures; no worker, tunnel, Antigravity CLI, live inference, browser, or network probe was started. These cases overlap the full offline host suite where the worker tests are included.
+
+## Captured output
+
+```text
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/sonu/Projects/Odoo-19-AI-Sales-Agent
+configfile: pytest.ini
+plugins: anyio-4.15.1, Faker-40.54.0, typeguard-4.6.0, platformdirs-4.14.5
+collected 13 items
+
+tests/test_runtime_launch_security.py .....                              [ 38%]
+tests/test_antigravity_worker.py ........                                [100%]
+
+============================== 13 passed in 6.75s ==============================
+```

@@ -1,0 +1,27 @@
+Antigravity quota exhaustion — agent-reported evidence
+Date: 2026-12-09
+Report received: 22:14:59 IST from devin-cli-01 in the canonical project log.
+Scope: existing quota probe only; no follow-up live requests were made for this record.
+
+Commands reported by devin-cli-01:
+- `agy usage`
+- Direct probes of the configured `gemini-4-hydrogen-low` and
+  `gemini-4-hydrogen-medium` model routes. Exact prompt/flag strings were not
+  retained in the canonical handoff and are intentionally not inferred here.
+
+Reported result:
+- Gemini weekly usage showed 0% remaining, with reset at
+  2026-12-13T11:58:29Z (2026-12-13 17:28:29 IST).
+- Both configured model routes returned `RESOURCE_EXHAUSTED`.
+- The reset is after the assignment deadline, 2026-12-11 18:00 IST.
+- No successful Antigravity inference was demonstrated by this quota probe.
+
+Safety and acceptance status:
+- No account email, account identifier, Odoo user ID, credential, token, or
+  browser data is included.
+- No quota bypass, paid upgrade, or additional live request is authorized.
+- The adapter must continue to fail closed and show a clear provider-unavailable
+  error; the failed request path must not mutate Sales records.
+- This is an agent-reported observation, not an independent reproduction by the
+  author of this evidence file. Further inference verification is blocked until
+  an allowed free quota is available and owner entitlement is confirmed.

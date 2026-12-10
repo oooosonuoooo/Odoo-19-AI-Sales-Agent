@@ -1,0 +1,24 @@
+Host-side project unit suite
+============================
+
+Timestamp: 2026-12-09 21:15 IST
+Repository HEAD: 88cb187 (the implementation files were uncommitted)
+Runtime: Python 3.14.10, pytest 9.1.1
+Command: bash scripts/run_unit_tests.sh
+Result: PASS — all 55 tests passed; exit code 0.
+
+Suite results:
+- Worker, HTML/argument safety, local intent routing, security helpers,
+  SalesTools period, and independent fixture metrics: 36 pytest tests.
+- Root RAG engine suite: 8 pytest tests. A lightweight namespace-package shim
+  avoids loading the Odoo-only addon __init__ while importing this pure-Python
+  engine in host Python.
+- Addon RAG engine suite: 11 standard-library unittest tests.
+
+Static checks:
+- bash -n scripts/run_unit_tests.sh — PASS.
+- Python byte-compilation of demo Python sources and tests — PASS.
+- git diff --check — PASS.
+
+Scope: These are host-side unit tests. They do not install or exercise the
+custom Odoo addon, run browser acceptance scenarios, or verify remote access.

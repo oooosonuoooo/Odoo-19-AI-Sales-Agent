@@ -1,0 +1,88 @@
+digraph ComponentArchitecture {
+  graph [
+    rankdir=LR, bgcolor="#FFFFFF", pad="0.28", nodesep="0.30", ranksep="0.55",
+    splines=polyline, fontname="DejaVu Sans", fontsize=20,
+    label="Odoo AI Sales Agent | Component Architecture\nDeveloped by Tuhin Das | Source-based view, 2026-12-09",
+    labelloc=t, labeljust=l, compound=true
+  ];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9,
+        color="#9FB3C8", fillcolor="#F3F7FB", fontcolor="#102A43", margin="0.14,0.09"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#52667A", fontcolor="#334E68", arrowsize=0.72];
+
+  browser [label="Odoo Sales user\nOWLv2 client", fillcolor="#DCEEFF", color="#2F80ED"];
+
+  subgraph cluster_module {
+    label="Odoo add-on: ai_sales_agent";
+    color="#2F80ED"; penwidth=1.4; style="rounded"; fontcolor="#102A43";
+    subgraph cluster_frontend {
+      label="Native web client"; color="#9CC9F5"; style="rounded";
+      owl [label="static/src/js/ai_sales_agent.js"];
+      template [label="static/src/xml/ai_sales_agent.xml"];
+      styles [label="static/src/scss/ai_sales_agent.scss"];
+      owl -> template [style=dotted, arrowhead=none];
+      owl -> styles [style=dotted, arrowhead=none];
+    }
+    controller [label="controllers/main.py\nJSON-RPC, auth=user, assistant group check", fillcolor="#DCEEFF", color="#2F80ED"];
+    chat [label="services/chat_service.py\nconversation, rate/input checks, dispatch"];
+    router [label="services/intent_router.py\nlocal allowlisted routing"];
+    sales [label="services/sales_tools.py\nread-only Sales ORM queries"];
+    action [label="services/action_service.py\nquotation preview + confirmation"];
+    rag [label="services/rag_engine.py\nlocal retrieval / citations"];
+    adapter [label="services/antigravity_adapter.py\nHMAC HTTP over Unix socket"];
+    security [label="services/security.py\nvalidation, sanitization, URL allowlist"];
+    session [label="ai.sales.session\nuser/company-scoped conversation"];
+    message [label="ai.sales.message\nimmutable chat result and citations"];
+    pending [label="ai.sales.pending.action\nexpiring, bound proposal token"];
+    audit [label="ai.sales.audit.log\nappend-only event records"];
+    odoo_sales [label="Odoo Sales models\nres.partner, product.product, sale.order, sale.order.line", fillcolor="#E8EEF4", color="#52667A"];
+    docs [shape=folder, label="knowledge/*.md\nmanifest.json", fillcolor="#E9F7EF", color="#2E7D32"];
+    sqlite [shape=cylinder, label="Local SQLite index\nFTS5 when available; BM25 fallback", fillcolor="#E9F7EF", color="#2E7D32"];
+    disabled [label="Runtime gate\ncurrent default: disabled\nempty authorized-user list", fillcolor="#FFF4D6", color="#C77D11"];
+
+    owl -> controller [label="authenticated JSON-RPC"];
+    controller -> chat;
+    chat -> security [label="validate / sanitize"];
+    chat -> router [label="route locally"];
+    chat -> disabled [label="before model call"];
+    chat -> sales [label="read intent"];
+    chat -> action [label="write intent"];
+    chat -> rag [label="knowledge intent"];
+    router -> chat [label="RoutedRequest"];
+    sales -> odoo_sales [label="ORM, requester env"];
+    action -> odoo_sales [label="ORM, requester env"];
+    action -> pending [label="preview / confirm / cancel"];
+    chat -> session [label="load / update context"];
+    chat -> message [label="store response"];
+    action -> audit [label="preview + outcome"];
+    chat -> audit [label="injection signal"];
+    rag -> docs [label="scan / hash / re-index"];
+    rag -> sqlite [label="chunks + lexical index"];
+    sqlite -> rag [label="ranked source excerpts"];
+    odoo_sales -> db [label="Odoo ORM"];
+    session -> db [label="Odoo ORM"];
+    message -> db [label="Odoo ORM"];
+    pending -> db [label="Odoo ORM"];
+    audit -> db [label="Odoo ORM"];
+  }
+
+  db [shape=cylinder, label="PostgreSQL\nOdoo records", fillcolor="#E8EEF4", color="#52667A"];
+
+  subgraph cluster_worker {
+    label="Host runtime worker (separate from Odoo process)";
+    color="#7656A8"; penwidth=1.2; style="rounded,dashed"; fontcolor="#4B367C";
+    server [label="runtime/antigravity_worker/server.py\nUnix HTTP, HMAC, replay guard", fillcolor="#F1EAFE", color="#7656A8"];
+    runner [label="runner.py\nallowlist, rate/concurrency, timeout", fillcolor="#F1EAFE", color="#7656A8"];
+    bubblewrap [label="bwrap sandbox\n--clearenv + bounded mounts", fillcolor="#F1EAFE", color="#7656A8"];
+    agy [label="agy CLI\nJSON output + model routing", fillcolor="#F1EAFE", color="#7656A8"];
+    dbus [label="Session D-Bus\nCLI keyring authentication caveat", fillcolor="#FFF4D6", color="#C77D11"];
+    model [label="Google AI service\nvia Antigravity", fillcolor="#F1EAFE", color="#7656A8"];
+    server -> runner -> bubblewrap -> agy -> model;
+    dbus -> agy [style=dashed];
+  }
+  browser -> owl;
+  adapter -> server [label="Unix socket request", ltail=cluster_module, lhead=cluster_worker];
+  model -> agy [label="structured result"];
+
+  note [shape=note, label="The model cannot call Odoo methods, SQL, shell, or the database.\nOdoo validates the local route, validates the model response, then dispatches a fixed tool.\nRuntime integration exists in source; the project default leaves the authorization gate off.",
+        fillcolor="#FFF9E8", color="#C77D11", fontsize=9];
+}

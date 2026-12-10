@@ -1,0 +1,43 @@
+digraph ToolCalling {
+  graph [rankdir=LR, bgcolor="#ffffff", pad="0.28", nodesep="0.38", ranksep="0.58", splines=ortho,
+    fontname="DejaVu Sans", fontsize=21, fontcolor="#14243a", labelloc=t,
+    label="Allowlisted Tool-calling Sequence\nDeveloped by Tuhin Das | Odoo remains the executor | 2026-12-09"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9,
+    color="#bdcbd9", penwidth=1.1, fontcolor="#203147", margin="0.13,0.09"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#60758a", fontcolor="#40566c", arrowsize=0.65];
+
+  user [label="User\nNatural-language request", fillcolor="#e8f1fb", color="#3979b7"];
+  ui [label="OWL client\nchat / preview controls", fillcolor="#e8f1fb", color="#3979b7"];
+  ctrl [label="Authenticated JSON-RPC\nAiSalesAgentController", fillcolor="#e8f1fb", color="#3979b7"];
+  chat [label="ChatService\nvalidate, session, local routing", fillcolor="#f3f6fa"];
+  intent [label="IntentRouter\nfixed tool + local arguments", fillcolor="#f3f6fa"];
+  gate [shape=diamond, label="Runtime enabled\nand this user allowed?", fillcolor="#fff3df", color="#cf8200"];
+  adapter [label="AntigravityAdapter\nHMAC-signed request over Unix socket", fillcolor="#f4eefd", color="#7f5cc2"];
+  worker [label="Host worker\nsize, timestamp/nonce, HMAC,\nrate and concurrency checks", fillcolor="#f4eefd", color="#7f5cc2"];
+  agy [label="Bubblewrap sandbox\nagy CLI returns structured JSON", fillcolor="#f4eefd", color="#7f5cc2"];
+  verify [shape=diamond, label="Output schema and\nintent/tool match?", fillcolor="#fff3df", color="#cf8200"];
+  split [shape=diamond, label="Locally selected\noperation type", fillcolor="#e8f1fb", color="#3979b7"];
+  sales [label="SalesTools\nrequest-user Odoo ORM", fillcolor="#edf7ef", color="#4e9560"];
+  rag [label="KnowledgeBase\nlocal retrieval + citations", fillcolor="#edf7ef", color="#4e9560"];
+  action [label="QuotationActions\npreview, then confirmation", fillcolor="#fff3df", color="#cf8200"];
+  db [shape=cylinder, label="Odoo records\nPostgreSQL via ORM", fillcolor="#edf7ef", color="#4e9560"];
+  response [label="Sanitized response\ntables, links, citations, or preview", fillcolor="#e8f1fb", color="#3979b7"];
+  error [label="Explicit unavailable / invalid-output error\nNo model fallback; no business operation", fillcolor="#fceaea", color="#b83232"];
+
+  user -> ui -> ctrl -> chat -> intent -> gate;
+  gate -> adapter [label="yes"];
+  gate -> error [label="no"];
+  adapter -> worker -> agy -> verify;
+  verify -> split [label="valid"];
+  verify -> error [label="invalid / mismatch"];
+  split -> sales [label="read / report"];
+  split -> rag [label="knowledge"];
+  split -> action [label="write proposal"];
+  sales -> db [label="ORM search / group"];
+  action -> db [label="ORM write only after confirm", style=dashed];
+  db -> response;
+  rag -> response;
+  action -> response [label="preview + decision control"];
+  error -> response [label="error message"];
+  response -> ui;
+}

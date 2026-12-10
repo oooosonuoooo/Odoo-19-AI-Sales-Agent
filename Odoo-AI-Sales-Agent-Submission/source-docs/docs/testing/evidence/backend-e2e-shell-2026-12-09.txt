@@ -1,0 +1,30 @@
+Backend E2E verification via `odoo shell` (devin-cli-01, 2026-12-09 ~22:55 IST)
+Module ai_sales_agent installed into odoo19_ai_sales_demo (state=installed 19.0.1.0.0).
+All calls executed as demo.east.sales (uid 7, company 2) — no sudo(), ORM only.
+
+READ TOOLS (SalesTools, user env):
+- confirmed_sales_total(period=yesterday) -> USD 235.00 / 3 orders, range 2026-12-08..2026-12-08 PASS
+- list_confirmed_sales_orders(this_month, limit=5) -> 5 rows + next_offset=5 (pagination) PASS
+- list_pending_quotations(limit=5) -> 5 draft/sent rows + next_offset PASS
+- top_selling_products(this_month) -> ranked Product A 100, B(Standard) 90, C 80, D 70, E 60 PASS
+- find_product("Product B") -> clarification_required with Product B (Standard)/(Premium) PASS (ambiguity handled)
+
+WRITE PATH (QuotationActions, committed transactions):
+- prepare_create(ABC Enterprises, Product A x10, priority=high)
+  -> pending_confirmation, preview total 100.0 USD, 1 line PASS
+- confirm with WRONG token -> invalid_request PASS
+- confirm with correct token -> executed, created S00142 (draft, user_id=7, company_id=2,
+  x_delivery_priority='high' verified in PostgreSQL) PASS
+- replay same token -> invalid_request (idempotent) PASS
+- prepare_update(S00142, Product B (Standard) x5, new_line)
+  -> pending_confirmation preview 162.5 USD / 2 lines PASS
+- confirm -> executed; DB shows Product A 10x10.0 + Product B 5x12.5 = 162.5 PASS
+
+BUG FOUND & FIXED (devin-cli-01):
+- sales_tools.find_customer/find_product dropped 'id' from record dicts
+  (dict comprehension filtered to fields_to_read which lacked 'id'), causing
+  KeyError 'id' in QuotationActions.prepare_create/prepare_update.
+  Fix: added "id" to fields_to_read in both methods (commit pending).
+
+BLOCKER (unchanged): Antigravity weekly quota 0% (BLK-005) — live model calls
+return RESOURCE_EXHAUSTED; chat() correctly fails closed with clear error.

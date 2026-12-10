@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Source-grounded product and operations documentation for Tuhin Das's Odoo 19 Community proof of concept.">
+        <meta name="author" content="Tuhin Das">
+        
+        <link rel="shortcut icon" href="img/favicon.ico">
+        <title>Odoo 19 AI Sales Agent</title>
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+        <link href="css/fontawesome.min.css" rel="stylesheet">
+        <link href="css/brands.min.css" rel="stylesheet">
+        <link href="css/solid.min.css" rel="stylesheet">
+        <link href="css/v4-font-face.min.css" rel="stylesheet">
+        <link href="css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="assets/site.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body class="homepage">
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">Odoo 19 AI Sales Agent</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="index.html" class="nav-link active" aria-current="page">Overview</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="submission/executive-summary.html" class="nav-link">Executive Summary</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Requirements</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="requirements/business-requirements.html" class="dropdown-item">Business Requirements</a>
+</li>
+                                    
+<li>
+    <a href="requirements/functional-requirements.html" class="dropdown-item">Functional Requirements</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Architecture</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="architecture/system-architecture.html" class="dropdown-item">System Architecture</a>
+</li>
+                                    
+<li>
+    <a href="architecture/technical-design.html" class="dropdown-item">Technical Design</a>
+</li>
+                                    
+<li>
+    <a href="data/database-and-orm.html" class="dropdown-item">Database and ORM</a>
+</li>
+                                    
+<li>
+    <a href="api/tool-interface.html" class="dropdown-item">API and Tool Interface</a>
+</li>
+                                    
+<li>
+    <a href="research/odoo19-compatibility-and-install.html" class="dropdown-item">Odoo 19 Compatibility Research</a>
+</li>
+                                    
+<li>
+    <a href="research/sales-orm-contract.html" class="dropdown-item">Sales ORM Source Contract</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Product Guides</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="installation/installation-guide.html" class="dropdown-item">Installation and Configuration</a>
+</li>
+                                    
+<li>
+    <a href="user-manual/end-user-manual.html" class="dropdown-item">End User Manual</a>
+</li>
+                                    
+<li>
+    <a href="developer-manual/project-map.html" class="dropdown-item">Developer Manual</a>
+</li>
+                                    
+<li>
+    <a href="developer_manual/technical-defence.html" class="dropdown-item">Technical Defence Guide</a>
+</li>
+                                    
+<li>
+    <a href="ai/agent-workflow.html" class="dropdown-item">AI Agent Workflow</a>
+</li>
+                                    
+<li>
+    <a href="ai/rag-architecture.html" class="dropdown-item">RAG and Knowledge</a>
+</li>
+                                    
+<li>
+    <a href="research/antigravity-isolation-audit.html" class="dropdown-item">Antigravity Isolation Audit</a>
+</li>
+                                    
+<li>
+    <a href="research/antigravity-odoo.html" class="dropdown-item">Antigravity Terms and Odoo Notes</a>
+</li>
+                                    
+<li>
+    <a href="research/rag-design.html" class="dropdown-item">RAG Design Record</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Security</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="security/security-architecture.html" class="dropdown-item">Security Architecture</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Operations</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="testing/test-status.html" class="dropdown-item">Testing and Quality</a>
+</li>
+                                    
+<li>
+    <a href="testing/acceptance-and-security-matrix.html" class="dropdown-item">Acceptance and Security Matrix</a>
+</li>
+                                    
+<li>
+    <a href="deployment/cloudflare-deployment.html" class="dropdown-item">Cloudflare Deployment</a>
+</li>
+                                    
+<li>
+    <a href="operations/troubleshooting.html" class="dropdown-item">Troubleshooting</a>
+</li>
+                                    
+<li>
+    <a href="operations/development-time.html" class="dropdown-item">Development Time</a>
+</li>
+                                    
+<li>
+    <a href="dependency-register.html" class="dropdown-item">Dependency Register</a>
+</li>
+                                    
+<li>
+    <a href="limitations.html" class="dropdown-item">Limitations and Future Scope</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Submission</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="submission/checklist.html" class="dropdown-item">Submission Checklist</a>
+</li>
+                                    
+<li>
+    <a href="submission/access-information.html" class="dropdown-item">Access Information</a>
+</li>
+                                    
+<li>
+    <a href="submission/status.html" class="dropdown-item">Client Submission Status</a>
+</li>
+                                    
+<li>
+    <a href="submission/client-submission-email-draft.html" class="dropdown-item">Unsent Client Email Draft</a>
+</li>
+                                    
+<li>
+    <a href="submission/client-email-draft.html" class="dropdown-item">Superseded Email Draft</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Demonstration</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="demo/demonstration-script.html" class="dropdown-item">Recording Script and Capture Plan</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" class="nav-link disabled">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="submission/executive-summary.html" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#odoo-19-ai-sales-agent" class="nav-link">Odoo 19 AI Sales Agent</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#current-status" class="nav-link">Current status</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#what-the-proof-of-concept-is-designed-to-do" class="nav-link">What the proof of concept is designed to do</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#project-identity" class="nav-link">Project identity</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#scope-and-cost" class="nav-link">Scope and cost</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#working-locally" class="nav-link">Working locally</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="odoo-19-ai-sales-agent">Odoo 19 AI Sales Agent<a class="headerlink" href="#odoo-19-ai-sales-agent" title="Permanent link">&para;</a></h1>
+<p><strong>Project overview and working status</strong><br />
+Developed by <strong>Tuhin Das</strong> · AI Engineering | ERP Automation | Software Development</p>
+<p>The project is a proof of concept for a native Odoo 19 Community Sales assistant. It combines a permission-aware Odoo module, deterministic Sales ORM tools, local Sales knowledge retrieval, a host-side Antigravity CLI worker, and an OWL chat client. Current source validates a privacy-filtered, provider-proposed structured operation; Odoo retains permission checks and explicit confirmation for writes.</p>
+<h2 id="current-status">Current status<a class="headerlink" href="#current-status" title="Permanent link">&para;</a></h2>
+<p>This is an active development build, not a release. The following snapshot reflects the shared checkout at <strong>10 December 2026, approximately 11:30 IST</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Observed status</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Odoo 19 and PostgreSQL 18</td>
+<td>Both Docker containers were last reported healthy at 23:06 IST; Odoo and PostgreSQL remain bound to loopback.</td>
+<td>Worker and Cloudflare tunnel were reported stopped at that time; recheck before use.</td>
+</tr>
+<tr>
+<td>Module installation</td>
+<td>The deployment owner recorded a successful Odoo 19 module install and creation of four assistant tables at 22:35 IST.</td>
+<td>Owner-reported; this does not prove full acceptance.</td>
+</tr>
+<tr>
+<td>Sales ORM tools and fictional data</td>
+<td>Direct ORM fixture comparisons and idempotent seed checks were recorded as passing for two user/company scopes.</td>
+<td>Does not prove the chat controller or browser UX.</td>
+</tr>
+<tr>
+<td>Host and Odoo tests</td>
+<td>Current full offline script rerun: 62 passed (43 root, 8 root RAG, 11 add-on RAG); isolated Odoo run: 11 post-tests, 0 failures/errors, exit 0. Odoo also printed a 14-test summary count; the discrepancy is retained.</td>
+<td>Neither result completes all ten graphical scenarios or proves live model behavior. <a href="testing/evidence/unit-suite-full-current-2026-12-10.txt">Current host evidence</a>.</td>
+</tr>
+<tr>
+<td>Antigravity worker</td>
+<td>Earlier isolated-worker smoke/unit checks passed.</td>
+<td>A prior live request returned 429 <code>RESOURCE_EXHAUSTED</code> at 0% weekly quota; reset was reported for 13 December. Per owner instruction, no Antigravity test was performed in this completion pass. Runtime remains disabled; current sandbox findings keep the worker and tunnel off.</td>
+</tr>
+<tr>
+<td>OWL module</td>
+<td>The UI owner marked the responsive client done and pushed commit <code>741ab13</code>; desktop/mobile evidence is recorded.</td>
+<td>The full set of ten client flows is not accepted.</td>
+</tr>
+<tr>
+<td>Tunnel</td>
+<td>A temporary email-restricted Quick Tunnel was tested historically.</td>
+<td>It remains stopped; no live endpoint or reviewer access is provided.</td>
+</tr>
+<tr>
+<td>Release and submission package</td>
+<td>In progress.</td>
+<td>Do not claim a release or a successful AI demonstration. See the submission status and test ledger.</td>
+</tr>
+</tbody>
+</table>
+<p>The provider is unavailable under the owner's hold: recorded CLI quota is exhausted, and account identity/terms have not been independently confirmed. Offline capture-adapter tests cover the privacy-filtered model-proposal contract, but live provider interpretation and browser acceptance remain unverified. The current worker patch uses launcher allowlists, an authorized session-bus socket bind, and PID/IPC/UTS namespaces; static review confirms these controls and the child-secret boundary. Security remains <strong>FAIL</strong> because there is no network namespace or egress allowlist, and a synthetic probe reached host loopback at <code>127.0.0.1:8069</code>. D-Bus/keyring connectivity was not exercised. Keep the worker and tunnel stopped. The E2E-03 write-path report has an unresolved timestamp discrepancy and remains agent-reported. See <a href="testing/test-status.html">Testing and Quality</a> for evidence boundaries.</p>
+<h2 id="what-the-proof-of-concept-is-designed-to-do">What the proof of concept is designed to do<a class="headerlink" href="#what-the-proof-of-concept-is-designed-to-do" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Answer supported Sales questions through Odoo's ORM using the signed-in user's environment.</li>
+<li>Keep monetary totals separate by currency and label order value as tax-included confirmed order value rather than invoiced revenue or cash received.</li>
+<li>Retrieve functional guidance from bundled Odoo Sales notes with source references.</li>
+<li>Prepare quotation changes for user review, bind the confirmation to the user, company, session, payload, and preview, then revalidate before writing.</li>
+<li>Send a coarse request class to the isolated Antigravity worker; customer names, quantities, prices, dates, record references, and ORM results are intended to remain local.</li>
+</ul>
+<h2 id="project-identity">Project identity<a class="headerlink" href="#project-identity" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Developer:</strong> Tuhin Das</li>
+<li><strong>GitHub:</strong> <a href="https://github.com/oooosonuoooo">oooosonuoooo</a></li>
+<li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/tuhin-das-728020270/">Tuhin Das</a></li>
+<li><strong>Portfolio:</strong> <a href="https://drive.google.com/drive/folders/19pjViIKyjfyRd-ovCmQJS_MXIs93l74Q">Developer portfolio</a></li>
+<li><strong>Repository:</strong> <a href="https://github.com/oooosonuoooo/Odoo-19-AI-Sales-Agent">Private Odoo-19-AI-Sales-Agent repository</a></li>
+</ul>
+<h2 id="scope-and-cost">Scope and cost<a class="headerlink" href="#scope-and-cost" title="Permanent link">&para;</a></h2>
+<p>The project targets Odoo 19 Community Edition, PostgreSQL, Docker, Linux, the existing Antigravity CLI entitlement, and a free Cloudflare Quick Tunnel. The recorded additional expenditure is <strong>₹0</strong>. This does not imply unlimited model quota, guaranteed uptime, or a permanent tunnel URL.</p>
+<h2 id="working-locally">Working locally<a class="headerlink" href="#working-locally" title="Permanent link">&para;</a></h2>
+<p>Start with the <a href="installation/installation-guide.html">installation guide</a>, then read the <a href="user-manual/end-user-manual.html">end user manual</a>. For implementation details, see <a href="architecture/technical-design.html">technical design</a>, <a href="data/database-and-orm.html">database and ORM</a>, and the <a href="developer-manual/project-map.html">developer project map</a>.</p>
+<div class="td-brand">Odoo AI Sales Agent · Developed by Tuhin Das</div></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = ".",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="js/base.js"></script>
+        <script src="search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
+
+<!--
+MkDocs version : 1.6.1
+Build Date UTC : 2026-12-10 06:58:04.732092+00:00
+-->

@@ -1,0 +1,55 @@
+Independent static security review
+===================================
+
+Timestamp: 2026-12-09 21:20–21:24 IST
+Review type: read-only source review by the independent test-matrix reviewer,
+followed by a T-008 runtime socket review; no tests or business writes were run.
+
+Open findings
+-------------
+P1 — Least privilege for the AI group
+File: addons/ai_sales_agent/security/ai_sales_agent_security.xml, lines 3-6
+The AI user group implies `sales_team.group_sale_salesman`. Assigning only the
+AI group can therefore grant a user Sales permissions they did not previously
+have. Remove the implied group or enforce that the AI group is assigned only
+to users who already have the intended Sales permissions.
+
+P2 — Target quotation concurrency check
+File: addons/ai_sales_agent/services/action_service.py, lines 561-607
+Confirmation locks the pending-action record, then rechecks the target order
+timestamp and line fingerprint before writing. It does not lock the target
+sale.order/line across that final check and mutation. A concurrent edit could
+race the stale-preview guard. Lock the target and recheck state/fingerprint
+under the lock, then add a concurrent-edit integration test.
+
+P2 — Cancellation token size bound
+File: addons/ai_sales_agent/services/action_service.py, `cancel()` around line
+673 onward. `confirm()` rejects tokens longer than 128 characters, while
+`cancel()` currently hashes any string length. Apply the same input bound.
+
+P2 — Worker socket is world-connectable
+File: runtime/antigravity_worker/server.py, lines 178-179
+The Unix-domain worker socket is chmodded to 0666, allowing every local account
+to connect. HMAC authentication rejects forged inference calls without the
+shared secret, but broad connection access increases the denial-of-service
+surface and is not least-privilege. Use an Odoo-only owner/group/mode and verify
+that an unrelated local account cannot connect.
+
+Controls that the reviewer found sound in source
+------------------------------------------------
+- Session access is bound to authenticated user, active company, and active
+  session; assistant records have own-user/company record rules.
+- Confirmation is bound to the user, company, session, token hash, expiry, and
+  pending state, and verifies stored payload/preview hashes.
+- The Antigravity response is checked against locally expected intent/tool;
+  dispatch uses locally parsed arguments.
+- Business writes run in a savepoint and create audit entries after rollback
+  or success. No `sudo()` or raw SQL for business reads/writes was found.
+- Odoo 19 provides `BaseModel.try_lock_for_update`; the pending-action lock
+  call is available in this runtime.
+
+Integration remains unverified. The custom addon cannot yet install because
+its declared view and OWL files are absent. The Odoo container also lacks the
+separate action-token secret, so quotation actions are disabled. Frontend
+rendering, action endpoints, race handling, and module-level security tests
+remain unrun.

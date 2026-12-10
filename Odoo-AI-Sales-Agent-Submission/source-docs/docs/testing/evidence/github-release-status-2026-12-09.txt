@@ -1,0 +1,8 @@
+GitHub release status check
+Date: 2026-12-09, approximately 23:18 IST
+Command: gh release list --repo oooosonuoooo/Odoo-19-AI-Sales-Agent --json tagName,isDraft,isPrerelease,publishedAt,name,isLatest
+Result: []
+
+No GitHub release was listed at this check. The repository was independently
+confirmed private, but the shared checkout still contains uncommitted and
+untracked project work. No release tag or release artifact is claimed.

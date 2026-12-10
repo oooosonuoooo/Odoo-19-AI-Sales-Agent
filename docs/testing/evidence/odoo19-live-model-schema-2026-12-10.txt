@@ -1,0 +1,28 @@
+# Live Odoo 19 model schema check
+
+Timestamp: 10 December 2026, approximately 11:19–11:20 IST
+
+## Runtime
+
+- `odoo19_ai_sales_app`: running and healthy, published only on `127.0.0.1:8069`.
+- `odoo19_ai_sales_db`: running and healthy, published only on `127.0.0.1:5439`.
+- `GET http://127.0.0.1:8069/web/login`: HTTP 200.
+- Runtime command reported Odoo `19.0-20261203` and loaded the `sale` module, whose registry state is `installed`.
+
+## ORM schema
+
+Read-only `odoo shell` introspection confirmed these Odoo 19 fields:
+
+| Model | Fields confirmed |
+|---|---|
+| `sale.order` | `amount_total`, `company_id`, `currency_id`, `date_order`, `locked`, `order_line`, `partner_id`, `state` |
+| `sale.order.line` | `display_type`, `discount`, `price_total`, `product_id`, `product_uom_id`, `product_uom_qty` |
+| `res.partner` | `commercial_partner_id`, `company_id`, `name` |
+| `product.product` | `active`, `product_tmpl_id`, `uom_id` |
+| `uom.uom` | `_has_common_reference` method is present |
+
+## Method and scope
+
+Command: `timeout 30s docker exec -i odoo19_ai_sales_app odoo shell -d odoo19_ai_sales_demo --no-http`, with a Python snippet that reads the installed module state and model metadata, prints only the version/state/field-presence booleans, and ends with `env.cr.rollback()`.
+
+This check made no business-record changes, did not print credentials, and did not start the Antigravity worker or Cloudflare tunnel. It verifies the listed Odoo runtime/schema facts only; it does not establish the AI, browser, multi-company, or quotation acceptance flows.

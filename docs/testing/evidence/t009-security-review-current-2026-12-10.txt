@@ -1,0 +1,13 @@
+Current offline T-009 security review
+Date: 10 December 2026
+Source snapshot: 90d94a1 plus the current worktree T-009 runner and test changes.
+
+Independent read-only source review:
+- PASS: launcher uses explicit environment allowlists.
+- PASS: Bubblewrap is required and missing/disabled controls fail closed.
+- PASS: runner validates the owner-authorized XDG runtime and Unix D-Bus socket/address, read-only binds only that socket, and sets the matching XDG/DBus variables in the cleared CLI environment.
+- PASS: the bwrap command configures `--unshare-pid`, `--unshare-ipc`, and `--unshare-uts`; the CLI child does not receive the worker HMAC secret.
+- PASS: invalid or missing session-bus socket fails closed.
+- FAIL: there is no `--unshare-net` or network egress allowlist. A separate synthetic Bubblewrap probe confirmed that the sandbox can reach host loopback, including Odoo at `127.0.0.1:8069`.
+
+Runtime D-Bus/keyring connectivity and namespace behavior were not exercised. No worker, tunnel, browser, database, or Antigravity process was started for this review. Keep the worker and tunnel off. This static pass does not clear the network-isolation failure or establish runtime acceptance.

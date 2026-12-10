@@ -44,12 +44,17 @@ TUNNEL_NAME="${CLOUDFLARE_TUNNEL_NAME:-}"
 TUNNEL_CONFIG="${CLOUDFLARE_TUNNEL_CONFIG:-}"
 CLOUDFLARED_BIN="$(command -v cloudflared)"
 TUNNEL_HOME="$PROJECT_ROOT/runtime/cloudflared_home"
+STARTUP_TIMEOUT="${CLOUDFLARE_STARTUP_TIMEOUT:-45}"
 PID_FILE="$PROJECT_ROOT/deployment/state/cloudflared.pid"
 LOG_FILE="$PROJECT_ROOT/deployment/logs/cloudflared.log"
 URL_FILE="$PROJECT_ROOT/deployment/state/tunnel_url.txt"
 
 mkdir -p "$PROJECT_ROOT/deployment/state" "$PROJECT_ROOT/deployment/logs" "$TUNNEL_HOME"
 chmod 700 "$TUNNEL_HOME"
+if [[ ! "$STARTUP_TIMEOUT" =~ ^[1-9][0-9]*$ ]]; then
+  echo "ERROR: CLOUDFLARE_STARTUP_TIMEOUT must be a positive integer." >&2
+  exit 2
+fi
 
 if [[ -f "$PID_FILE" ]] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
   echo "Cloudflare tunnel already running (PID $(cat "$PID_FILE"))."
@@ -87,7 +92,7 @@ fi
 echo $! > "$PID_FILE"
 
 # Quick tunnels print their trycloudflare.com URL on stderr in the log.
-for _ in $(seq 1 45); do
+for _ in $(seq 1 "$STARTUP_TIMEOUT"); do
   FOUND_URL="$(grep -Eo 'https://[a-z0-9-]+\.trycloudflare\.com' "$LOG_FILE" | head -n 1 || true)"
   if [[ -n "$FOUND_URL" ]]; then
     echo "$FOUND_URL" > "$URL_FILE"
@@ -104,4 +109,9 @@ for _ in $(seq 1 45); do
   sleep 1
 done
 
-echo "Started cloudflared (PID $(cat "$PID_FILE")), waiting for URL in $LOG_FILE"
+echo "ERROR: cloudflared did not confirm a tunnel within ${STARTUP_TIMEOUT}s; see $LOG_FILE" >&2
+if [[ -f "$PID_FILE" ]] && kill -0 "$(cat "$PID_FILE")" 2>/dev/null; then
+  kill "$(cat "$PID_FILE")" 2>/dev/null || true
+fi
+rm -f "$PID_FILE"
+exit 1

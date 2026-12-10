@@ -1,0 +1,16 @@
+HTTP controller smoke test — agent-reported
+Date/time: 2026-12-09 22:22:19 IST
+Tester: devin-cli-01; result reported in the canonical AGENT_COMMUNICATION.md.
+
+Reported scope:
+- A fictional user without the assistant group was denied on the
+  /ai_sales_agent JSON-RPC endpoints.
+- Invalid session/action identifiers and oversized token/message inputs were
+  rejected cleanly.
+- No record names were leaked in the error responses.
+- The check did not use an Antigravity inference request.
+
+The raw request bodies, status codes, and response transcript were not retained
+for independent replay by codex-rag-01. Treat this as a team handoff result, not
+as independently reproduced evidence. Separate host input/safety tests and Odoo
+TransactionCases are recorded in their own evidence files.

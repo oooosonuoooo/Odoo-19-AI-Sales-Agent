@@ -1,0 +1,36 @@
+digraph ConfirmationWorkflow {
+  graph [rankdir=LR, bgcolor="#ffffff", pad="0.28", nodesep="0.32", ranksep="0.48", splines=ortho,
+    fontname="DejaVu Sans", fontsize=21, fontcolor="#14243a", labelloc=t,
+    label="Quotation Preview Confirmation State Machine\nDeveloped by Tuhin Das | Exact, user-bound approval | 2026-12-09"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9,
+    color="#bdcbd9", penwidth=1.1, fontcolor="#203147", margin="0.13,0.09"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#60758a", fontcolor="#40566c", arrowsize=0.65];
+
+  pending [label="PENDING\nStored immutable payload + preview\nToken hash, expiry, idempotency key", fillcolor="#fff3df", color="#cf8200"];
+  confirm [label="User clicks confirm\nOdoo route + session identify caller", fillcolor="#e8f1fb", color="#3979b7"];
+  token [shape=diamond, label="Action ID, token, user, company,\nsession, pending state valid?", fillcolor="#e8f1fb", color="#3979b7"];
+  expired [label="Reject expired / replay / wrong owner\nNo write; require a new preview", fillcolor="#fceaea", color="#b83232"];
+  lock [label="Lock pending action\nReload state under transaction", fillcolor="#f3f6fa"];
+  integrity [shape=diamond, label="Payload and preview\nhashes match?", fillcolor="#e8f1fb", color="#3979b7"];
+  stale [label="Re-resolve access and target\nCheck company, state, write_date, line hash\nRecompute native price / tax preview", fillcolor="#f3f6fa"];
+  current [shape=diamond, label="Current facts still match\napproved preview?", fillcolor="#e8f1fb", color="#3979b7"];
+  rollback [label="Reject and roll back savepoint\nMark failed + audit; make a fresh preview", fillcolor="#fceaea", color="#b83232"];
+  write [label="Apply only stored approved payload\ncreate/update draft via ORM", fillcolor="#edf7ef", color="#4e9560"];
+  audit [label="Mark executed\nstore result quotation in session\nappend success audit", fillcolor="#edf7ef", color="#4e9560"];
+  executed [label="EXECUTED\nToken cannot be replayed", fillcolor="#e8f1fb", color="#3979b7"];
+  cancel [label="User cancels\nValidate same token binding", fillcolor="#f3f6fa"];
+  cancelled [label="CANCELLED\nNo sale record change\nappend cancel audit", fillcolor="#fceaea", color="#b83232"];
+
+  pending -> confirm -> token;
+  token -> expired [label="no"];
+  token -> lock [label="yes"];
+  lock -> integrity;
+  integrity -> rollback [label="no"];
+  integrity -> stale [label="yes"];
+  stale -> current;
+  current -> rollback [label="no"];
+  current -> write [label="yes"];
+  write -> audit -> executed;
+  pending -> cancel [label="cancel decision"];
+  cancel -> cancelled;
+}

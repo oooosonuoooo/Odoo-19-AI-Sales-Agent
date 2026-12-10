@@ -1,0 +1,18 @@
+Privacy-masked structured model-proposal verification
+Date: 2026-12-10 (Asia/Kolkata)
+Checkout: shared main working tree; source changes remain uncommitted.
+
+Implemented behavior:
+- The Odoo request path sends natural-language wording to the Antigravity adapter after masking routed customer/product/quotation/order selectors as opaque aliases. Quantities and period wording remain available for intent classification.
+- The worker proposal is validated against supported intent/tool pairs and per-tool argument schemas. Alias resolution occurs locally inside Odoo; unknown aliases, raw model-generated entity names, malformed parameters, invalid periods, and out-of-range values fail closed.
+- The validated provider proposal supplies the route dispatched by ChatService. Quotation create/update routes retain local selector/quantity consistency checks and the separate explicit Odoo confirmation flow.
+- Prompt boundaries are escaped; common email, URL, phone-like, secret-assignment, quoted-text, record-reference, and likely proper-name spans are redacted before provider egress.
+
+Verification evidence:
+- `python3 -m pytest tests/test_intent_router.py -q`: 13 passed.
+- Latest `./scripts/run_unit_tests.sh`: root suite 42 passed, root RAG suite 8 passed, add-on RAG suite 11 passed; 61 passed total, 0 failed.
+- Latest isolated Odoo 19 TransactionCase run, using the disposable fictional DB `codex_ai_sales_security_test_20261209b`: 12 post-tests, 0 failed, 0 errors; command exit 0. The new ChatService test uses a mocked adapter and confirms that a natural-language paraphrase not classified by the local seed parser is dispatched using the validated provider-selected report tool. See `odoo-transactioncase-2026-12-09.txt` for earlier run details.
+
+These tests use local fixtures and a mocked/capture adapter. They verify structured proposal handling, masked aliases, rejection of forged/mismatched action arguments, and provider-selected dispatch. They do not verify live Antigravity interpretation, the 10 end-user acceptance flows, or the browser UI.
+
+No live inference, quota workaround, alternate provider, real customer data, external API call, or business-record write was used. Live AI remains under the owner's explicit hold and available quota was previously recorded as exhausted. Browser acceptance remains pending the serialized Chrome queue and current runtime/security review.

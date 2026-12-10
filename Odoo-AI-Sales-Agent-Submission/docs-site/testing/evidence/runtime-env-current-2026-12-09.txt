@@ -1,0 +1,16 @@
+Odoo runtime configuration boolean check
+Date: 2026-12-09, approximately 23:01 IST
+Method: evaluated environment-state booleans inside the Odoo container; no
+secret value, allowlisted user ID, email, or credential was printed.
+
+Observed:
+- runtime_enabled=false
+- allowlist_count=1
+- action_secret_ready=true (length threshold only)
+- worker_secret_present=true
+
+Assessment: live AI invocation remains disabled. A single allowed-user entry is
+still configured while entitlement identity is unverified, so the earlier
+CFG-01 expectation of an empty allowlist is not fully satisfied. The separate
+action-token configuration is now present, superseding the earlier 21:07 IST
+preflight that found it missing.

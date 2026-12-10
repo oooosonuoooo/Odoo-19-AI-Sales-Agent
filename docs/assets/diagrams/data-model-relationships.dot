@@ -1,0 +1,49 @@
+digraph DataModel {
+  graph [rankdir=LR, bgcolor="#ffffff", pad="0.28", nodesep="0.34", ranksep="0.58", splines=ortho,
+    fontname="DejaVu Sans", fontsize=21, fontcolor="#14243a", labelloc=t,
+    label="Odoo AI Sales Agent | Assistant and Sales Data Model\nDeveloped by Tuhin Das | Source-based view | 2026-12-09"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10,
+    color="#bdcbd9", penwidth=1.2, fontcolor="#203147", margin="0.14,0.09"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#60758a", fontcolor="#40566c", arrowsize=0.7];
+
+  subgraph cluster_assistant {
+    label="ai_sales_agent state models"; color="#b8c9dd"; style="rounded,dashed"; fontcolor="#334e69"; fontsize=12;
+    user [label="res.users\nAuthenticated user", fillcolor="#e8f1fb", color="#3979b7"];
+    company [label="res.company\nActive company", fillcolor="#e8f1fb", color="#3979b7"];
+    session [label="ai.sales.session\nuser_id, company_id\nlast quotation, context", fillcolor="#e8f1fb", color="#3979b7"];
+    message [label="ai.sales.message\nsession_id\ntext, table, links, citations", fillcolor="#f3f6fa"];
+    pending [label="ai.sales.pending.action\nuser, company, session\npayload + preview hashes, expiry", fillcolor="#fff3df", color="#cf8200"];
+    audit [label="ai.sales.audit.log\nuser, company, optional session/action\nimmutable outcome record", fillcolor="#f3f6fa"];
+    user -> session [label="1 to many"];
+    company -> session [label="1 to many"];
+    session -> message [label="1 to many"];
+    session -> pending [label="1 to many"];
+    session -> audit [label="1 to many (optional)"];
+    pending -> audit [label="0 or 1 action"];
+    message -> pending [style=dashed, label="optional pending_action_id"];
+  }
+
+  subgraph cluster_sales {
+    label="Standard Odoo Sales records"; color="#a7c6b0"; style="rounded,dashed"; fontcolor="#316345"; fontsize=12;
+    partner [label="res.partner\nCustomer / commercial partner", fillcolor="#edf7ef", color="#4e9560"];
+    order [label="sale.order\nQuotation or confirmed order\ncompany, customer, currency, total", fillcolor="#edf7ef", color="#4e9560"];
+    line [label="sale.order.line\nProduct, quantity, UoM, price, tax", fillcolor="#edf7ef", color="#4e9560"];
+    product [label="product.product\nSellable product variant", fillcolor="#edf7ef", color="#4e9560"];
+    template [label="product.template\nVariant parent / base UoM", fillcolor="#edf7ef", color="#4e9560"];
+    currency [label="res.currency\nOrder currency", fillcolor="#f3f6fa"];
+    uom [label="uom.uom\nVariant base unit", fillcolor="#f3f6fa"];
+    partner -> order [label="1 to many"];
+    order -> line [label="1 to many"];
+    product -> line [label="1 to many"];
+    template -> product [label="1 to many variants"];
+    currency -> order [label="1 to many"];
+    uom -> template [label="base UoM"];
+  }
+
+  pending -> partner [label="optional customer"];
+  pending -> order [label="optional target quotation"];
+  pending -> line [label="optional target line"];
+  session -> order [label="last_quotation_id / last_order_id", style=dashed];
+  note [shape=note, label="Business records remain standard Odoo records.\nThe assistant's custom state is scoped by user and company.\nNo database-level model access is given to Antigravity.", fillcolor="#fff8e8", color="#cf8200", fontsize=9];
+  audit -> note [style=invis];
+}

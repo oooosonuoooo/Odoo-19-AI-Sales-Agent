@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 72" width="420" height="72" role="img" aria-label="Odoo AI Sales Agent - Developed by Tuhin Das">
+  <rect x="2" y="6" width="60" height="60" rx="12" fill="#0F1E36" stroke="#2563EB" stroke-width="1.8"/>
+  <path d="M13 22 H34 V28 H26.5 V50 H20.5 V28 H13 Z" fill="#FFFFFF"/>
+  <path d="M35 22 H43 C50.5 22 54.5 27 54.5 36 C54.5 45 50.5 50 43 50 H35 V22 Z M41 28 V44 H43 C46.8 44 48.8 41.4 48.8 36 C48.8 30.6 46.8 28 43 28 H41 Z" fill="#60A5FA"/>
+  <text x="76" y="33" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#0F1E36">Odoo AI Sales Agent</text>
+  <text x="76" y="53" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="500" fill="#475569">Developed by Tuhin Das  |  AI Engineering &amp; ERP Automation</text>
+</svg>

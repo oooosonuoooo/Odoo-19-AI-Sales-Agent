@@ -1,0 +1,7 @@
+Scoped local Odoo browser check
+Timestamp: 2026-12-10 11:03 IST
+Requested URL: http://127.0.0.1:8069/odoo/action-363?debug=assets
+Observed redirect: http://127.0.0.1:8069/web/login?redirect=%2Fodoo%2Faction-363%3Fdebug%3Dassets
+Result: Odoo login screen with blank Email and Password fields, Log in button, reset-password/signup links, and passkey link. No credentials were entered or submitted. No authenticated assistant UI or Sales workflow was exercised.
+Scope: only the task-owned localhost URL was opened; no personal tabs/profile inspected, no business writes, no AI inference, and no worker/tunnel start. CUA tab selection returned transport-closed; Chrome DevTools inspected only the exact localhost page.
+Screenshot: the browser agent reported /tmp/odoo-local-login-check-20261210.png, but that path is not present in this workspace and is not included as a verified artifact.

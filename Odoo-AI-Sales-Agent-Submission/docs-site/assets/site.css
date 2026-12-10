@@ -1,0 +1,37 @@
+:root {
+  --td-navy: #14243a;
+  --td-blue: #2768a8;
+  --td-ice: #eaf2f9;
+  --td-ink: #263341;
+  --td-muted: #617184;
+  --td-line: #d5dee7;
+}
+
+body { color: var(--td-ink); font-family: "Inter", "Segoe UI", sans-serif; }
+.navbar-inverse { background: var(--td-navy); border-color: var(--td-navy); }
+.navbar-inverse .navbar-brand, .navbar-inverse .navbar-nav > li > a { color: #f7fbff; }
+.navbar-inverse .navbar-nav > .active > a, .navbar-inverse .navbar-nav > .active > a:hover { background: #203a59; }
+.container { max-width: 1320px; width: auto; }
+.col-md-9 { max-width: 980px; }
+h1, h2, h3, h4 { color: var(--td-navy); }
+a { color: var(--td-blue); }
+table { border-collapse: collapse; }
+th { background: var(--td-ice); color: var(--td-navy); }
+th, td { border: 1px solid var(--td-line); padding: .45rem .6rem; }
+.td-brand { color: var(--td-muted); font-size: .9rem; }
+.status { border-left: .25rem solid var(--td-blue); padding: .7rem 1rem; background: var(--td-ice); }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm 17mm 20mm;
+    @bottom-left { content: "Odoo 19 AI Sales Agent · Tuhin Das"; color: #6b7785; font-size: 8pt; }
+    @bottom-right { content: counter(page); color: #6b7785; font-size: 8pt; }
+  }
+  .navbar, .bs-sidebar, .bs-sidebar.affix, .footer, .headerlink, .toc, .col-md-3 { display: none !important; }
+  body, .container, .row, .col-md-9, .col-md-offset-3 { margin: 0 !important; padding: 0 !important; max-width: none !important; width: 100% !important; }
+  a { color: #234e78 !important; text-decoration: none; }
+  pre, table, figure, blockquote { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+}
+

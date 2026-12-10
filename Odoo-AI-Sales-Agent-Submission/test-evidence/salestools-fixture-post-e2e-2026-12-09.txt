@@ -1,0 +1,18 @@
+Post-E2E SalesTools fixture comparison attempt
+Date: 2026-12-09, approximately 23:07 IST
+Database: odoo19_ai_sales_demo, after a separate backend quotation E2E test.
+Command: docker compose run --rm --no-deps with demo/ mounted read-only, running
+  odoo shell -d odoo19_ai_sales_demo < demo/verify_sales_tools.py
+Result: exit 1 at the East-company pending quotation assertion. The fixture
+calculator expected 17 but the ordinary Odoo SalesTools search returned 18.
+The verifier had already asserted that the salesperson had the standalone AI
+group, retained the standard Salesperson group, and had only the configured
+company. It also passed the preceding yesterday and current-month checks.
+
+The shared database contains S00142, a draft created by the separate Odoo shell
+create/update E2E recorded in backend-e2e-shell-2026-12-09.txt. This is consistent
+with the one-record difference; the verifier counts all visible quotations
+rather than restricting its search to the seed's external IDs. A fresh isolated
+fixture-only verification is being run before drawing a final conclusion about
+the SalesTools comparison. No project source or unrelated database records were
+deleted to make this check pass.

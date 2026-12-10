@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+from datetime import datetime
 import re
 from pathlib import Path
 from urllib.parse import quote
@@ -48,7 +49,7 @@ CSS_TEXT = """
   margin: 20mm 18mm 21mm;
   @top-left { content: "Odoo 19 AI Sales Agent"; color: #617184; font: 8.5pt "Noto Sans"; }
   @top-right { content: string(doc-title); color: #617184; font: 8.5pt "Noto Sans"; }
-  @bottom-left { content: "Developed by Tuhin Das · Working snapshot · 9 December 2026"; color: #617184; font: 8pt "Noto Sans"; }
+  @bottom-left { content: "Developed by Tuhin Das · Working snapshot · 10 December 2026"; color: #617184; font: 8pt "Noto Sans"; }
   @bottom-right { content: "Page " counter(page) " of " counter(pages); color: #617184; font: 8pt "Noto Sans"; }
 }
 @page:first {
@@ -99,6 +100,9 @@ hr { border: 0; border-top: .7pt solid #d5dee7; margin: 7mm 0; }
 .toc li { margin: 1.4mm 0; }
 .chapter + .chapter { page-break-before: always; }
 """
+
+SNAPSHOT_DATE = datetime.now().strftime("%d %B %Y").lstrip("0")
+CSS_TEXT = CSS_TEXT.replace("9 December 2026", SNAPSHOT_DATE)
 
 def fix_links_and_images(fragment: str, source: Path, prefix: str) -> str:
     def rewrite_attr(match: re.Match[str]) -> str:
@@ -180,7 +184,7 @@ def render_pdf(filename: str, title: str, source_keys: list[str]) -> None:
 <h1>{html.escape(title)}</h1>
 <p class="sub">Odoo 19 AI Sales Agent<br>Developed by Tuhin Das</p>
 <p class="identity">AI Engineering · ERP Automation · Software Development<br>Working proof-of-concept snapshot</p>
-<p class="stamp">9 December 2026 · Editable Markdown source: docs/</p>
+<p class="stamp">{SNAPSHOT_DATE} · Editable Markdown source: docs/</p>
 </section>
 <section class="toc-page"><h1>Contents</h1>{toc_body}</section>
 {''.join(body_parts)}

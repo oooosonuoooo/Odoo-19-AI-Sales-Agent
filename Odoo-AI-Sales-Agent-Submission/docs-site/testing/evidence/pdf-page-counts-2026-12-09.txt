@@ -1,0 +1,27 @@
+Submission PDF inventory and structural check
+Date: 2026-12-09, approximately 23:33 IST
+Method: `pdfinfo` on every PDF present directly in
+`Odoo-AI-Sales-Agent-Submission/`.
+
+17 PDFs were present; all parsed and had a non-zero page count:
+- 01-Executive-Summary.pdf — 4 pages, 27,130 bytes
+- 02-BRD.pdf — 5 pages, 30,383 bytes
+- 03-FRD.pdf — 5 pages, 29,097 bytes
+- 04-System-Architecture.pdf — 6 pages, 179,311 bytes
+- 05-Technical-Design.pdf — 4 pages, 30,072 bytes
+- 06-Installation-Guide.pdf — 4 pages, 31,148 bytes
+- 07-User-Manual.pdf — 4 pages, 26,463 bytes
+- 08-Developer-Manual.pdf — 4 pages, 29,484 bytes
+- 09-AI-Agent-and-RAG.pdf — 6 pages, 33,893 bytes
+- 10-Security-Documentation.pdf — 7 pages, 48,000 bytes
+- 11-Test-Report.pdf — 22 pages, 117,411 bytes
+- 12-Deployment-Guide.pdf — 4 pages, 26,710 bytes
+- 13-Development-Time.pdf — 3 pages, 26,849 bytes
+- 14-Known-Limitations.pdf — 3 pages, 22,407 bytes
+- 15-Technical-Defence-Guide.pdf — 13 pages, 69,466 bytes
+- 21-Submission-Checklist.pdf — 6 pages, 34,799 bytes
+- 22-Project-Access-Information.pdf — 3 pages, 26,278 bytes
+
+Structural result: 17/17 PDFs readable; 0 empty/corrupt files. This does not
+verify visual layout, all required page content, embedded links, or the missing
+presentation PDFs. Separate visual QA and final packaging are still required.

@@ -59,5 +59,7 @@ nav:
       - Submission Checklist: submission/checklist.md
       - Access Information: submission/access-information.md
       - Client Submission Status: submission/status.md
+      - Unsent Client Email Draft: submission/client-submission-email-draft.md
+      - Superseded Email Draft: submission/client-email-draft.md
   - Demonstration:
       - Recording Script and Capture Plan: demo/demonstration-script.md

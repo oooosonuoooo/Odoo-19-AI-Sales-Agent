@@ -1,0 +1,52 @@
+digraph IntentClassification {
+  graph [rankdir=TB, bgcolor="#ffffff", pad="0.28", nodesep="0.25", ranksep="0.39", splines=ortho,
+    fontname="DejaVu Sans", fontsize=21, fontcolor="#14243a", labelloc=t,
+    label="Natural-language Intent Classification\nDeveloped by Tuhin Das | Local route controls arguments | 2026-12-09"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9,
+    color="#bdcbd9", penwidth=1.1, fontcolor="#203147", margin="0.12,0.08"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#60758a", fontcolor="#40566c", arrowsize=0.65];
+
+  input [label="Authenticated chat text", fillcolor="#e8f1fb", color="#3979b7"];
+  validate [label="validate_user_message\nnon-empty text; max 2,000 characters", fillcolor="#f3f6fa"];
+  inject [shape=diamond, label="Prompt-injection\nheuristic match?", fillcolor="#fff3df", color="#cf8200"];
+  audit [label="Write security_alert audit event\nRoute safe out_of_scope request\nOriginal text withheld from worker", fillcolor="#fff3df", color="#cf8200"];
+  clarify [shape=diamond, label="Pending clarification\nin this session?", fillcolor="#e8f1fb", color="#3979b7"];
+  clarifyroute [label="Clarify / resume update\nchoose increment or new line;\nclear if user cancels", fillcolor="#fff3df", color="#cf8200"];
+  patterns [label="classify_request()\nordered local regex and argument parsing", fillcolor="#e8f1fb", color="#3979b7"];
+
+  read [label="read_sales\nYesterday total / this-month list\npending quotes / customer orders\ntop variants / last quotation details", fillcolor="#edf7ef", color="#4e9560"];
+  knowledge [label="knowledge_qa\nquotation steps / quote vs order\nx_delivery_priority", fillcolor="#edf7ef", color="#4e9560"];
+  create [label="create_quotation\nlocal customer, product, quantity", fillcolor="#fff3df", color="#cf8200"];
+  update [label="update_quotation\nlocal target, product, quantity\nline_mode initially ask", fillcolor="#fff3df", color="#cf8200"];
+  unsupported [label="clarify or out_of_scope\nNo arbitrary tool is selected", fillcolor="#fceaea", color="#b83232"];
+  safeprompt [label="RoutedRequest\nintent + tool + local arguments\nsafe_prompt omits entity text and values", fillcolor="#e8f1fb", color="#3979b7"];
+  worker [label="If runtime is authorized: Antigravity\nchecks expected intent/tool as structured JSON", fillcolor="#f4eefd", color="#7f5cc2"];
+  match [shape=diamond, label="Returned intent/tool\nmatch local route?", fillcolor="#e8f1fb", color="#3979b7"];
+  dispatch [label="Dispatch locally parsed arguments\nThe model's arguments do not replace them", fillcolor="#edf7ef", color="#4e9560"];
+  reject [label="Reject mismatch or worker failure\nReturn explicit error; no business tool call", fillcolor="#fceaea", color="#b83232"];
+  note [shape=note, label="This is a bounded local intent parser, not a general-purpose\nmodel-selected function executor. Runtime authorization defaults off.", fillcolor="#fff8e8", color="#cf8200", fontsize=9];
+
+  input -> validate -> inject;
+  inject -> audit [label="yes"];
+  inject -> clarify [label="no"];
+  audit -> safeprompt;
+  clarify -> clarifyroute [label="yes"];
+  clarify -> patterns [label="no"];
+  clarifyroute -> safeprompt;
+  patterns -> read;
+  patterns -> knowledge;
+  patterns -> create;
+  patterns -> update;
+  patterns -> unsupported;
+  read -> safeprompt;
+  knowledge -> safeprompt;
+  create -> safeprompt;
+  update -> safeprompt;
+  unsupported -> safeprompt;
+  safeprompt -> worker [label="authorized"];
+  safeprompt -> reject [label="disabled / unauthorized"];
+  worker -> match;
+  match -> dispatch [label="yes"];
+  match -> reject [label="no"];
+  dispatch -> note [style=invis];
+}

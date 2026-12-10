@@ -1,0 +1,5 @@
+Final redacted Gitleaks scan
+Timestamp: 2026-12-10 (IST), immediately before final manifest generation.
+Unignored workspace snapshot: 666 regular files, 27722611 bytes, exit 0, zero findings.
+Submission package snapshot before this scan note: 433 files, exit 0, zero findings.
+Scope: tracked and current unignored workspace files plus the submission directory. Ignored runtime/configuration files and future changes are not included. Secret values and raw scanner output were not recorded.

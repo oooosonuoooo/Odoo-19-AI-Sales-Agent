@@ -1,0 +1,42 @@
+digraph ORM {
+  graph [rankdir=LR, bgcolor="#ffffff", pad="0.28", nodesep="0.34", ranksep="0.55", splines=ortho,
+    fontname="DejaVu Sans", fontsize=21, fontcolor="#14243a", labelloc=t,
+    label="Odoo 19 Sales ORM Relationships\nDeveloped by Tuhin Das | Request-user access path | 2026-12-09"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10,
+    color="#bdcbd9", penwidth=1.2, fontcolor="#203147", margin="0.14,0.09"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#60758a", fontcolor="#40566c", arrowsize=0.7];
+
+  requester [label="Authenticated Odoo request\nrequest.env + env.company\nACLs, field access, record rules", fillcolor="#e8f1fb", color="#3979b7"];
+  partner [label="res.partner\nCustomer resolution", fillcolor="#edf7ef", color="#4e9560"];
+  product [label="product.product\nVariant resolution", fillcolor="#edf7ef", color="#4e9560"];
+  order [label="sale.order\nstate, date_order, amount_total\ncurrency_id, company_id, partner_id", fillcolor="#edf7ef", color="#4e9560"];
+  line [label="sale.order.line\nproduct_id, product_uom_qty\nproduct_uom_id, display_type, taxes", fillcolor="#edf7ef", color="#4e9560"];
+  template [label="product.template\nuom_id / variant parent", fillcolor="#edf7ef", color="#4e9560"];
+  uom [label="uom.uom\nOdoo quantity conversion", fillcolor="#f3f6fa"];
+  currency [label="res.currency\nAmounts stay grouped", fillcolor="#f3f6fa"];
+  taxes [label="account.tax\nNative order-line pricing", fillcolor="#f3f6fa"];
+  tools [label="SalesTools\nBounded domains and pagination\nread under the caller environment", fillcolor="#e8f1fb", color="#3979b7"];
+  actions [label="QuotationActions\nNative order / line ORM operations\nwrite only after confirmed preview", fillcolor="#fff3df", color="#cf8200"];
+  results [label="Formatted response\nperiod, state, currency, records\nlinks / converted quantities", fillcolor="#f3f6fa"];
+  guard [shape=note, label="No sudo() or raw SQL for business records.\nReport value is tax-included confirmed order total,\nnot invoiced revenue or payments.", fillcolor="#fff8e8", color="#cf8200", fontsize=9];
+
+  requester -> tools [label="request-scoped ORM"];
+  requester -> actions [label="authorized user context"];
+  tools -> order [label="confirmed / draft / sent domains"];
+  tools -> partner [label="bounded name search"];
+  tools -> product [label="bounded name search"];
+  order -> partner [label="many to one"];
+  order -> currency [label="many to one"];
+  order -> line [label="one to many"];
+  line -> product [label="many to one"];
+  product -> template [label="delegated template"];
+  template -> uom [label="base unit"];
+  line -> taxes [label="tax_ids / totals"];
+  tools -> uom [label="convert quantity before ranking"];
+  tools -> results [label="authorized read + aggregate"];
+  actions -> partner [label="resolve and revalidate"];
+  actions -> product [label="resolve and revalidate"];
+  actions -> order [label="create draft or update draft"];
+  actions -> results [label="actual saved quotation"];
+  guard -> tools [style=invis];
+}

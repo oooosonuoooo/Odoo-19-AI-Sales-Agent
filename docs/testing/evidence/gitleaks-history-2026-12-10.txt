@@ -1,0 +1,12 @@
+# Committed Git history secret scan — T-017
+
+Timestamp: 2026-12-10T11:27:03+05:30
+Tool: `/usr/bin/gitleaks`; `gitleaks version` reports `version is set by build process` (the binary does not expose a semantic version).
+
+Scope: `gitleaks git --all` scanned all Git history reachable from the current local refs. `git rev-list --all --count` reported 10 commits. HEAD: `90d94a1802b6c4d41b36fdbed4030014f17ffa19`. Local refs:
+- `* main`
+- `remotes/origin/main`
+
+Result: exit 0, zero findings. The JSON report was parsed in memory and only rule, path, line, and commit metadata would have been emitted; no report `Secret` fields were printed or persisted. The scan covered committed history only; unignored current working-tree files are covered separately by `docs/testing/evidence/gitleaks-final-2026-12-10.txt`.
+
+No Git history was rewritten, no credentials were changed, and no push or release was performed.

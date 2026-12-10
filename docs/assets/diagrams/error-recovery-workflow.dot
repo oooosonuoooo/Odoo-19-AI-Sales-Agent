@@ -1,0 +1,49 @@
+digraph ErrorRecovery {
+  graph [rankdir=TB, bgcolor="#ffffff", pad="0.28", nodesep="0.24", ranksep="0.37", splines=ortho,
+    fontname="DejaVu Sans", fontsize=21, fontcolor="#14243a", labelloc=t,
+    label="Error Handling and Safe Recovery\nDeveloped by Tuhin Das | Fail closed; no silent fallback | 2026-12-09"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9,
+    color="#bdcbd9", penwidth=1.1, fontcolor="#203147", margin="0.12,0.08"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#60758a", fontcolor="#40566c", arrowsize=0.65];
+
+  start [label="Authenticated request", fillcolor="#e8f1fb", color="#3979b7"];
+  input [shape=diamond, label="Text, size, ID and\nrate limits valid?", fillcolor="#e8f1fb", color="#3979b7"];
+  inputerr [label="Return bounded validation error\nNo tool dispatch", fillcolor="#fceaea", color="#b83232"];
+  injection [shape=diamond, label="Injection heuristic\nmatched?", fillcolor="#fff3df", color="#cf8200"];
+  injectionerr [label="Write security alert; original text withheld\nNo business tool selected", fillcolor="#fff3df", color="#cf8200"];
+  auth [shape=diamond, label="Runtime enabled\nand user authorized?", fillcolor="#e8f1fb", color="#3979b7"];
+  autherr [label="Return RUNTIME_DISABLED error\nNo model/provider fallback; no write", fillcolor="#fceaea", color="#b83232"];
+  worker [label="Worker validates HMAC, nonce, request size,\nrate/concurrency and timeout", fillcolor="#f4eefd", color="#7f5cc2"];
+  provider [shape=diamond, label="Auth / quota / model / CLI\nresponse available?", fillcolor="#f4eefd", color="#7f5cc2"];
+  providererr [label="Return explicit auth, quota, timeout,\nmalformed JSON or unavailable error\nDo not retry around quota limits", fillcolor="#fceaea", color="#b83232"];
+  output [shape=diamond, label="Structured output allowed\nand matches local intent/tool?", fillcolor="#e8f1fb", color="#3979b7"];
+  outputerr [label="Reject mismatch / unknown tool\nNo business dispatch", fillcolor="#fceaea", color="#b83232"];
+  access [shape=diamond, label="ORM access and company\nchecks succeed?", fillcolor="#edf7ef", color="#4e9560"];
+  accesserr [label="Return generic non-disclosing error\nNo privilege elevation", fillcolor="#fceaea", color="#b83232"];
+  action [shape=diamond, label="Write action and stored preview\nstill valid?", fillcolor="#fff3df", color="#cf8200"];
+  actionerr [label="Reject stale/replayed token\nrollback savepoint + audit failure\nAsk for a new preview", fillcolor="#fceaea", color="#b83232"];
+  success [label="Return actual authorized result\nor exact preview controls", fillcolor="#edf7ef", color="#4e9560"];
+  state [label="No business fallback or silent success\nQuota was observed exhausted on 2026-12-09;\nsource defaults remain fail-closed", shape=note, fillcolor="#fff8e8", color="#cf8200", fontsize=9];
+
+  start -> input;
+  input -> inputerr [label="no"];
+  input -> injection [label="yes"];
+  injection -> injectionerr [label="yes"];
+  injection -> auth [label="no"];
+  injectionerr -> auth [label="safe out-of-scope route"];
+  auth -> autherr [label="no"];
+  auth -> worker [label="yes"];
+  worker -> provider;
+  provider -> providererr [label="no"];
+  provider -> output [label="yes"];
+  output -> outputerr [label="no"];
+  output -> access [label="yes"];
+  access -> accesserr [label="no"];
+  access -> action [label="yes, write request"];
+  access -> success [label="yes, read / knowledge"];
+  action -> actionerr [label="no"];
+  action -> success [label="yes"];
+  providererr -> state [style=dashed];
+  autherr -> state [style=dashed];
+  success -> state [style=invis];
+}

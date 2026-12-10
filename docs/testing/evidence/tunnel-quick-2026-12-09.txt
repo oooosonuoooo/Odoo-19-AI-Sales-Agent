@@ -13,3 +13,10 @@ T-009 evidence — Cloudflare Quick Tunnel (devin-cli-01, 2026-12-09 ~21:50 IST)
     /web/health -> HTTP 200 {"status": "pass"}
     /web/login  -> HTTP 200 <title>Odoo</title>
 - NOTE: tunnel URL is ephemeral; AI-chat E2E through tunnel pending T-005/T-006.
+
+CORRECTION (22:58 IST): `--allowed-mail` IS supported by cloudflared 2026.12.0
+for protected Quick Tunnels (my earlier OPTIONS read was truncated). Commit
+2abd53b restored it; live tunnel now email-gated:
+  (ephemeral URL omitted from the committed record)
+  /web/health -> HTTP 302 -> login.trycloudflare.com OTP authorize
+  (verified curl -I, cf-ray present; authorized account omitted). The temporary endpoint is not a current deployment; the tunnel is stopped.

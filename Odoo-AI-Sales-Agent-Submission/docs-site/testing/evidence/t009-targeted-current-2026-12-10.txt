@@ -1,0 +1,18 @@
+
+Current focused T-009 launcher/worker rerun
+Timestamp: 2026-12-10 11:28:11 IST
+Command: python3 -m pytest -q tests/test_runtime_launch_security.py tests/test_antigravity_worker.py
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/sonu/Projects/Odoo-19-AI-Sales-Agent
+configfile: pytest.ini
+plugins: anyio-4.15.1, Faker-40.54.0, typeguard-4.6.0, platformdirs-4.14.5
+collected 12 items
+
+tests/test_runtime_launch_security.py ....                               [ 33%]
+tests/test_antigravity_worker.py ........                                [100%]
+
+============================== 12 passed in 6.66s ==============================
+Command: bash -n deployment/scripts/start.sh deployment/scripts/tunnel-start.sh
+Command: git diff --check
+No worker, tunnel, inference, or network probe was started.

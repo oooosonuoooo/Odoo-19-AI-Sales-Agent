@@ -1,0 +1,15 @@
+T-008 browser recheck attempt
+Date: 2026-12-09, approximately 22:53 IST
+Target: task-only Odoo page at http://127.0.0.1:8069/odoo/action-363?debug=assets
+
+The Chrome DevTools MCP new-page navigation timed out after 20 seconds. A
+follow-up page-list query filtered internally for the Odoo task URL and found no
+matching task page. No unrelated tab metadata or contents were returned or used.
+The CUA browser inventory previously exposed the MCP Apps and in-app browser,
+but no Chrome profile. Therefore T-008 could not recapture the UI after the
+latest JavaScript fixes.
+
+The earlier T-006 desktop and 390px mobile screenshots remain valid evidence
+that the base OWL chat interface renders in the fail-closed runtime-disabled
+state. They predate the later citation URL, RPC error, and update-label fixes.
+No live AI call or business write was made in this browser recheck.

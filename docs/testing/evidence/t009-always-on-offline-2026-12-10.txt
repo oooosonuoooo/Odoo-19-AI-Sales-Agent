@@ -1,0 +1,27 @@
+T-009 supplemental always-on startup verification
+Timestamp: 2026-12-10 11:58:18 IST
+Agent: codex-root-alwayson-20261210
+
+Offline targeted command:
+  python3 -m pytest -q tests/test_runtime_launch_security.py tests/test_antigravity_worker.py
+Result: exit 0; 13 passed in 5.97s.
+Coverage includes worker-only launch after a stale Unix socket, a fake worker
+returning HTTP /health success, and assertions that neither the Compose/Docker
+command nor the full Odoo healthcheck is invoked in worker-only mode.
+
+Static checks:
+  bash -n deployment/scripts/start.sh deployment/scripts/tunnel-start.sh
+  git diff --check -- deployment/scripts/start.sh deployment/systemd tests/test_runtime_launch_security.py
+  systemd-analyze verify deployment/systemd/antigravity-worker.service
+Result: all passed.
+
+Read-only availability observation:
+  GET http://127.0.0.1:8069/web/health -> HTTP 200.
+  Odoo and PostgreSQL containers were running with restart=unless-stopped;
+  restart counts were app=2 and db=0. Docker was enabled at system startup.
+
+Runtime boundary at observation time:
+  No Antigravity worker process was running and its Unix socket was not
+  accepting connections. The systemd worker unit was not installed or enabled.
+  No Cloudflare tunnel or model inference was started. The quota command did
+  not provide a confirmed available/reset value, so quota reset remains unknown.

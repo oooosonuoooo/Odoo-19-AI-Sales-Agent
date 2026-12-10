@@ -1,0 +1,25 @@
+Post-install fixture seed repeatability check
+Date: 2026-12-09, approximately 23:05 IST
+Database: existing dedicated fictional demo database odoo19_ai_sales_demo.
+Command: docker compose run --rm --no-deps with demo/ mounted read-only, running
+  odoo shell -d odoo19_ai_sales_demo < demo/seed_demo.py
+The command was executed twice in sequence. It did not call Antigravity.
+
+Both runs exited 0, returned status=seeded, and produced identical fixture counts:
+- companies: 2
+- sales_users: 2
+- customers: 20
+- product_templates: 30
+- product_variants: 31
+- confirmed_orders: 100
+- draft_quotations: 30
+- sent_quotations: 5
+- cancelled_quotations: 5
+
+The complete JSON results (including expected fixture metrics) were equal across
+both runs. The script conditionally assigns the standalone AI group after addon
+installation. A subsequent read-only SalesTools verifier asserted the AI group
+and company membership for the East salesperson, then stopped at the pending
+quotation total because the shared database contains an additional draft from
+the separate quotation E2E test (see salestools-fixture-post-e2e evidence).
+That mismatch is tracked separately and is not reported as a seeding failure.

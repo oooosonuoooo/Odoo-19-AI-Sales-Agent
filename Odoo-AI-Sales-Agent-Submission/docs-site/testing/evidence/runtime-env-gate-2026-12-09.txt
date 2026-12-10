@@ -1,0 +1,24 @@
+Odoo runtime configuration preflight
+====================================
+
+Timestamp: 2026-12-09 21:07 IST
+Method: inspected only the presence/boolean state of selected environment
+settings inside the running Odoo container. No secret values were printed.
+
+Observed state:
+- Antigravity runtime enabled: false.
+- Exactly one allowed Odoo user configured: false.
+- Separate action-token secret present with at least 32 characters: false.
+- Worker shared secret present: true.
+- Host `.env` permissions: mode 0600; `.env` is gitignored.
+
+Assessment:
+- The Antigravity runtime fails closed while entitlement remains unverified.
+- Quotation preview/confirmation is disabled because Odoo does not currently
+  receive the separate AI_ACTION_TOKEN_SECRET.
+- `compose.yaml` currently forwards the worker secret only, and
+  `scripts/init_env.py` does not yet generate the separate action-token secret.
+  The Compose/environment owner was notified. The safe enable defaults should
+  remain disabled and the allowed-user list empty until entitlement is verified.
+
+No service was restarted or configuration changed during this read-only check.

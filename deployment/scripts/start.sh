@@ -3,6 +3,13 @@ set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$PROJECT_ROOT"
+WORKER_ONLY=false
+if [[ "${1:-}" == "--worker-only" ]]; then
+  WORKER_ONLY=true
+elif [[ $# -gt 0 ]]; then
+  echo "Usage: $0 [--worker-only]" >&2
+  exit 2
+fi
 
 python3 "$PROJECT_ROOT/scripts/init_env.py"
 
@@ -10,6 +17,8 @@ mkdir -p "$PROJECT_ROOT/runtime/logs" "$PROJECT_ROOT/deployment/state"
 
 # Start isolated Antigravity CLI runtime worker if not already running
 WORKER_PID_FILE="$PROJECT_ROOT/deployment/state/antigravity_worker.pid"
+WORKER_SOCKET="$PROJECT_ROOT/runtime/sockets/antigravity.sock"
+WORKER_STARTED=false
 if [[ -f "$WORKER_PID_FILE" ]] && kill -0 "$(cat "$WORKER_PID_FILE")" 2>/dev/null; then
   echo "Antigravity worker already running (PID $(cat "$WORKER_PID_FILE"))."
 else
@@ -84,18 +93,77 @@ os.execve(
 )
 PY
   echo $! > "$WORKER_PID_FILE"
+  WORKER_STARTED=true
   echo "Started Antigravity worker (PID $(cat "$WORKER_PID_FILE"))."
 fi
 
-# Wait briefly for Unix socket readiness
+# Wait for a successful health response; a stale socket file alone is not ready.
+WORKER_READY=false
 for _ in $(seq 1 20); do
-  if [[ -S "$PROJECT_ROOT/runtime/sockets/antigravity.sock" ]]; then
+  if python3 -c '
+import json, socket, sys
+s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+s.settimeout(1)
+try:
+    s.connect(sys.argv[1])
+    s.sendall(b"GET /health HTTP/1.0\r\nHost: localhost\r\n\r\n")
+    response = b""
+    while True:
+        chunk = s.recv(4096)
+        if not chunk: break
+        response += chunk
+    body = json.loads(response.split(b"\r\n\r\n", 1)[1].decode("utf-8"))
+    sys.exit(0 if body.get("ok") is True else 1)
+except Exception:
+    sys.exit(1)
+finally:
+    s.close()
+' "$WORKER_SOCKET" >/dev/null 2>&1
+  then
+    WORKER_READY=true
+    break
+  fi
+  if [[ -f "$WORKER_PID_FILE" ]] && ! kill -0 "$(cat "$WORKER_PID_FILE")" 2>/dev/null; then
     break
   fi
   sleep 0.5
 done
+if [[ "$WORKER_READY" != true ]]; then
+  if [[ "$WORKER_STARTED" == true && -f "$WORKER_PID_FILE" ]]; then
+    FAILED_WORKER_PID="$(cat "$WORKER_PID_FILE")"
+    if [[ "$FAILED_WORKER_PID" =~ ^[0-9]+$ ]] && kill -0 "$FAILED_WORKER_PID" 2>/dev/null; then
+      if python3 - "$FAILED_WORKER_PID" <<'PY'
+from pathlib import Path
+import sys
+
+try:
+    args = Path(f"/proc/{sys.argv[1]}/cmdline").read_bytes().split(b"\0")
+except OSError:
+    raise SystemExit(1)
+raise SystemExit(0 if b"runtime.antigravity_worker.server" in args else 1)
+PY
+      then
+        kill "$FAILED_WORKER_PID" 2>/dev/null || true
+      fi
+    fi
+    rm -f "$WORKER_PID_FILE"
+  fi
+  echo "ERROR: Antigravity worker did not create its socket; see runtime/logs/antigravity_worker.log" >&2
+  exit 1
+fi
 
 # Start PostgreSQL 18 + Odoo 19 containers
-docker compose up -d
-echo "Started Docker stack (db + odoo19)."
-"$PROJECT_ROOT/deployment/scripts/healthcheck.sh" || true
+if [[ "$WORKER_ONLY" != true ]]; then
+  docker compose up -d
+  echo "Started Docker stack (db + odoo19)."
+fi
+if [[ "$WORKER_ONLY" == true ]]; then
+  # Worker supervision must not depend on Compose or Odoo startup ordering.
+  # The readiness loop above already received a successful worker /health response.
+  echo "Antigravity worker ready (worker-only mode)."
+else
+  if ! "$PROJECT_ROOT/deployment/scripts/healthcheck.sh"; then
+    echo "ERROR: startup health check failed; inspect worker and Odoo logs." >&2
+    exit 1
+  fi
+fi

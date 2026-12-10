@@ -1,0 +1,17 @@
+Current host unit-suite run
+Date: 2026-12-09
+Run time: 2026-12-09 23:29 IST (Asia/Kolkata)
+Command: `bash scripts/run_unit_tests.sh`
+Checkout: `main` at HEAD `9b8cf3a`; shared working tree contained uncommitted and untracked project changes.
+Environment: Linux host, Python 3.14.10, pytest 9.1.1.
+
+Results:
+- Root pytest suite: 36 passed in 1.64 seconds.
+- Root RAG pytest suite: 8 passed in 1.16 seconds.
+- Add-on RAG unittest suite: 11 passed in 0.104 seconds.
+- Total: 55 tests passed; no failures or errors.
+
+Scope limits:
+- This command ran host unit tests only. It did not run Odoo TransactionCase/HttpCase, the graphical acceptance flows, Cloudflare remote access, or Antigravity inference.
+- Worker subprocess behaviors in the host suite are unit-tested with controlled subprocess stubs; no live model request was made.
+- The shared checkout had active parallel work, so this result applies to the source snapshot available at the time of this command and is not a release build verification.

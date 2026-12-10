@@ -1,0 +1,11 @@
+GitHub repository privacy check
+Date: 2026-12-09, approximately 23:01 IST
+Command: gh repo view oooosonuoooo/Odoo-19-AI-Sales-Agent --json url,isPrivate,pushedAt
+
+Observed output:
+{"isPrivate":true,"pushedAt":"2026-12-09T17:02:35Z","url":"https://github.com/oooosonuoooo/Odoo-19-AI-Sales-Agent"}
+
+The local branch was main at HEAD 9b8cf3a, matching origin/main in the local
+checkout at the time of inspection. The checkout still contained uncommitted
+source and documentation work; this check does not claim those changes are pushed
+or that a GitHub release exists.

@@ -1,0 +1,7 @@
+Module archive verification snapshot
+Timestamp IST: 2026-12-10T00:18:13+05:30
+Artifact: Odoo-AI-Sales-Agent-Submission/18-ai_sales_agent.zip
+Entries: 43; bytes: 86732
+SHA-256: 22d16f37012c9173cc17f5a1eb78e17f9189fa2744a9e2ea4cc9cdd49ede322b
+Checks: ZIP central-directory CRC test passed; root entry ai_sales_agent/__manifest__.py present.
+Scope: Archive structure and checksum only. The archive was not installed in Odoo in this verification. Recompute checksum and rebuild after any later module source change.

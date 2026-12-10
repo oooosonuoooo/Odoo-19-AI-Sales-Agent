@@ -1,0 +1,7 @@
+Final module archive snapshot
+Timestamp IST: 2026-12-10T00:41:00+05:30
+Artifact: Odoo-AI-Sales-Agent-Submission/18-ai_sales_agent.zip
+Entries: 43; bytes: 87052
+SHA-256: acd24297f9fc8847c1bb1c74e2c5bfc86f0fc1741b0f247b52f11dfbf37ba19e
+Checks: archive CRC pass; expected ai_sales_agent/__manifest__.py present at archive root; every archived module file matches current addons/ai_sales_agent source byte-for-byte.
+Scope: Not installed in Odoo. Rebuild and rehash after any future source edit.

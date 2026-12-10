@@ -1,0 +1,22 @@
+[Unit]
+Description=Odoo AI Sales Agent Antigravity worker
+After=default.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=forking
+WorkingDirectory=/home/sonu/Projects/Odoo-19-AI-Sales-Agent
+Environment=PATH=/home/sonu/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=XDG_RUNTIME_DIR=%t
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=%t/bus
+PIDFile=/home/sonu/Projects/Odoo-19-AI-Sales-Agent/deployment/state/antigravity_worker.pid
+ExecStart=/home/sonu/Projects/Odoo-19-AI-Sales-Agent/deployment/scripts/start.sh --worker-only
+Restart=always
+RestartSec=8s
+TimeoutStartSec=120s
+TimeoutStopSec=20s
+KillMode=control-group
+UMask=0077
+
+[Install]
+WantedBy=default.target

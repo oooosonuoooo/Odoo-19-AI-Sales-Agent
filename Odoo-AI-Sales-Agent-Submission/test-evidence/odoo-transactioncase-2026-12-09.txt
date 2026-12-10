@@ -1,0 +1,58 @@
+Odoo 19 addon TransactionCase verification
+Date: 2026-12-09
+Run: isolated one-off Odoo container; existing demo database and Chrome were not used.
+Database: codex_ai_sales_security_test_20261209b (fictional test database)
+Odoo image reported by the runner: 19.0-20261203
+Checkout HEAD: 531140b; addon and test sources were shared-worktree files at run time.
+
+Command:
+docker compose run --rm -T --no-deps --entrypoint odoo odoo \
+  -d codex_ai_sales_security_test_20261209b --stop-after-init --workers=0 \
+  --test-enable --test-tags /ai_sales_agent -u ai_sales_agent
+
+The first run log is at /tmp/codex_ai_sales_security_test_20261209b.log. It
+reported 10 post-tests, 0 failed, 0 errors (2026-12-09 17:28:50Z to 17:31:20Z).
+
+After adding cross-company coverage, the expanded suite was rerun with the same
+command and database. Output: /tmp/codex_ai_sales_security_test_multicompany_20261209.log.
+Execution window in the Odoo UTC log: 2026-12-09 17:40:27Z to 17:40:50Z.
+Result: exit code 0; Odoo reported 11 post-tests, 0 failed, 0 errors.
+
+The suite executed TestAiSalesSecurity and TestAiSalesUpdateSecurity, covering
+assistant group privilege separation; confirmation/replay and tamper protection;
+quotation update preview/confirmation; stale draft rejection; lock-unavailable
+fail-closed cases; and cross-company boundaries for native sale.order access,
+SalesTools pending-quotation results, and assistant sessions. The latest full
+test trace is in the captured local log; this evidence records the Odoo result
+summary.
+
+Note: after the first test run, a one-off container health-check request raced
+with shutdown and logged a cursor-closed 500 after the completed test summary.
+The expanded rerun completed its 11-test summary with exit 0, and subsequent
+health requests to the live demo service returned HTTP 200. A prior attempt
+using `docker compose exec` inside the live app container was stopped by its
+occupied 8069 port and is not counted as a test run.
+
+Limitations: these TransactionCases do not prove the ten complete graphical
+flows, live Antigravity inference, a true concurrent two-transaction race, or
+remote Cloudflare AI behavior. Antigravity weekly quota exhaustion is recorded
+separately in antigravity-quota-exhaustion-2026-12-09.txt.
+
+Additional rerun after the privacy-masked model-proposal changes:
+- Started 2026-12-09 23:48:57 IST; finished 23:49:57 IST.
+- Re-ran the command above against the same disposable database and current shared source.
+- Odoo 19 reported 11 post-tests, 0 failed, 0 errors; the command exited 0.
+- The updated test exercises a mocked Antigravity response with opaque customer/product aliases. No live inference or business write was performed.
+- A post-test shutdown health check logged one 500 for a missing demo database on the disposable server, followed by a 200 response from the running demo service; the completed TransactionCase result preceded both probes.
+
+Final rerun after the prompt-boundary and implemented-tool allowlist updates:
+- Started 2026-12-09 23:56:19 IST; Odoo reported the completed test summary at 23:57:15 IST; the command exited 0.
+- Odoo 19 reported 11 post-tests, 0 failed, 0 errors against the same disposable database.
+- The test-only capture adapter received masked natural language with quantity and aliases, and the test verified that the proposed selectors were mapped locally.
+- As in the prior isolated run, a shutdown health probe briefly returned 500 for a missing demo database after the test summary; subsequent probes of the live demo service returned HTTP 200. No live service restart or business-data write was requested by this test command.
+
+Latest rerun after adding a mocked end-to-end ChatService route-selection case:
+- Re-ran the command above against the disposable database and current shared source.
+- Odoo 19 reported 12 post-tests, 0 failed, 0 errors; the command exited 0.
+- The new case confirms an unparsed natural-language paraphrase reaches the mocked provider and the validated provider-selected sales-report tool is dispatched through ChatService. Its fictional user has an explicit Sales role, so the test exercises the intended ACL rather than bypassing it.
+- No live Antigravity inference or real business data was used. The isolated database contains fictional test fixtures only.

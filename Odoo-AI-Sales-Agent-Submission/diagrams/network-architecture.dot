@@ -1,0 +1,48 @@
+digraph NetworkArchitecture {
+  graph [rankdir=LR, bgcolor="#FFFFFF", pad="0.35", nodesep="0.5", ranksep="0.8",
+    splines=ortho, fontname="DejaVu Sans", fontsize=19,
+    label="Odoo AI Sales Agent | Network Architecture\nDeveloped by Tuhin Das | Source-based view, 2026-12-09",
+    labelloc=t, labeljust=l, compound=true];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11,
+    color="#9FB3C8", fillcolor="#F3F7FB", fontcolor="#102A43", margin="0.18,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#52667A", fontcolor="#334E68", arrowsize=0.72];
+
+  subgraph cluster_public {
+    label="Public network"; color="#2F80ED"; style="rounded"; fontcolor="#102A43";
+    browser [label="Reviewer browser\nHTTPS", fillcolor="#DCEEFF", color="#2F80ED"];
+    cf [label="Cloudflare Access + edge\nemail OTP / allowed-mail", fillcolor="#FFF4D6", color="#C77D11"];
+    browser -> cf [label="HTTPS"];
+  }
+  subgraph cluster_host {
+    label="Developer host"; color="#52667A"; style="rounded"; fontcolor="#102A43";
+    tunnel [label="cloudflared\noutbound tunnel; localhost origin", fillcolor="#DCEEFF", color="#2F80ED"];
+    subgraph cluster_loopback {
+      label="Host loopback listeners only"; color="#C77D11"; style="rounded,dashed"; fontcolor="#88580A";
+      web [label="Odoo HTTP\n127.0.0.1:8069", fillcolor="#DCEEFF", color="#2F80ED"];
+      pg_host [label="PostgreSQL port mapping\n127.0.0.1:5439", fillcolor="#E8EEF4", color="#52667A"];
+    }
+    subgraph cluster_docker {
+      label="Docker bridge: odoo_internal"; color="#2F80ED"; style="rounded"; fontcolor="#102A43";
+      odoo [label="Odoo container\n:8069", fillcolor="#DCEEFF", color="#2F80ED"];
+      db [label="PostgreSQL container\ndb:5432", shape=cylinder, fillcolor="#E8EEF4", color="#52667A"];
+      odoo -> db [label="internal database traffic"];
+    }
+    subgraph cluster_socket {
+      label="Local IPC; not a TCP listener"; color="#7656A8"; style="rounded,dashed"; fontcolor="#4B367C";
+      sock [label="Unix socket\nHMAC + ACL", fillcolor="#F1EAFE", color="#7656A8"];
+      worker [label="Host worker\nBubblewrap → agy", fillcolor="#F1EAFE", color="#7656A8"];
+      sock -> worker [label="HTTP over AF_UNIX"];
+    }
+    dbus [label="Host session D-Bus\nvisible to sandbox for keyring auth", fillcolor="#FFF4D6", color="#C77D11"];
+    ai [label="Google AI service\nmodel traffic from agy", fillcolor="#F1EAFE", color="#7656A8"];
+    tunnel -> web [label="127.0.0.1:8069"];
+    web -> odoo [label="published loopback port"];
+    odoo -> sock [label="mounted socket path"];
+    worker -> ai [label="outbound model request"];
+    dbus -> worker [style=dashed, label="session authentication boundary"];
+  }
+  cf -> tunnel [label="Cloudflare Tunnel\n(outbound connection)"];
+  note [shape=note, label="No public listener is configured for PostgreSQL or the worker socket.\nBubblewrap does not use --unshare-net in the current runner, so model-service egress is not network-isolated.",
+    fillcolor="#FFF9E8", color="#C77D11", fontsize=10];
+  {rank=same; note; browser;}
+}

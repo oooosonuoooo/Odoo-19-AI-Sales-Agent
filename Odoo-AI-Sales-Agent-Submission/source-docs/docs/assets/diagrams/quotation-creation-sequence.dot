@@ -1,0 +1,35 @@
+digraph QuotationCreation {
+  graph [rankdir=TB, bgcolor="#ffffff", pad="0.28", nodesep="0.23", ranksep="0.36", splines=ortho,
+    fontname="DejaVu Sans", fontsize=21, fontcolor="#14243a", labelloc=t,
+    label="Quotation Creation from Request to Draft Record\nDeveloped by Tuhin Das | Explicit confirmation required | 2026-12-09"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9,
+    color="#bdcbd9", penwidth=1.1, fontcolor="#203147", margin="0.12,0.08"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#60758a", fontcolor="#40566c", arrowsize=0.65];
+
+  request [label="User asks for quotation\ncustomer + product + quantity", fillcolor="#e8f1fb", color="#3979b7"];
+  route [label="Validate message and classify locally\nkeep names / quantities in Odoo", fillcolor="#f3f6fa"];
+  gate [shape=diamond, label="Authorized runtime\navailable?", fillcolor="#fff3df", color="#cf8200"];
+  failure [label="Clear disabled / quota / worker error\nNo business record change", fillcolor="#fceaea", color="#b83232"];
+  verify [label="Antigravity validates expected intent/tool\nOdoo dispatches local arguments", fillcolor="#f4eefd", color="#7f5cc2"];
+  resolve [label="QuotationActions.prepare_create()\nresolve customer and one sellable product\ncheck company and quantity bounds", fillcolor="#edf7ef", color="#4e9560"];
+  ambiguity [shape=diamond, label="Unique permitted\ncustomer and product?", fillcolor="#e8f1fb", color="#3979b7"];
+  clarify [label="Ask user to clarify / correct\nDo not make a quotation", fillcolor="#fff3df", color="#cf8200"];
+  preview [label="Build unsaved order with native Odoo logic\n_compute_amounts() supplies price / tax / total", fillcolor="#edf7ef", color="#4e9560"];
+  action [label="Persist pending action only\nuser + company + session binding\npayload / preview hashes + expiry + idempotency", fillcolor="#fff3df", color="#cf8200"];
+  userreview [label="Show exact customer, line, UoM,\nunit price, taxes, currency and total", fillcolor="#e8f1fb", color="#3979b7"];
+  decision [shape=diamond, label="User confirms\nthis preview?", fillcolor="#fff3df", color="#cf8200"];
+  cancel [label="Cancel / expire\nNo sale.order created", fillcolor="#fceaea", color="#b83232"];
+  create [label="Revalidate stored preview and permissions\ncreate draft sale.order using ORM transaction", fillcolor="#edf7ef", color="#4e9560"];
+  done [label="Return actual draft reference + link\nQuotation remains unconfirmed", fillcolor="#e8f1fb", color="#3979b7"];
+
+  request -> route -> gate;
+  gate -> failure [label="no"];
+  gate -> verify [label="yes"];
+  verify -> resolve -> ambiguity;
+  ambiguity -> clarify [label="no / ambiguous"];
+  ambiguity -> preview [label="yes"];
+  preview -> action -> userreview -> decision;
+  decision -> cancel [label="no"];
+  decision -> create [label="yes"];
+  create -> done;
+}

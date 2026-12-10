@@ -1,0 +1,20 @@
+Generated PDF verification (10 Dec 2026)
+Source command: python3 scripts/build_submission_pdfs.py (exit 0)
+01-Executive-Summary.pdf: 4 pages; 28190 bytes
+02-BRD.pdf: 5 pages; 30347 bytes
+03-FRD.pdf: 5 pages; 29047 bytes
+04-System-Architecture.pdf: 7 pages; 183148 bytes
+05-Technical-Design.pdf: 4 pages; 31010 bytes
+06-Installation-Guide.pdf: 4 pages; 32323 bytes
+07-User-Manual.pdf: 4 pages; 26423 bytes
+08-Developer-Manual.pdf: 4 pages; 29468 bytes
+09-AI-Agent-and-RAG.pdf: 6 pages; 35852 bytes
+10-Security-Documentation.pdf: 7 pages; 50595 bytes
+11-Test-Report.pdf: 27 pages; 133793 bytes
+12-Deployment-Guide.pdf: 4 pages; 26670 bytes
+13-Development-Time.pdf: 3 pages; 26805 bytes
+14-Known-Limitations.pdf: 4 pages; 26634 bytes
+15-Technical-Defence-Guide.pdf: 13 pages; 70130 bytes
+16-Project-Presentation.pdf: 15 pages; 599571 bytes
+21-Submission-Checklist.pdf: 7 pages; 40544 bytes
+22-Project-Access-Information.pdf: 3 pages; 26258 bytes

@@ -1,0 +1,18 @@
+Current T-009 source recheck (follow-up to stale earlier note)
+Date: 2026-12-10
+Source snapshot: working tree at HEAD 90d94a1, with current runtime/antigravity_worker/runner.py and tests/test_antigravity_worker.py changes.
+
+Confirmed in current source:
+- The runner requires executable Bubblewrap and fails closed if it is unavailable.
+- The child receives a cleared environment with explicit PATH, HOME, XDG_RUNTIME_DIR and DBUS_SESSION_BUS_ADDRESS values.
+- The authorized session bus socket is path-validated and mounted read-only.
+- PID, IPC and UTS namespaces are configured; the worker HMAC secret and Odoo/database credentials are not added to the child environment.
+- Current targeted offline tests report 13 passed for tests/test_runtime_launch_security.py and tests/test_antigravity_worker.py (5 launcher + 8 worker). A separate full host/RAG suite reports 62 passed; 8 worker cases overlap, so the total is not 75 unique tests. See t009-targeted-rerun-2026-12-10.txt and unit-suite-current-after-security-2026-12-10.txt.
+
+Open security acceptance gates:
+- No network namespace or egress allowlist is configured. A previously recorded synthetic Bubblewrap probe reached host Odoo at 127.0.0.1:8069. The owner authorized outbound and host-loopback access, but the original requirement still prohibits direct AI access to the database; database reachability/authentication from this sandbox is not demonstrated as blocked.
+- The mounted D-Bus socket's effective Secret Service/keyring access is not independently scoped or tested.
+- Existing isolated Antigravity home contents, including provider configuration and conversation state, have not been reviewed for credentials.
+- No worker, tunnel, live inference, or new network probe was started during this review.
+
+Disposition: security acceptance remains FAIL/open. Keep the worker and tunnel stopped until an independent reviewer proves the database and keyring boundaries while preserving the authorized provider connection. The older file t009-security-review-current-2026-12-10.txt contains findings from before PID and D-Bus remediation and must not be used as the latest source snapshot.

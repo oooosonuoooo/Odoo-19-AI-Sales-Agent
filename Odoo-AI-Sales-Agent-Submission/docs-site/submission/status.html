@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <meta name="author" content="Tuhin Das">
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Client Submission Status - Odoo 19 AI Sales Agent</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <link href="../assets/site.css" rel="stylesheet">
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="../index.html">Odoo 19 AI Sales Agent</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href="../index.html" class="nav-link">Overview</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="executive-summary.html" class="nav-link">Executive Summary</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Requirements</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../requirements/business-requirements.html" class="dropdown-item">Business Requirements</a>
+</li>
+                                    
+<li>
+    <a href="../requirements/functional-requirements.html" class="dropdown-item">Functional Requirements</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Architecture</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../architecture/system-architecture.html" class="dropdown-item">System Architecture</a>
+</li>
+                                    
+<li>
+    <a href="../architecture/technical-design.html" class="dropdown-item">Technical Design</a>
+</li>
+                                    
+<li>
+    <a href="../data/database-and-orm.html" class="dropdown-item">Database and ORM</a>
+</li>
+                                    
+<li>
+    <a href="../api/tool-interface.html" class="dropdown-item">API and Tool Interface</a>
+</li>
+                                    
+<li>
+    <a href="../research/odoo19-compatibility-and-install.html" class="dropdown-item">Odoo 19 Compatibility Research</a>
+</li>
+                                    
+<li>
+    <a href="../research/sales-orm-contract.html" class="dropdown-item">Sales ORM Source Contract</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Product Guides</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../installation/installation-guide.html" class="dropdown-item">Installation and Configuration</a>
+</li>
+                                    
+<li>
+    <a href="../user-manual/end-user-manual.html" class="dropdown-item">End User Manual</a>
+</li>
+                                    
+<li>
+    <a href="../developer-manual/project-map.html" class="dropdown-item">Developer Manual</a>
+</li>
+                                    
+<li>
+    <a href="../developer_manual/technical-defence.html" class="dropdown-item">Technical Defence Guide</a>
+</li>
+                                    
+<li>
+    <a href="../ai/agent-workflow.html" class="dropdown-item">AI Agent Workflow</a>
+</li>
+                                    
+<li>
+    <a href="../ai/rag-architecture.html" class="dropdown-item">RAG and Knowledge</a>
+</li>
+                                    
+<li>
+    <a href="../research/antigravity-isolation-audit.html" class="dropdown-item">Antigravity Isolation Audit</a>
+</li>
+                                    
+<li>
+    <a href="../research/antigravity-odoo.html" class="dropdown-item">Antigravity Terms and Odoo Notes</a>
+</li>
+                                    
+<li>
+    <a href="../research/rag-design.html" class="dropdown-item">RAG Design Record</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Security</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../security/security-architecture.html" class="dropdown-item">Security Architecture</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Operations</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../testing/test-status.html" class="dropdown-item">Testing and Quality</a>
+</li>
+                                    
+<li>
+    <a href="../testing/acceptance-and-security-matrix.html" class="dropdown-item">Acceptance and Security Matrix</a>
+</li>
+                                    
+<li>
+    <a href="../deployment/cloudflare-deployment.html" class="dropdown-item">Cloudflare Deployment</a>
+</li>
+                                    
+<li>
+    <a href="../operations/troubleshooting.html" class="dropdown-item">Troubleshooting</a>
+</li>
+                                    
+<li>
+    <a href="../operations/development-time.html" class="dropdown-item">Development Time</a>
+</li>
+                                    
+<li>
+    <a href="../dependency-register.html" class="dropdown-item">Dependency Register</a>
+</li>
+                                    
+<li>
+    <a href="../limitations.html" class="dropdown-item">Limitations and Future Scope</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle active" aria-current="page" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Submission</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="checklist.html" class="dropdown-item">Submission Checklist</a>
+</li>
+                                    
+<li>
+    <a href="access-information.html" class="dropdown-item">Access Information</a>
+</li>
+                                    
+<li>
+    <a href="status.html" class="dropdown-item active" aria-current="page">Client Submission Status</a>
+</li>
+                                    
+<li>
+    <a href="client-submission-email-draft.html" class="dropdown-item">Unsent Client Email Draft</a>
+</li>
+                                    
+<li>
+    <a href="client-email-draft.html" class="dropdown-item">Superseded Email Draft</a>
+</li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown"  aria-expanded="false">Demonstration</a>
+                                <ul class="dropdown-menu">
+                                    
+<li>
+    <a href="../demo/demonstration-script.html" class="dropdown-item">Recording Script and Capture Plan</a>
+</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="access-information.html" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="client-submission-email-draft.html" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#client-submission-status" class="nav-link">Client Submission Status</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#current-deliverable-state" class="nav-link">Current deliverable state</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#required-before-final-handover" class="nav-link">Required before final handover</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#unsent-client-email" class="nav-link">Unsent client email</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="client-submission-status">Client Submission Status<a class="headerlink" href="#client-submission-status" title="Permanent link">&para;</a></h1>
+<p><strong>Snapshot:</strong> 10 December 2026, 12:25 IST. This is a working status report, not a completion certificate. The project is not ready for final acceptance because live AI, security, browser, tunnel, and release gates remain open.</p>
+<h2 id="current-deliverable-state">Current deliverable state<a class="headerlink" href="#current-deliverable-state" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Deliverable</th>
+<th>State at this snapshot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Private GitHub repository</td>
+<td>Verified private in the recorded check. Core source commit 90d94a1 is already on private main; the current docs, T-009 updates, and submission candidate are awaiting the final commit/push. No GitHub release was listed in the recorded release check.</td>
+</tr>
+<tr>
+<td>Odoo module</td>
+<td>Source is present. Owner-reported installation passed at 22:35 IST; the isolated fixture integration also installed the module in a fresh disposable database. The module ZIP is regenerated from current add-on files with CRC and byte-for-byte source checks by the packaging script; final package assembly is in progress.</td>
+</tr>
+<tr>
+<td>Odoo/PostgreSQL</td>
+<td>Odoo 19 and PostgreSQL 18 were healthy in the recorded checks. The 11-case TransactionCase run passed with 0 failures/errors and exit 0; Odoo also printed a count of 14, and that discrepancy is documented.</td>
+</tr>
+<tr>
+<td>Host tests</td>
+<td>Current full offline rerun: 62 passed (43 root, 8 root RAG, 11 add-on RAG), with 0 failures/errors. <a href="../testing/evidence/unit-suite-full-current-2026-12-10.txt">Evidence</a>. A separate 47-test selected host-only run is narrower. Neither establishes browser, remote, or live-AI acceptance.</td>
+</tr>
+<tr>
+<td>Model proposal</td>
+<td>Privacy-masked proposal route is implemented and offline-tested; Odoo validates schemas and resolves opaque aliases locally. No live Antigravity request or full browser chat was verified. <a href="../testing/evidence/model-proposal-verification-2026-12-09.txt">Evidence</a>.</td>
+</tr>
+<tr>
+<td>Antigravity</td>
+<td>A previous live request returned quota exhaustion at 0% weekly remaining, with reset after the assignment deadline. Runtime is disabled; the owner directed no more live calls. Live model interpretation remains unverified.</td>
+</tr>
+<tr>
+<td>Runtime worker and Cloudflare Tunnel</td>
+<td>Both remain stopped. The latest focused offline launcher/worker rerun passed 13 tests (5 launcher, 8 worker; 8 overlap with the 62-test suite), including worker-only health readiness without Compose or the Odoo health-check path. The systemd unit is not installed or enabled. <strong>Security FAIL remains; T-009-D2 is conditional:</strong> there is no network namespace or egress allowlist; a synthetic probe reached host Odoo at <code>127.0.0.1:8069</code>, and direct database access has not been proven blocked. The read-only session-bus mount is not method-filtered; Secret Service/keyring and isolated-home credential scope are unverified. Keep worker/tunnel stopped. <a href="../testing/evidence/t009-always-on-offline-2026-12-10.txt">Latest offline evidence</a>, <a href="../testing/evidence/t009-security-review-followup-2026-12-10.txt">security review</a>.</td>
+</tr>
+<tr>
+<td>Browser check</td>
+<td>The requested local assistant URL redirected to the Odoo login page with blank Email and Password fields. No credentials were entered; no authenticated UI or Sales flow was checked. <a href="../testing/evidence/browser-local-login-2026-12-10.txt">Evidence</a>.</td>
+</tr>
+<tr>
+<td>Documentation sources</td>
+<td>Test status, matrix, security and submission notes include the 62 full-suite count, latest 13 focused checks, failed ZIP-only installation evidence, and the one-shot empty browser inventory. MkDocs 1.6.1 strict build passed at 12:25 IST with 188 files; the 188-file site is synced in this package. <a href="../testing/evidence/mkdocs-strict-final-package-2026-12-10.txt">Build evidence</a>.</td>
+</tr>
+<tr>
+<td>PDFs and docs site</td>
+<td>Documentation PDFs 01–15 and 21–22 were rebuilt from corrected Markdown at 12:09–12:10 IST; PDF 11 and 21 were refreshed after the latest test/status edit. Text/page checks passed; detailed visual review remains limited.</td>
+</tr>
+<tr>
+<td>Presentation</td>
+<td><code>16-Project-Presentation.pptx</code> and <code>17-Project-Presentation.pdf</code> contain the reviewed 15-slide Artifact Tool deck. Exact PPTX SHA/CRC and 15-slide/15-page checks pass; the contact sheet and 15-page visual review found no visible clipping and include the actual architecture diagram and runtime-disabled desktop/mobile captures. The current validation receipt matches the PPTX; Artifact Tool first-party import and native PowerPoint execution were not performed.</td>
+</tr>
+<tr>
+<td>Demonstration</td>
+<td>The source capture script exists under <code>docs/demo/</code>. The top-level script is added by the packaging script; a genuine MP4 remains omitted because live AI acceptance is unverified. A successful flow cannot be filmed while live AI and complete browser acceptance are blocked.</td>
+</tr>
+<tr>
+<td>Module ZIP</td>
+<td>Present as <code>18-ai_sales_agent.zip</code>; CRC, module root, and source-byte comparisons passed. SHA-256 at the failed-install snapshot: <code>acd24297f9fc8847c1bb1c74e2c5bfc86f0fc1741b0f247b52f11dfbf37ba19e</code>. A disposable Odoo 19/PostgreSQL install attempt exited 255 while PostgreSQL entered recovery during product dependency loading; cause is unknown and the ZIP installability gate remains open. <a href="../testing/evidence/module-zip-verification-final-2026-12-10.txt">Integrity</a>, <a href="../testing/evidence/zip-install-2026-12-10.txt">failed install</a>.</td>
+</tr>
+<tr>
+<td>Manifest, checksums, README</td>
+<td>The package README has been restored and refreshed. The package generator writes <code>release-manifest.json</code> and <code>SHA256SUMS</code>; these are regenerated and verified after the final package edits.</td>
+</tr>
+<tr>
+<td>Test screenshots/evidence</td>
+<td>Two genuine screenshots show the runtime-disabled interface on desktop and mobile. The requested successful-conversation and full scenario screenshot set is incomplete.</td>
+</tr>
+<tr>
+<td>Reviewer access</td>
+<td>Pending an authorized reviewer identity and explicit access instruction. Do not place credentials in this directory or send access automatically.</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>The directive sets a zero-additional-spend limit. No paid provider, hosting, or quota workaround is authorized; reconcile actual expenditure in the final handover rather than infer it from the budget.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="required-before-final-handover">Required before final handover<a class="headerlink" href="#required-before-final-handover" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Preserve the live-Antigravity quota/authorization blocker. Do not claim live acceptance or make further calls under the current instruction.</li>
+<li>Resolve the network/egress boundary, prove direct database access is blocked, narrow the mounted session bus to authorized Secret Service operations, and independently verify keyring/isolated-home credential scope before any worker/tunnel start.</li>
+<li>Complete browser-based acceptance for all achievable flows; retain accurate scope and evidence for any scenario blocked by live AI.</li>
+<li>Refresh any affected PDF or site page after source changes, then verify the final package evidence and checksums.</li>
+<li>Generate and verify the final manifest/checksums and rerun the redacted package/history secret scan after the package freeze. A package-root scan at 12:07 reported zero findings before the last source/site refresh. Rebuild the module ZIP only if add-on source changes; the current ZIP integrity passed but its isolated install attempt failed during PostgreSQL recovery.</li>
+<li>Capture a real demonstration video only after the demonstrated features pass; otherwise clearly record that the video remains blocked.</li>
+<li>Confirm current service state, local URLs, restart instructions, reviewer access requirements, development duration, and actual expenditure.</li>
+</ul>
+<p>Do not publish the repository publicly. Do not mark this project complete while mandatory acceptance gates remain open.</p>
+<h2 id="unsent-client-email">Unsent client email<a class="headerlink" href="#unsent-client-email" title="Permanent link">&para;</a></h2>
+<p>The current unsent status draft is <a href="client-submission-email-draft.html"><code>client-submission-email-draft.md</code></a>. Keep it unsent until the remaining acceptance gates are resolved and Tuhin Das reviews the final handover.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

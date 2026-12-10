@@ -1,0 +1,3 @@
+# Isolated tooling for the local documentation site.
+# Install in a virtual environment; do not add to the Odoo runtime image.
+mkdocs==1.6.1

@@ -1,0 +1,16 @@
+Independent isolated Odoo TransactionCase verification
+Date: 2026-12-09 IST
+Application source: current shared checkout copied into a temporary read-only addon mount before execution.
+Database: fresh ephemeral PostgreSQL 18 instance; isolated database ai_sales_agent_backend_test.
+Odoo: official Odoo 19.0 image.
+Isolation: separate temporary Compose project and network; no published ports; no project database, .env, odoo.conf, worker socket, action secret, Antigravity runtime, or Chrome access. No inference calls. Temporary containers, network, and volumes were removed after the run.
+Copied addon test files:
+- addons/ai_sales_agent/tests/test_ai_sales_security.py
+- addons/ai_sales_agent/tests/test_ai_sales_update_security.py
+- addons/ai_sales_agent/tests/test_rag_engine.py
+
+Run scope: install ai_sales_agent, run Odoo post-install tests tagged /ai_sales_agent, stop after tests. Demo data disabled.
+Result: process exit 0. Odoo test result line: 0 failed, 0 errors of 10 tests. Odoo statistics line reports 14 tests, 2.75 s, 1272 queries; this count differs from the result line, so the authoritative reported test count is recorded as 10 and the discrepancy is retained here rather than reconciled by assumption.
+Odoo emitted ten named TransactionCase starts: six from TestAiSalesSecurity and four from TestAiSalesUpdateSecurity. The update cases cover lock-unavailable fail-closed behavior, read-only increment preview plus exact confirmation delta, stale draft rejection, and preview lock-unavailable fail-closed behavior. No true two-cursor concurrent race test was run.
+
+Cleanup: docker compose down -v completed; temporary containers and network were removed. The project Odoo database was not accessed or modified.

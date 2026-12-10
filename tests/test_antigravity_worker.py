@@ -92,19 +92,29 @@ def test_extract_and_validate_structured_response() -> None:
     assert exc_intent.value.code == "INVALID_AI_INTENT"
 
 
-def test_bwrap_command_isolation(tmp_path: Path) -> None:
+def test_bwrap_command_isolation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     cfg = _make_config(tmp_path, enable_bwrap=True)
     runner = AntigravityRunner(cfg)
+    runtime_dir = tmp_path / "xdg-runtime"
+    runtime_dir.mkdir()
+    bus_socket = runtime_dir / "bus"
+    listener = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    listener.bind(str(bus_socket))
+    monkeypatch.setenv("XDG_RUNTIME_DIR", str(runtime_dir))
+    monkeypatch.setenv("DBUS_SESSION_BUS_ADDRESS", f"unix:path={bus_socket},guid=fixture")
     if Path("/usr/bin/bwrap").is_file() and os.access("/usr/bin/bwrap", os.X_OK):
         cmd, env, cwd = runner._build_command_and_env("test prompt", "gemini-4-hydrogen-low")
         assert cmd[0] == "/usr/bin/bwrap"
         assert "--clearenv" in cmd
         assert "--sandbox" in cmd
         assert "--disable-slash-commands" in cmd
+        assert "--unshare-pid" in cmd
+        assert "--unshare-ipc" in cmd
+        assert "--unshare-uts" in cmd
         assert env == {"PATH": "/usr/local/bin:/usr/bin:/bin"}
-        assert "DBUS_SESSION_BUS_ADDRESS" not in cmd
-        assert "XDG_RUNTIME_DIR" not in cmd
-        assert not any(arg.endswith("/bus") for arg in cmd)
+        assert "DBUS_SESSION_BUS_ADDRESS" in cmd
+        assert f"unix:path={bus_socket},guid=fixture" in cmd
+        assert str(bus_socket) in cmd
     else:
         with pytest.raises(WorkerError) as exc:
             runner._build_command_and_env("test prompt", "gemini-4-hydrogen-low")
@@ -113,6 +123,7 @@ def test_bwrap_command_isolation(tmp_path: Path) -> None:
         assert (cfg.isolated_home / ".gemini" / "settings.json").read_text(encoding="utf-8").strip() == '{"mcpServers": {}}'
     else:
         assert not cfg.isolated_home.exists()
+    listener.close()
 
 
 def test_runner_fails_closed_if_bwrap_is_disabled_or_missing(tmp_path: Path) -> None:
@@ -124,6 +135,20 @@ def test_runner_fails_closed_if_bwrap_is_disabled_or_missing(tmp_path: Path) -> 
         with pytest.raises(WorkerError) as exc:
             runner._build_command_and_env("test prompt", "gemini-4-hydrogen-low")
         assert exc.value.code == "SANDBOX_UNAVAILABLE"
+
+
+def test_runner_fails_closed_without_authorized_keyring_socket(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cfg = _make_config(tmp_path)
+    monkeypatch.setenv("XDG_RUNTIME_DIR", str(tmp_path / "missing-runtime"))
+    monkeypatch.setenv(
+        "DBUS_SESSION_BUS_ADDRESS",
+        f"unix:path={tmp_path / 'missing-runtime' / 'bus'}",
+    )
+    with pytest.raises(WorkerError) as exc:
+        AntigravityRunner(cfg)._build_command_and_env("test prompt", "gemini-4-hydrogen-low")
+    assert exc.value.code == "DBUS_UNAVAILABLE"
 
 
 def test_runner_handles_success_and_all_failure_modes(tmp_path: Path) -> None:

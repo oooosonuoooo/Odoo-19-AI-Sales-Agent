@@ -1,0 +1,51 @@
+digraph SecurityTrustBoundaries {
+  graph [rankdir=LR, bgcolor="#FFFFFF", pad="0.35", nodesep="0.48", ranksep="0.82",
+    splines=ortho, fontname="DejaVu Sans", fontsize=19,
+    label="Odoo AI Sales Agent | Security Trust Boundaries\nDeveloped by Tuhin Das | Source-based view, 2026-12-09",
+    labelloc=t, labeljust=l, compound=true];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10,
+    color="#9FB3C8", fillcolor="#F3F7FB", fontcolor="#102A43", margin="0.18,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#52667A", fontcolor="#334E68", arrowsize=0.72];
+
+  browser [label="Authenticated browser user\nraw request / confirmation decision", fillcolor="#DCEEFF", color="#2F80ED"];
+  cloudflare [label="Cloudflare Access\nexternal identity gate", fillcolor="#FFF4D6", color="#C77D11"];
+
+  subgraph cluster_odoo {
+    label="Odoo trust domain | identity, policy, and business logic";
+    color="#2F80ED"; penwidth=1.3; style="rounded"; fontcolor="#102A43";
+    controller [label="auth=user controller\nassistant group check", fillcolor="#DCEEFF", color="#2F80ED"];
+    policy [label="request.env + ORM\nACLs, record rules, active company", fillcolor="#E8EEF4", color="#52667A"];
+    parser [label="Local intent parser + allowlist\nvalidate all tools and arguments", fillcolor="#E8EEF4", color="#52667A"];
+    preview [label="User-bound preview\nexpiry, idempotency, hashes", fillcolor="#FFF4D6", color="#C77D11"];
+    decision [label="User confirms exact stored proposal", fillcolor="#FFF4D6", color="#C77D11"];
+    db [label="PostgreSQL records\nnot directly reachable by model", shape=cylinder, fillcolor="#E8EEF4", color="#52667A"];
+    controller -> parser;
+    parser -> policy [label="fixed ORM operation"];
+    policy -> db [label="authorized ORM"];
+    parser -> preview [label="write proposal"];
+    preview -> decision;
+    decision -> policy [label="recheck before transaction"];
+  }
+
+  subgraph cluster_worker {
+    label="Separate host worker boundary"; color="#7656A8"; penwidth=1.2; style="rounded,dashed"; fontcolor="#4B367C";
+    socket [label="Unix socket\nHMAC, timestamp, nonce, ACL", fillcolor="#F1EAFE", color="#7656A8"];
+    sandbox [label="Bubblewrap\ncleared env, isolated home/filesystem", fillcolor="#F1EAFE", color="#7656A8"];
+    keyring [label="Session D-Bus socket\nkeyring authentication caveat", fillcolor="#FFF4D6", color="#C77D11"];
+    model [label="Antigravity CLI / model\nuntrusted structured output", fillcolor="#F1EAFE", color="#7656A8"];
+    socket -> sandbox -> model;
+    keyring -> model [style=dashed, label="required auth IPC"];
+  }
+  cloud_ai [label="Google model service\nreceives sanitized intent metadata\nand selected static knowledge only", fillcolor="#F1EAFE", color="#7656A8"];
+
+  cloudflare -> browser [label="email OTP before remote access"];
+  browser -> controller [label="authenticated Odoo session"];
+  parser -> socket [label="coarse request class; no ORM rows"];
+  model -> cloud_ai [label="external inference\n(no network namespace isolation)"];
+  cloud_ai -> model [label="untrusted JSON"];
+  model -> parser [label="validate against local expected tool"];
+
+  note [shape=note, label="Business figures and record mutations remain in Odoo.\nRuntime quota was reported exhausted; do not enable or call until the owner verifies entitlement and the user gate.",
+    fillcolor="#FFF9E8", color="#C77D11", fontsize=10];
+  {rank=same; note; cloud_ai;}
+}

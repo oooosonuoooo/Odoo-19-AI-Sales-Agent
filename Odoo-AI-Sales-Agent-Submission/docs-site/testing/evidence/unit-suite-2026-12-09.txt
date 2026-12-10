@@ -1,0 +1,84 @@
+Started: 2026-12-09 19:52:22 IST
+88cb187
+============================= test session starts ==============================
+platform linux -- Python 3.14.10, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/sonu/Projects/Odoo-19-AI-Sales-Agent
+configfile: pytest.ini
+plugins: anyio-4.15.1, Faker-40.54.0, typeguard-4.6.0, platformdirs-4.14.5
+collected 20 items
+
+tests/test_antigravity_worker.py .....F                                  [ 30%]
+tests/test_sales_tools_dates.py ......                                   [ 60%]
+tests/test_rag_engine.py ........                                        [100%]
+
+=================================== FAILURES ===================================
+____________________ test_rate_limiting_and_unix_socket_ipc ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-sonu/pytest-11/test_rate_limiting_and_unix_so0')
+
+    def test_rate_limiting_and_unix_socket_ipc(tmp_path: Path) -> None:
+        cfg = _make_config(tmp_path, rate_limit=2)
+    
+        def ok_runner(cmd, env, cwd, timeout):
+            outer = {
+                "conversation_id": "conv-sock",
+                "status": "SUCCESS",
+                "response": json.dumps(
+                    {
+                        "intent": "read_sales",
+                        "tool_name": "get_confirmed_sales_total",
+                        "arguments": {"period": "yesterday"},
+                        "clarification_needed": False,
+                        "clarification_question": "",
+                        "proposed_action_summary": "",
+                    }
+                ),
+                "usage": {"input_tokens": 50, "output_tokens": 20, "total_tokens": 70},
+            }
+            return subprocess.CompletedProcess(cmd, 0, json.dumps(outer), "")
+    
+        runner = AntigravityRunner(cfg, subprocess_runner=ok_runner)
+        server = ThreadingUnixHTTPServer(str(cfg.socket_path), make_handler(runner, cfg.shared_secret))
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            class UnixConn(http.client.HTTPConnection):
+                def __init__(self, sock_path: str):
+                    super().__init__("localhost")
+                    self.sock_path = sock_path
+    
+                def connect(self) -> None:
+                    self.sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+                    self.sock.connect(self.sock_path)
+    
+            def post_infer(signed: bool = True):
+                conn = UnixConn(str(cfg.socket_path))
+                body = json.dumps({"mode": "intent", "user_message": "Yesterday sales"}).encode()
+                ts = str(int(time.time()))
+                sig = hmac.new(cfg.shared_secret.encode(), f"{ts}.".encode() + body, hashlib.sha256).hexdigest() if signed else "bad"
+                conn.request("POST", "/v1/infer", body=body, headers={"X-Worker-Timestamp": ts, "X-Worker-Signature": sig, "Content-Type": "application/json"})
+                resp = conn.getresponse()
+                data = json.loads(resp.read().decode())
+                conn.close()
+                return resp.status, data
+    
+            # Unauthorized rejected
+            s_unauth, _ = post_infer(signed=False)
+            assert s_unauth == 401
+    
+            # 2 allowed requests succeed
+            s1, d1 = post_infer(signed=True)
+            assert s1 == 200 and d1["ok"] is True
+            s2, _ = post_infer(signed=True)
+>           assert s2 == 200
+E           assert 401 == 200
+
+tests/test_antigravity_worker.py:230: AssertionError
+----------------------------- Captured stderr call -----------------------------
+[antigravity-worker] POST /v1/infer -> ('POST /v1/infer HTTP/1.1', '401', '-')
+[antigravity-worker] POST /v1/infer -> ('POST /v1/infer HTTP/1.1', '200', '-')
+[antigravity-worker] POST /v1/infer -> ('POST /v1/infer HTTP/1.1', '401', '-')
+=========================== short test summary info ============================
+FAILED tests/test_antigravity_worker.py::test_rate_limiting_and_unix_socket_ipc
+========================= 1 failed, 19 passed in 0.75s =========================
+zsh:1: read-only variable: status

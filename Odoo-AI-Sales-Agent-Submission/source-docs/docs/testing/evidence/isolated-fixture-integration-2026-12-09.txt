@@ -1,0 +1,15 @@
+Isolated demo-fixture integration verification
+Date: 2026-12-09 IST
+Runtime: official Odoo 19.0 and PostgreSQL 18 containers, freshly initialized temporary Compose project/database ai_sales_agent_backend_test.
+Source mounts: copied current addons/ai_sales_agent and demo/ were mounted read-only in the Odoo container. No host ports were published.
+Isolation: did not use the shared project database, project .env, odoo.conf, worker socket or secrets. No Antigravity or Chrome calls. Temporary containers, network and database volume were removed after all checks.
+
+Execution and results:
+1. Install ai_sales_agent into fresh database: process exit 0; Odoo registry loaded and clean shutdown.
+2. Run demo/seed_demo.py: exit 0, status seeded, reference date 2026-12-09.
+3. Run the same seed_demo.py again: exit 0, status seeded, same reference date and identical actual fixture counts: 2 companies, 2 sales users, 20 customers, 30 product templates, 31 variants, 100 confirmed orders, 30 draft quotations, 5 sent quotations, 5 cancelled quotations.
+4. Run demo/verify_sales_tools.py: exit 0, status passed for both east and west salesperson environments. Verifier asserts standard Salesperson and AI assistant groups, one allowed company per user, no visible foreign-company sale order, expected yesterday/month/pending/top-product/Product J normalized quantity/customer figures, and ambiguous customer/Product B clarification.
+
+The verifier output returned for both companies: yesterday only in that company's currency, 13 confirmed current-month orders, 18 pending quotations, top five products A-E with expected quantities, Product J normalized to Units, 3 ABC Enterprises orders, and clarification_required for ambiguous customer and product queries. It also verified each seeded salesperson has the AI group after module installation.
+
+Cleanup completed with `docker compose down -v`; temporary containers, network and database volume were removed. The project's Odoo database was not accessed or modified.

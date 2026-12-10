@@ -1,0 +1,38 @@
+digraph RAGIngestion {
+  graph [rankdir=LR, bgcolor="#ffffff", pad="0.28", nodesep="0.34", ranksep="0.55", splines=ortho,
+    fontname="DejaVu Sans", fontsize=21, fontcolor="#14243a", labelloc=t,
+    label="Local RAG Knowledge Ingestion\nDeveloped by Tuhin Das | Bundled Markdown only | 2026-12-09"];
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=9,
+    color="#bdcbd9", penwidth=1.1, fontcolor="#203147", margin="0.13,0.09"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#60758a", fontcolor="#40566c", arrowsize=0.65];
+
+  docs [label="Bundled knowledge/*.md\nplus manifest.json", fillcolor="#e8f1fb", color="#3979b7"];
+  scope [label="Scan only configured corpus\nfile and chunk count bounds", fillcolor="#f3f6fa"];
+  hash [shape=diamond, label="File / manifest\nhash changed?", fillcolor="#e8f1fb", color="#3979b7"];
+  cached [label="Keep current index\nwhen unchanged", fillcolor="#f3f6fa"];
+  meta [label="Parse front matter\ntitle, source, source_url, version\nvalidate HTTPS or exact bundled URI", fillcolor="#f3f6fa"];
+  normalize [label="Normalize text\nUnicode NFKC, casefold, tokenization\nstemming and Odoo Sales synonyms", fillcolor="#edf7ef", color="#4e9560"];
+  chunk [label="Split at headings and paragraphs\nbounded chunk size + overlap", fillcolor="#edf7ef", color="#4e9560"];
+  inspect [shape=diamond, label="Instruction-marker\nheuristic hit?", fillcolor="#fff3df", color="#cf8200"];
+  drop [label="Reject suspicious chunk\nrecord rejected source/section", fillcolor="#fceaea", color="#b83232"];
+  store [label="SQLite index\nindex_meta / indexed_files / chunks_meta\ncurrent Odoo chat uses :memory:", fillcolor="#edf7ef", color="#4e9560"];
+  fts [shape=diamond, label="SQLite FTS5\navailable?", fillcolor="#e8f1fb", color="#3979b7"];
+  hybrid [label="FTS5 candidate table\nplus pure-Python BM25 scores", fillcolor="#edf7ef", color="#4e9560"];
+  fallback [label="Pure-Python BM25\nfallback", fillcolor="#edf7ef", color="#4e9560"];
+  done [label="Versioned local index\ncorpus hash + source metadata", fillcolor="#e8f1fb", color="#3979b7"];
+  note [shape=note, label="No customer or order data is ingested.\nNo network call, embedding model, or vector database is used.", fillcolor="#fff8e8", color="#cf8200", fontsize=9];
+
+  docs -> scope -> hash;
+  hash -> cached [label="no"];
+  hash -> meta [label="yes / initial build"];
+  meta -> normalize -> chunk -> inspect;
+  inspect -> drop [label="yes"];
+  inspect -> store [label="no"];
+  store -> fts;
+  fts -> hybrid [label="yes"];
+  fts -> fallback [label="no"];
+  hybrid -> done;
+  fallback -> done;
+  cached -> done [style=dashed];
+  done -> note [style=invis];
+}

@@ -1,0 +1,17 @@
+Current offline host verification — 2026-12-10 (IST; root-worktree run after T-009 source changes)
+
+Repository source base: 90d94a1 plus current uncommitted T-009 worker/test/documentation changes.
+
+Commands and results:
+- pytest -q tests/test_antigravity_worker.py tests/test_demo_metrics.py tests/test_html_and_argument_safety.py tests/test_intent_router.py tests/test_runtime_launch_security.py tests/test_sales_tools_dates.py tests/test_security_helpers.py
+  Result: 47 passed, 0 failures/errors (4.74 s). This explicit host-only set includes the current worker tests; it does not include Odoo-dependent tests or either RAG suite.
+- python3 -m pytest -q tests/test_antigravity_worker.py
+  Result: 8 passed, 0 failures/errors (0.65 s).
+- bash -n deployment/scripts/start.sh deployment/scripts/tunnel-start.sh
+- python3 -m py_compile runtime/antigravity_worker/runner.py tests/test_antigravity_worker.py
+- git diff --check
+  The three syntax/diff commands exited 0.
+
+A separate repository-wide `pytest -q` invocation did not complete: it collected 47 items and stopped with three collection errors because the host Python environment cannot import the `odoo` package from Odoo-dependent test modules. It is not counted as a pass. Earlier full-suite evidence of 61 passed is from a prior source snapshot and is preserved separately.
+
+No Antigravity CLI, worker, tunnel, browser, database, or live model call was started by these checks. The selected tests use fixtures/mocks. These results do not establish runtime isolation, live inference, browser acceptance, RAG suites, or Odoo TransactionCases.

@@ -1,0 +1,7 @@
+Isolated submission ZIP installation attempt — FAIL
+Timestamp: 2026-12-10T11:30:22+05:30
+Artifact: Odoo-AI-Sales-Agent-Submission/18-ai_sales_agent.zip
+SHA-256: acd24297f9fc8847c1bb1c74e2c5bfc86f0fc1741b0f247b52f11dfbf37ba19e
+Scope: Disposable Docker Compose project; Odoo 19.0 with PostgreSQL 18.7-bookworm on an internal-only container network; no host ports, project configuration/database/secrets, sockets, browser, Antigravity, worker, or tunnel. The tested installation command used `odoo -d zip_install_test --db_host=db --db_port=5432 --db_user=odoo --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/zip-addons --stop-after-init -i ai_sales_agent --without-demo=all`; the ZIP extraction was mounted read-only.
+Result: FAIL; no ZIP installation pass is established. Odoo exited 255 while loading `product_pricelist_views.xml` from its product dependency. The database connection closed unexpectedly and PostgreSQL reported that it was in recovery mode. The temporary PostgreSQL container had already been removed by cleanup, so its `OOMKilled` status could not be checked; cause remains unknown.
+Cleanup: Confirmed no temporary `ziponly*` containers or `odoo-zip-*`/`odoo-ziponly-*` temp directories remain. The temporary Compose services and disposable database were removed.

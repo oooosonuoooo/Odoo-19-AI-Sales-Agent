@@ -1,0 +1,21 @@
+# Final changed-tree secret scan — T-015
+
+Timestamp: 2026-12-10T11:00:19+05:30
+Tool: `/usr/bin/gitleaks`; `gitleaks version` reported `version is set by build process` (build does not expose a semantic version).
+
+## Version-control source scope
+
+The scanner copied regular files returned by `git ls-files --cached --others --exclude-standard -z` into a private temporary tree. This includes tracked files and current unignored source/deliverable files while excluding Git-ignored runtime state. The local presentation `node_modules` symlink is now ignored by `.gitignore` and was not followed. The scan covered 394 files (16114247 bytes); it returned exit 0 with 0 findings.
+
+Invocation used `gitleaks dir --no-banner --log-level fatal --redact=100 --report-format json --report-path /dev/stdout`. JSON was parsed in memory; only finding rule/path/line metadata is recorded. Do not print or store report `Secret` fields: the report schema still exposed those values despite the redaction flag. No secret values were printed or written to this evidence file.
+
+Findings in the unignored source scope:
+- None.
+
+## Local ignored runtime findings
+
+A separate full working-directory scan (not the shipping/version-control scope) returned 12 `generic-api-key` matches in `.env` (4), `runtime/state/odoo.conf` (2), and `runtime/antigravity_home/.gemini/antigravity-cli/log/` (6). The values were not printed. `git check-ignore -v` confirms all three locations are ignored, and `git ls-files` returned none of those paths. Do not stage, package, or share these local runtime files. The existing module ZIP has 43 entries, passes `ZipFile.testzip()`, and contains none of the matching environment/runtime paths.
+
+## Scope limits
+
+This is a working-tree scan, not a Git history scan, live endpoint check, or review of unlisted external files. The GitHub repository was not changed or pushed by this task.
